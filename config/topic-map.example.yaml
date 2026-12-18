@@ -1,0 +1,17 @@
+# Example mapping only. Replace null values with Telegram forum topic IDs
+# after the bot is added to the group and the topics are verified.
+# Do not put bot tokens or other secrets in this file.
+telegram:
+  chat_id: null
+  topics:
+    visual_styles: null
+    color_systems: null
+    composition: null
+    lighting: null
+    posing: null
+    motion: null
+    creative_concepts: null
+    themes_and_worlds: null
+    fashion_and_styling: null
+    detail_techniques: null
+    complete_visual_recipes: null
