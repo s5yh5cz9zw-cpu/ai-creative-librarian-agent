@@ -1,0 +1,47 @@
+version: 1
+status: initial_taxonomy
+categories:
+  - id: visual_styles
+    title: VISUAL STYLES
+    prefix: VS
+    purpose: Visual language and rendering approach.
+  - id: color_systems
+    title: COLOR SYSTEMS
+    prefix: CS
+    purpose: Palettes, color relationships, and tonal systems.
+  - id: composition
+    title: COMPOSITION
+    prefix: CP
+    purpose: Framing, layout, perspective, and visual hierarchy.
+  - id: lighting
+    title: LIGHTING
+    prefix: LT
+    purpose: Light direction, quality, contrast, and atmosphere.
+  - id: posing
+    title: POSING
+    prefix: PO
+    purpose: Body position, gesture, and pose direction.
+  - id: motion
+    title: MOTION
+    prefix: MT
+    purpose: Movement and temporal behavior for video.
+  - id: creative_concepts
+    title: CREATIVE CONCEPTS
+    prefix: CC
+    purpose: Core creative ideas and visual devices.
+  - id: themes_and_worlds
+    title: THEMES & WORLDS
+    prefix: TW
+    purpose: Fictional worlds, settings, and overarching atmospheres.
+  - id: fashion_and_styling
+    title: FASHION & STYLING
+    prefix: FS
+    purpose: Clothing, silhouettes, materials, and accessories.
+  - id: detail_techniques
+    title: DETAIL TECHNIQUES
+    prefix: DT
+    purpose: Specific techniques for surface, texture, optics, and fine detail.
+  - id: complete_visual_recipes
+    title: COMPLETE VISUAL RECIPES
+    prefix: VR
+    purpose: Tested combinations of multiple library components.
