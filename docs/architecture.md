@@ -4,7 +4,7 @@
 
 AI Creative Library is one visual-knowledge system with two ways to use it:
 
-- **Human interface:** browse Telegram cards, understand a visual element, inspect numbered visual examples, and decide whether to use it.
+- **Human interface:** browse Telegram cards, understand a visual element, inspect illustrative visual examples, and decide whether to use it.
 - **AI interface:** combine the selected style's detailed AI instruction with the selected model's separate instruction to prepare an appropriate generation prompt.
 
 GitHub is the canonical, versioned source of truth. Telegram is the human-facing browsing, navigation, and sharing interface.
@@ -13,7 +13,7 @@ GitHub is the canonical, versioned source of truth. Telegram is the human-facing
 
 1. **Taxonomy** — category definitions and stable IDs in `config/categories.yaml`.
 2. **Research method** — what a research assistant must investigate and how to classify evidence in `docs/RESEARCH_TEMPLATE.md`.
-3. **Human-facing Telegram cards** — concise descriptions of styles and other visual elements, with stable IDs, numbered visual references, and links to their AI instruction files; stored in `data/cards/`.
+3. **Human-facing Telegram cards** — concise descriptions of styles and other visual elements, with illustrative, unnumbered visual examples and a link to the AI style-instruction file; stored in `data/cards/`.
 4. **AI style-instruction files** — detailed, model-agnostic explanations of visual styles and how to express them in generation prompts; stored in `style-instructions/`.
 5. **Model instruction files** — self-contained, model- and version-specific guidance in `models/`, including prompt construction, reference handling, settings, constraints, and tested patterns.
 6. **Human documentation** — project overview and how-to-use guide for the Telegram group.
@@ -22,7 +22,7 @@ GitHub is the canonical, versioned source of truth. Telegram is the human-facing
 
 ## 3. Separation of concerns
 
-- **Telegram style card:** helps a person recognize and choose a style. It contains the style ID/name, a short description, characteristic visible traits, when to use it, numbered visual references, and a link to the AI style-instruction file.
+- **Telegram style card:** helps a person recognize and choose a style. It contains the style ID/name, a short description, characteristic visible traits, when to use it, illustrative visual examples, and a link to the AI style-instruction file.
 - **AI style-instruction file:** defines the style's visual logic and teaches an AI assistant how to communicate that style in prompts. It is model-agnostic.
 - **Model instruction file:** explains how a specific model/version/task mode works: its prompt format, reference handling, settings, and workflow.
 - **User brief and project references:** define what must be depicted — subject, identity, appearance, action, objects, setting, story, and project-specific art direction.
@@ -34,7 +34,7 @@ For a generation task, the AI assistant uses the user's brief + selected AI styl
 
 ## 4. End-to-end library workflow
 
-Research brief → evidence gathering and analysis → detailed AI style instruction → concise Telegram card with numbered visual examples and a link to the detailed file → owner review → publication.
+Research brief → evidence gathering and analysis → detailed AI style instruction → concise Telegram card with illustrative, unnumbered visual examples and a single link to the detailed file → owner review → publication.
 
 For an actual generation project:
 
@@ -64,7 +64,7 @@ The exact card metadata schema and lifecycle remain subject to owner review. Do 
 
 ## 7. Telegram boundary
 
-Telegram is the human-facing library interface. A style card may be accompanied by numbered reference images so a person can compare visual examples. Each reference receives a stable ID associated with the style, e.g. `VS-001-REF-01`.
+Telegram is the human-facing library interface. A style card may be accompanied by unnumbered illustrative images so a person can see what the style looks like. These images are for human orientation only, not for submission to a generation model.
 
 The AI STYLE INSTRUCTION link in the Telegram card points to the corresponding file in `style-instructions/`. When generating, the user supplies that file together with the exact model instruction from `models/`.
 
@@ -72,7 +72,7 @@ Telegram is not the canonical database. The bot may eventually publish reviewed 
 
 ## 8. Implementation constraints
 
-- Keep human-facing cards short, clear, and visual-reference-led.
+- Keep human-facing cards short and clear. Accompany them with unnumbered illustrative images that show the style to people; do not treat these images as model references.
 - Keep AI style instructions detailed enough to teach the visual language but independent from specific generator syntax.
 - Keep model-specific instructions self-contained and exact to model/version/task mode.
 - Keep the system inexpensive and avoid requiring the user's computer to remain online.
