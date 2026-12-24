@@ -450,6 +450,56 @@ Keep the original blue studio background, camera framing, full-body composition,
 **Evidence status:** Observed. One run does not establish a general model limitation or a validated prompt rule.
 
 
+
+### 9.6 Owner test QE-I2I-002 — more explicit pose, garment, and lighting specification (Observed)
+
+**Date:** 2026-12-24  
+**Source:** the same original full-body woman image used for QE-I2I-001. This is a new run from the original source, not a chained edit of the previous output.  
+**Task:** same combined outfit replacement and pose change as QE-I2I-001, with more explicit body geometry, arm placement, garment construction/surface description, and lighting behavior.
+
+**Exact prompt submitted:**
+```text
+Use the input image as the original editing canvas. Edit the same woman, changing her outfit and body pose while retaining her identity and the original studio scene.
+
+Pose: Place her in a clear three-quarter rear-facing stance. Her pelvis and torso are turned approximately 45 degrees away from the camera, so her back and one side are visible. She turns her head back over the shoulder closest to the camera, looking directly toward the camera. The arm closest to the camera hangs vertically along the outside of her thigh; its hand remains fully visible, relaxed, with naturally separated fingers. The opposite arm is bent, with that hand resting on her waist and the elbow angled slightly outward. Her weight rests mainly on one straight leg, while the other knee is softly bent and the foot is placed slightly behind. Keep her feet naturally separated and her balance physically convincing.
+
+Outfit: Replace the original dark sleeveless set with a coordinated milk-white activewear outfit. The top is fitted, cropped, long-sleeved, with a simple rounded neckline and a hem ending just above the waistband. The leggings are high-waisted and full-length, fitted smoothly to the body and ending at the ankles.
+
+The material is a dense, opaque technical performance knit with a very fine, subtly visible textile grain. It has a dry matte finish with soft, restrained highlights. Show realistic fabric thickness, subtle construction seams, natural tension across the body and small believable folds around the elbows, waist, hips and knees. The surface should retain the visual character of real athletic textile, with subtle texture visible in both highlights and midtones.
+
+Identity: Preserve the same woman's facial identity and original facial geometry. Keep her original eye shape, eye spacing, eyelids, eyebrows, nose, lips, jawline, skin tone and natural facial proportions. Retain her dark hair and original pulled-back hairstyle. Do not reinterpret or beautify her face. Maintain her original body proportions.
+
+Camera and environment: Keep the original vertical full-body composition, camera viewpoint, camera distance and subject scale. Her entire head and both bare feet must remain inside the frame. Preserve the original blue studio cyclorama, floor, background gradient and existing light pattern.
+
+Lighting integration: Match the soft directional studio lighting visible on the woman's face and body in the original image. Retain the same balance between warm light on her skin and cool blue ambient light from the studio environment. The new white fabric must respond naturally to this lighting, with realistic light falloff, subtle tonal gradients, soft shadows and visible textile detail. Maintain natural contact shadows beneath her feet so that she remains grounded in the original studio.
+
+Keep the result photorealistic, with coherent anatomy, natural joints, believable hands and feet, and physically plausible clothing construction. Do not add people, accessories, shoes or objects.
+```
+
+**Observed result:**
+- The arm placement was clearer in the result: the near arm hangs alongside the thigh and the other arm is bent with the hand at the waist.
+- The three-quarter rear-facing torso and turned-back head are readable and close to the requested arrangement.
+- The woman remains recognizable; the face appears more stable than in QE-I2I-001 in this visual comparison, with no equally obvious eye distortion.
+- The original blue studio background, vertical full-body framing, and broad lighting arrangement remain consistent.
+- The white outfit still has a relatively uniform, smooth surface. The requested fine textile grain and subtle construction detail are not strongly visible.
+- Lighting integration appears more coherent than in QE-I2I-001, although the fabric still lacks convincing micro-texture and tonal complexity.
+
+**Interpretation limits:**
+- This is an observed visual comparison, not a controlled A/B test. The seed and full parameter set for this second run were not recorded here, so improvements cannot be attributed exclusively to prompt wording.
+- The more explicit pose wording is consistent with the clearer arm placement, but a repeat with a fixed seed and identical settings is needed to validate causality.
+- Repeating material adjectives did not produce clearly visible textile grain in this sample. More descriptive wording alone may not be sufficient; a fabric reference image or a separate targeted material test may be needed, but this has not yet been validated.
+
+**Prompt-writing lessons to carry forward (Observed / provisional):**
+- Describe pose as explicit body geometry and assign each arm a distinct position.
+- Separate identity preservation from head orientation and body-pose instructions.
+- Describe clothing cut and construction separately from textile surface properties.
+- Translate lighting preservation into source-grounded light direction, softness, color balance, and shadow behavior.
+- Do not assume that repeating "texture", "realistic", or "photorealistic" will create visible textile microstructure.
+- Do not keep expanding a prompt once the requested structure is already being followed; isolate unresolved visual qualities in a later controlled test.
+
+**Evidence status:** Observed. No general performance guarantee is established by this single additional run.
+
+
 ## 10. Instructions to the AI assistant using this file
 
 When this file is supplied:
