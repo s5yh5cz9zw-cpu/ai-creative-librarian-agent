@@ -200,9 +200,15 @@ Do not use the restrained local-edit structure for a brief that explicitly asks 
 
 ### 5.5 Identity and preservation
 
-When identity is supplied by a reference, point to that reference rather than trying to recreate the face from a verbal description. Preserve personal accessories and distinctive product markings when they matter to recognition. Do not alter the source medium (photo, illustration, anime, sketch, 3D render, painting) unless the user requests a style or medium change.
+**Identity is a high-priority invariant, not a feature to be re-described.**
 
-This is also emphasized in the official PE-I2I system prompt. Treat it as a useful prompt-rewriter policy, not proof that the base model always obeys perfectly.
+When the person must remain the same, anchor identity to the source image itself. Prefer a concise instruction such as "Preserve the person's identity and face exactly as shown in the source image; the face is not an edit target." Do not automatically enumerate eye shape, eyelids, eye spacing, nose, lips, jawline, and other facial details when those features are supposed to remain untouched.
+
+Why this matters: the official Qwen Image 2.1 PE-I2I system prompt explicitly says to point to the identity reference instead of describing facial features verbally; it warns that verbal descriptions can make the downstream model regenerate the face and degrade likeness. It also recommends naming preserved content by type/role rather than repainting its appearance in words. This is documented guidance for the separate PE-I2I prompt rewriter, **not a proven guarantee or mandatory syntax for the base diffusion model**. Apply it as a strong prompt-writing hypothesis for the base model and validate with controlled tests.
+
+For ComfyUI multi-image editing, if identity preservation remains weak and additional memory/runtime cost is acceptable, a close-up crop taken from the same original source may be tested as an extra identity reference (for example, `image_2`), while `image_1` remains the edit canvas. State explicitly that the extra image is identity reference only and that the edit canvas supplies the pose, body, clothes, and scene. This is a proposed test, not an officially documented identity-lock feature. It may also introduce reference blending or cost more memory/time; do not assume it will improve likeness.
+
+Preserve personal accessories and distinctive product markings when they matter to recognition. Do not alter the source medium (photo, illustration, anime, sketch, 3D render, painting) unless the user requests a style or medium change.
 
 ### 5.6 Text in images
 
@@ -232,14 +238,14 @@ This is not a simple localized edit. Do not apply the short localized-edit struc
 Build the instruction in this order, using only the blocks relevant to the task:
 
 1. **Declare the source and scope.** State that the supplied image is the canvas and identify the person being edited. Say whether the result should remain the same photograph/scene or become a new composition.
-2. **Lock identity separately from pose.** Preserve the same person's facial identity and distinctive features, hair, skin tone, and body proportions. Do not confuse identity preservation with keeping the original head angle or expression if those are explicitly being changed. For high-priority identity tests, name the specific facial traits that must remain stable (for example, eye shape and spacing) rather than relying only on "same face".
+2. **Lock identity separately from pose, but do not verbally redraw the face.** Use a concise source-anchored identity instruction. Do not list the eyes, eyelids, nose, lips, jawline, and other unchanged facial features as if describing a new face. If the task does not require changing the head angle or expression, explicitly leave the face/head presentation outside the requested change. If the head must turn, describe only the required head orientation and gaze while keeping identity anchored to the source. When identity is critical and one source image is insufficient, consider a separate crop of the same source as an additional identity reference only after accounting for the extra memory/runtime cost. This extra-reference approach is experimental.
 3. **Describe the target pose as body geometry.** Work from torso orientation to limbs:
    - torso/chest and pelvis direction relative to the camera;
    - weight-bearing leg and the position/bend of the other leg;
    - each arm separately, including which hand is visible and where it rests;
    - head direction and gaze.
    Avoid vague labels such as "dynamic", "fashion pose", or "natural pose" without describing the visible body arrangement. Avoid contradictory arm instructions. When exact left/right placement matters, state the subject's left/right side explicitly and describe its visible location in the frame if helpful. A pose reference image is preferable when precision is essential.
-4. **Specify the garment as a designed object.** Identify each garment piece and its construction: cut, neckline, sleeve length, hem, waistband, rise, length, fit, and color. Describe the material through observable properties: knit/weave or surface grain, thickness, opacity, stretch, seam visibility, fold behavior, and sheen. Do not use vague or potentially misleading shorthand such as "smooth fabric" when a visibly textured textile is wanted.
+4. **Specify the garment as a designed object, and use a visual material reference when texture is important.** Identify each garment piece and its construction: cut, neckline, sleeve length, hem, waistband, rise, length, fit, and color. Describe the material through observable properties: knit/weave structure, thickness, opacity, stretch, seam visibility, fold behavior, and sheen. Avoid relying on generic adjectives such as "natural", "realistic", "premium", or "smooth" to create textile detail. If the exact textile surface is important, a close-up fabric or garment reference may communicate the required knit and finish more reliably than accumulating material adjectives. In a multi-reference prompt, identify that image as a material-surface reference only, and state which properties must not transfer (for example, its garment cut, color, logo, or composition). This is an experimental use of the reference workflow, not a guarantee. Remember that each additional reference can increase edit cost.
 5. **Lock camera and framing.** State whether camera viewpoint, subject scale, aspect ratio, full-body visibility, and crop must remain the same. If pose changes, do not imply that the original body silhouette must remain unchanged.
 6. **Describe lighting as physical behavior, not only as "keep the lighting".** When scene continuity matters, identify the visible light direction, softness, contrast, color temperature, shadow falloff, and contact shadow that should carry over. New garment surfaces must respond to that same scene lighting; white or light garments must retain fabric detail rather than becoming featureless bright surfaces.
 7. **Protect physical coherence.** Ask for anatomically plausible joints, hands, feet, limb connections, believable garment tension and folds, and consistent contact with the floor. Keep this concise and tied to the requested pose.
@@ -249,6 +255,9 @@ Build the instruction in this order, using only the blocks relevant to the task:
 - Can the desired final pose be visualized from the wording alone?
 - Is each arm assigned one unambiguous position?
 - Is the garment described by construction and surface behavior, not just color and category?
+- If textile microstructure is a key requirement, would a material close-up reference be more reliable than more adjectives?
+- Is identity anchored to the source image without a long verbal inventory of untouched facial features?
+- If the head/face is not meant to change, have we avoided making it an unnecessary generation target?
 - Is the lighting described in terms that can be seen in the source?
 - Are identity, pose, camera/framing, and background treated as separate constraints?
 - Does every sentence support a visible result? Remove redundant inventories and generic quality adjectives.
@@ -552,6 +561,24 @@ Keep the result photorealistic, with coherent anatomy, natural joints, believabl
 **Evidence status:** Observed. No general performance guarantee is established by this single additional run.
 
 
+
+### 9.7 Retrospective note — identity and fabric remain the priority (Observed + official PE guidance)
+
+After QE-I2I-002, the owner noted that the eyes still drift from the original facial appearance and the white activewear still looks too smooth/uniform to read convincingly as real textile. The second output is an improvement in pose clarity, but it does not meet the primary identity-preservation requirement.
+
+A review of the official PE-I2I system prompt revealed relevant guidance: identity should be anchored to the image reference rather than reconstructed through a long verbal list of facial features; verbal feature descriptions can cause the downstream editor to regenerate and degrade likeness. The PE prompt also advises naming preserved content by type/role instead of repeatedly describing its appearance. Because the owner's base edit workflow has Prompt Enhancer disabled, this remains official guidance from the optional rewriter, not proof of the base diffusion model's exact behavior.
+
+**Implication for the next prompt-design test:**
+- Remove the detailed facial inventory from the prompt.
+- Use one concise identity-preservation clause anchored to the original source.
+- Avoid requesting a new head angle or expression unless it is necessary for the user's desired pose.
+- Keep the clothing construction and pose details explicit, but do not expand descriptions of untouched facial appearance.
+- For textile realism, consider a separate close-up material reference rather than adding more generic texture adjectives.
+- Test identity anchoring and textile referencing as separate variables where practical; do not add multiple new references in one experiment if the goal is to identify which change helped.
+
+**Evidence status:** The owner's remaining eye drift and fabric smoothness are Observed in QE-I2I-002. The advice about reference-anchored identity and avoiding verbal facial reconstruction is documented in the official PE-I2I system prompt. Its effectiveness in the owner's base-model workflow remains to be Validated.
+
+
 ## 10. Instructions to the AI assistant using this file
 
 When this file is supplied:
@@ -564,15 +591,16 @@ When this file is supplied:
 6. Separate the requested change from the elements that must remain unchanged.
 7. For a local edit, do not re-describe the entire image. Describe the target and use a concise preservation clause.
 8. For a new composition based on references, actively specify composition, environment, lighting, and visual treatment according to the brief.
-9. Point to the correct reference for identity, product design, garment, pose, or scene content; do not invent details that are not visible or requested.
+9. Anchor identity to the correct source image; do not reconstruct an unchanged face through a long verbal list of facial features. Point to the correct reference for identity, product design, garment, pose, or scene content; do not invent details that are not visible or requested.
+10. When textile surface detail is central, consider a dedicated material reference and identify its limited role; account for the added memory/runtime cost.
 10. Keep exact text strings intact. Do not invent text.
-11. Do not rely on a negative prompt at CFG 1.
-12. Assume Prompt Enhancer is off unless the user explicitly enables it. Do not impose PE's internal system prompt on the base model.
-13. Do not transfer Turbo settings to the base checkpoint.
-14. Distinguish model-level capabilities from what the active ComfyUI graph actually supports.
-15. Never invent node names, mask behavior, image limits, parameter ranges, or hardware requirements.
-16. If the desired behavior is uncertain, propose a small controlled test and state which variable it isolates.
-17. Keep observed owner results separate from official documentation.
+12. Do not rely on a negative prompt at CFG 1.
+13. Assume Prompt Enhancer is off unless the user explicitly enables it. Do not impose PE's internal system prompt on the base model.
+14. Do not transfer Turbo settings to the base checkpoint.
+15. Distinguish model-level capabilities from what the active ComfyUI graph actually supports.
+16. Never invent node names, mask behavior, image limits, parameter ranges, or hardware requirements.
+17. If the desired behavior is uncertain, propose a small controlled test and state which variable it isolates.
+18. Keep observed owner results separate from official documentation.
 
 The goal is not to write the longest possible edit prompt. The goal is to make the requested change unambiguous while protecting the content the user wants to keep.
 
@@ -608,3 +636,4 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Initial research draft created; official model README, ComfyUI docs, workflow template, and PE-I2I documentation reviewed; local owner tests pending | QwenLM README/model card; Comfy-Org docs and workflow JSON; Qwen PE-I2I model card and system prompt |
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added a dedicated coupled full-subject prompt method (clothing + pose), baseline-testing rule, and first owner test record QE-I2I-001. Findings remain Observed, not Validated. | One owner-run ComfyUI edit from the original source image; exact prompt and known settings recorded in Section 9.5 |
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added second owner test QE-I2I-002 and Apple Silicon performance investigation: documented INT8 variants, cache controls, resolution cost, and Turbo paths; M5 Max measurements pending. | Second owner-run output; Comfy-Org Qwen-Image-2.1 ComfyUI docs and Comfy-Org model file listings checked on 2026-12-24 |
+| 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added identity-first prompting guidance: anchor unchanged facial identity to the source rather than verbally enumerating facial features; added material-reference testing path and retrospective note after QE-I2I-002. PE-I2I guidance is distinguished from base-model validation. | Official Qwen PE-I2I system_prompt.txt plus owner-observed residual eye drift and overly smooth fabric in QE-I2I-002 |
