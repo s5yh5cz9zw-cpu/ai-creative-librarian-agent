@@ -23,21 +23,22 @@ Do not begin with a prompt. Begin by defining the visual phenomenon or practical
 
 Write:
 
-1. A concise operational definition.
-2. The observable features that make the element recognizable.
-3. What belongs inside its scope.
-4. Related concepts that must remain separate.
+1. A concise operational definition of the visual element.
+2. The visual logic that makes it recognizable.
+3. Which properties are essential to the element and which are variable.
+4. What belongs inside its scope and what must remain separate.
 5. Common naming overlaps or ambiguities.
 
 Keep the library's conceptual boundaries intact:
 
-- Style describes rendering language, not subject identity.
-- A subject's identity is provided by a separate reference or brief.
+- A visual style describes **how content is rendered**, not what the content must depict.
+- Subject identity, appearance, clothing, pose, objects, setting, and story come from the user's brief or references unless the researched element itself specifically concerns one of those things.
+- A style card must not prescribe an arbitrary example subject, face, hair colour, clothing, or prop as though it were part of the style.
 - A creative concept is an idea or visual device, not a rendering style.
 - A theme/world describes the setting or imagined world.
-- Color, composition, lighting, posing, motion, fashion, and detail techniques remain independent dimensions.
+- Color, composition, lighting, posing, motion, fashion, and detail techniques remain distinct visual dimensions.
 
-Do not force a finding into the wrong category merely because two elements are often used together.
+For a style entry, investigate the style's rendering principles and the language needed to communicate those principles in a prompt. Do not turn one reference image or one example into a fixed recipe for all future images.
 
 ## 3. Build the research question set
 
@@ -104,48 +105,65 @@ An observed result is not automatically validated. A visually plausible explanat
 For each researched parameter, produce a finding with:
 
 - **Parameter:** a clear, stable name.
-- **Description:** what the parameter means in this entry.
-- **Observable signals:** what a human can actually see.
-- **Variation:** meaningful forms or ranges, where relevant.
-- **Effect:** how the parameter changes the visual result.
-- **Generation implications:** what a creator or AI should account for when trying to reproduce it.
+- **Meaning:** what this parameter means within the researched element.
+- **Observable signals:** what a person can actually see.
+- **Role in the style/element:** why it matters and whether it is defining, supporting, optional, or task-dependent.
+- **Variation:** how it may change with the subject, scene, medium, or creative brief.
+- **Prompt-writing implication:** what the AI should communicate in a prompt when this property is relevant, and how to express it clearly.
 - **Evidence status/confidence:** official, research-backed, observed, validated, hypothesis, or unknown; plus high/medium/low confidence where useful.
-- **Sources:** IDs of the sources supporting the finding.
+- **Sources:** IDs of sources supporting the finding.
 - **Limitations:** conditions where the description may not apply.
 
-Prefer descriptions such as “small, unevenly distributed specular highlights break across the raised surface” over vague labels such as “beautiful texture,” “natural,” or “high quality.” Avoid turning aesthetic preferences into objective facts.
+**Critical distinction: research the visual principle; do not fill in a subject-specific value.**
 
-Do not fill fields just to make a card look complete. Use an explicit gap or unknown note when the evidence is missing.
+For example, a Photorealism card may explain that skin rendering should preserve plausible surface variation, fine-scale texture, and physically coherent light response. It must not tell the AI that every subject should have a particular skin tone, pore size, redness, makeup, age, or facial feature. Those values depend on the person/reference and the task.
 
-## 6. Derive modular AI knowledge blocks
+Likewise, a style card may explain how fabric should be rendered when fabric is present, but must not require a particular garment or material in every prompt.
 
-After researching the phenomenon, turn useful findings into small, reusable, model-agnostic semantic blocks.
+Prefer descriptions such as “describe material response consistently with the material shown in the brief or reference” over instructions that invent a specific material. Avoid vague labels such as “beautiful texture,” “natural,” or “high quality.” Do not turn aesthetic preferences into objective facts.
 
-A block should explain one coherent visual intention or group of closely related parameters. It should include:
+Do not fill fields just to make a card look complete. Use an explicit unknown or research-gap note when evidence is missing.
 
-- a stable block ID;
-- purpose;
-- the instruction/description itself;
-- when it is useful;
-- constraints or dependencies, if any;
-- the research findings that support it.
+## 6. Create AI guidance for writing prompts in this visual language
 
-Do not create one giant universal prompt. Do not mix subject identity, scene content, style, and model-specific syntax into a single block.
+This is a central purpose of a library card.
 
-The final generation prompt is composed later, for a specific task and target model. Model-specific wording, syntax, reference handling, and settings belong in that model's profile, not in the general style card.
+The AI-facing part must teach another AI assistant **what the visual element means and how to write a prompt that communicates it correctly**, while adapting that guidance to the user's actual task.
 
-## 7. Analyze relationships and failure modes
+For a visual-style card, the guidance must explain:
+
+1. **What the style is:** its rendering logic, defining visual principles, and how it differs from nearby styles.
+2. **What to pay attention to:** the observable parameters that make the style recognizable.
+3. **How to translate it into prompt language:** which properties should be described, how specifically, and how they relate to one another.
+4. **How to adapt it to different content:** how the same style guidance applies to a portrait, product, landscape, fashion image, character, or other subject without changing the requested content.
+5. **What not to invent:** subject identity, physical appearance, hair/eye/skin colour, age, clothing, pose, objects, location, composition, or story must come from the user's brief or references, not from an arbitrary example in the style card.
+
+The AI guidance should be **instructional, not prescriptive about image content**. It teaches the assistant how to formulate the style part of a prompt; it does not supply a fixed scene or one universal finished prompt.
+
+Use conditional language where needed: “when a person is present, describe skin and facial rendering in relation to the supplied reference”; “when a reflective surface is present, describe its highlight and reflection behaviour.” Do not turn these conditional dimensions into required content for every prompt.
+
+### Keep three sources of instruction separate
+
+- **User brief and references:** what or who should appear, the requested action, setting, objects, composition preferences, and any required content.
+- **Library card:** what the selected style or visual element means and how to express its visual logic in the prompt.
+- **Model instruction file:** the target model's own syntax, prompt format, supported reference roles, settings, and workflow requirements.
+
+The final prompt is assembled from these sources. The card itself remains model-agnostic: it does not prescribe model-specific syntax or settings.
+
+Reusable semantic blocks may be used to organize the guidance, but they must teach how to describe the style, not hard-code a particular subject or scene.
+
+## 7. Record limitations and common misinterpretations
 
 For the researched element, record:
 
-- elements it commonly works with and why;
-- combinations that require care;
-- combinations that create a genuine conflict;
-- typical failure modes and their visible symptoms;
+- visual properties that are often confused with the element but are not defining;
+- common prompt-writing mistakes that weaken or distort the element;
+- details an AI may incorrectly invent when it treats an example as a fixed template;
+- visible failure modes and their symptoms;
 - plausible causes, clearly marked as hypotheses where not established;
 - mitigations supported by evidence or tests.
 
-Do not label two elements incompatible merely because the combination is uncommon. Explain the actual conflict or condition.
+Do not create a required compatibility matrix or compatibility rating between library categories. The user may choose and combine elements for a project, but compatibility analysis is not a required part of an individual card.
 
 ## 8. Human usability check
 
@@ -165,15 +183,17 @@ Use accessible language first. Keep specialist terminology where it adds precisi
 
 An AI system reading the card should be able to:
 
-- distinguish the entry from adjacent concepts;
-- extract the parameters that define it;
-- understand which parameters are central versus optional;
-- use modular semantic blocks without guessing their meaning;
-- preserve subject identity as a separate input;
-- identify evidence gaps and uncertainty;
-- consult a separate target-model profile before composing model-specific instructions.
+- explain what the selected style or element means without relying only on its name;
+- identify its defining visual principles and relevant parameters;
+- understand how to express those principles clearly in a prompt;
+- adapt the style guidance to different subjects and project briefs;
+- preserve content, identity, appearance, and scene details supplied by the user;
+- avoid inventing fixed hair, eye, or skin colour, age, clothing, pose, objects, or setting;
+- distinguish conditional parameters (relevant only when a certain object/material/subject is present) from universal principles;
+- combine the card's model-agnostic guidance with the separate instruction file for the target model;
+- recognize evidence gaps and uncertainty.
 
-If the model has to guess what a field means, the card is not ready.
+If the card causes the AI to reproduce one example's subject details instead of applying the visual language to the user's requested content, it is not ready.
 
 ## 10. Research handoff format
 
@@ -183,27 +203,27 @@ Before converting research into a library card, provide a compact handoff:
 2. **Key findings**, grouped by parameter
 3. **Evidence table**, mapping findings to sources and evidence labels
 4. **Uncertainties and open questions**
-5. **Proposed semantic blocks**
-6. **Compatibility and conflict notes**
-7. **Failure modes**
-8. **Suggested validation tests**
-9. **Human-facing summary**
-10. **Readiness recommendation:** draft, needs more research, ready for review, or ready to test
+5. **AI prompt-writing guidance:** how an assistant should communicate this style/element in prompts while adapting to the user's brief
+6. **Common misinterpretations and failure modes**
+7. **Suggested validation tests**
+8. **Human-facing explanation**
+9. **Readiness recommendation:** draft, needs more research, ready for review, or ready to test
 
-The handoff is a research result, not automatically an approved card. The card must be checked against `data/schemas/visual-card.schema.json` and reviewed before approval.
+The handoff is a research result, not automatically an approved card. The final card structure is still under review with the project owner. Do not treat the current JSON Schema as a final design contract until that review is complete.
 
 ## 11. Quality gate
 
-Do not mark an entry approved or validated until the applicable checks pass:
+Do not treat an entry as ready for review until the applicable checks pass:
 
 - scope and category are correct;
-- the definition is distinct from neighboring concepts;
+- the definition distinguishes the element from adjacent concepts;
 - claims are traceable to sources or explicitly marked as observations/hypotheses;
 - descriptions are concrete and observable;
-- AI semantic blocks are modular and model-agnostic;
-- identity, concept, style, scene content, and model syntax are not conflated;
+- AI guidance explains how to write prompts that communicate the element's visual logic;
+- guidance adapts to different subjects and briefs rather than prescribing example-specific content;
+- subject identity and project-specific details remain separate from style;
+- model-specific syntax/settings are left to the target model instruction file;
 - limitations and meaningful failure modes are recorded;
-- human and AI usability checks pass;
-- validation claims match the actual tests performed.
+- human and AI usability checks pass.
 
-When a category requires specialist or model-specific knowledge that is not available, state the gap and stop short of unsupported conclusions.
+Do not make compatibility analysis a mandatory part of research or of a card. When evidence is missing, record the gap instead of guessing.
