@@ -113,10 +113,8 @@ Each style card should contain:
 3. **Short human-readable definition** — what the style looks like in plain language.
 4. **Characteristic visual traits** — a concise set of visible features that help a person recognize the style.
 5. **When to use it** — the kind of visual result it is useful for.
-6. **Numbered visual references** — curated example images that demonstrate the style. Give each reference a stable ID tied to the style, e.g. `VS-001-REF-01`, `VS-001-REF-02`. References should demonstrate the style's visual language, not prescribe a mandatory subject, story, palette, or composition.
-7. **AI STYLE INSTRUCTION** — a clearly visible link to the matching detailed style-instruction file in `style-instructions/`. This is the file a person supplies to an AI assistant together with the target model's own instruction file.
-
-Keep the Telegram card scannable. Do not put long prompt-writing rules, technical explanations, source histories, or model-specific settings in it. The numbered visual references belong with the Telegram card as its image examples; do not invent or publish reference IDs before the examples are actually selected and assigned.
+6. **Illustrative visual examples** — a small set of images accompanying the Telegram post to help people see and recognize the style. They are for human browsing only, are not numbered, and are not intended as model input references. Do not pass them to a generator unless the user separately and explicitly selects one for the current project.
+7. **AI STYLE INSTRUCTION** — a clearly visible link to the matching detailed style-instruction file in `style-instructions/`. This is the file a person supplies to an AI assistant with the relevant project brief when preparing to generate; the project workflow already determines the target model.
 
 ### 8.2 AI style-instruction file
 
@@ -231,7 +229,7 @@ Do not turn examples inside a style card into mandatory scene details. Do not ad
 
 ## 12. Repository and Telegram roles
 
-GitHub is the source of truth for the reusable library: style/visual-element cards, schemas, research standards, model-specific instructions, and general operating guides for the assistant. It is not the storage location for individual client/creator productions.
+GitHub is the source of truth for the reusable library: human-facing style cards, detailed AI style-instruction files, schemas, research standards, model-specific instructions, and general operating guides for the assistant. It is not the storage location for individual client/creator productions.
 
 Do not add a specific user's story, screenplay, storyboard, continuity bible, shot-by-shot production plan, project references, generated images, clips, editing project, audio assets, or finished video to GitHub unless the owner explicitly asks. A reusable guide explaining **how** the assistant should develop stories may live in GitHub; the actual story and production materials remain outside the library.
 
