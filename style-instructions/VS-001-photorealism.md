@@ -21,7 +21,7 @@ This file defines **the style**, not the target generator. When preparing a gene
 4. Preserve the same photographic intent while translating it into the target model's own syntax, reference roles, controls, and prompt format.
 5. Evaluate the result using the criteria in this file. Keep model-specific limitations in the model instruction file.
 
-**Attach both files to the AI assistant:** (a) this style instruction, and (b) the instruction for the exact model and task mode being used. Do not substitute one for the other.
+**For generation, provide this style instruction together with the separate instruction for the exact target model and task mode.** The illustrative images shown in the Telegram style card are for human orientation only; they are not model input references and must not be added to a generation workflow by default. Only use an image as a model reference when the user explicitly selects it for the current project.
 
 ## 1. Style definition for the AI assistant
 
