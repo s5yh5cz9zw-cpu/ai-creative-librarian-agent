@@ -98,50 +98,76 @@ Research current official documentation when creating or updating each file. Do 
 
 A model instruction file is not a generic prompt template. It is an operating manual for an AI assistant that must work with that specific model.
 
-## 8. Card design principles
+## 8. Visual-style Telegram cards and AI style-instruction files
 
-The current machine-readable file `data/schemas/visual-card.schema.json` is provisional. The project owner wants to review the final card structure after the current model-instruction files have been prepared. Do not treat every current schema field as an approved requirement, and do not redesign the schema before that review.
+A visual style uses **two separate artifacts**. Do not combine them into one document.
 
-The central purpose of an AI-facing style card is to **teach an AI assistant what the style means and how to write a prompt that communicates that style correctly**.
+### 8.1 Human-facing Telegram style card
 
-A style card is not a ready-made scene description and must not fill in content that belongs to the user's request. It must not prescribe a specific person's face, identity, skin/hair/eye colour, age, clothing, pose, props, location, or story as a default example. Such details come from the user's brief or references.
+The Telegram card is for people browsing the visual-style library. It is a compact introduction to the style, not an instruction manual.
 
-The card should explain:
-- the visual logic and defining principles of the style;
-- the observable parameters that help distinguish it;
-- how to translate those principles into prompt language;
-- how to adapt the guidance to different subjects, scenes, and creative tasks;
-- which parameters are conditional and apply only when the relevant subject/material/object is present;
-- common prompt-writing errors and what may weaken or distort the style;
-- sources, evidence, and uncertainty.
+Each style card should contain:
 
-Keep three layers separate:
-1. **User brief/references:** what must appear in this particular image or video.
-2. **Style card:** how that content should be visually rendered and how to express that in prompt language.
-3. **Model instruction file:** how to format and parameterize the prompt for the chosen model/version.
+1. **Style ID and name** — for example, `VS-001 — PHOTOREALISM`.
+2. **Category/type** — make clear that this is a visual style.
+3. **Short human-readable definition** — what the style looks like in plain language.
+4. **Characteristic visual traits** — a concise set of visible features that help a person recognize the style.
+5. **When to use it** — the kind of visual result it is useful for.
+6. **Numbered visual references** — curated example images that demonstrate the style. Give each reference a stable ID tied to the style, e.g. `VS-001-REF-01`, `VS-001-REF-02`. References should demonstrate the style's visual language, not prescribe a mandatory subject, story, palette, or composition.
+7. **AI STYLE INSTRUCTION** — a clearly visible link to the matching detailed style-instruction file in `style-instructions/`. This is the file a person supplies to an AI assistant together with the target model's own instruction file.
 
-The card's prompt-writing guidance is model-agnostic. Exact syntax, reference handling, settings, and workflow belong in the model instruction file.
+Keep the Telegram card scannable. Do not put long prompt-writing rules, technical explanations, source histories, or model-specific settings in it. The numbered visual references belong with the Telegram card as its image examples; do not invent or publish reference IDs before the examples are actually selected and assigned.
 
-### 8.1 Cross-model portability is mandatory
+### 8.2 AI style-instruction file
 
-A visual-style card defines the style independently of any one generator. The same style (for example, Photorealism) must be usable with every supported image and video model, even though its practical expression will differ by model and task mode.
+The detailed file in `style-instructions/` is for the AI assistant, not a human-facing Telegram post. It must teach the AI what the visual style means and how to apply it to the user's actual brief.
+
+It should include, where relevant:
+
+- operational definition and scope boundaries;
+- defining visual principles and observable parameters;
+- conditional guidance for subjects/materials only when they are present;
+- how to translate the style into prompt language;
+- how to adapt the same visual style across different subject types, shot sizes, still images, and video;
+- what not to invent or overuse;
+- common visual failure modes and diagnostic guidance;
+- a reusable evaluation checklist;
+- sources, evidence levels, uncertainties, and validation status.
+
+The style instruction is **model-agnostic**. It must not contain a fixed scene, subject identity, story, clothing, location, or default palette. It must not hard-code syntax or settings for one generator.
+
+### 8.3 How the two style artifacts are used
+
+For a generation task, the AI assistant receives:
+
+1. the user's brief and relevant project references;
+2. the chosen style's AI instruction file from `style-instructions/`;
+3. the exact target model/version/task-mode instruction file from `models/`.
+
+The style file explains **what visual language to achieve and how to reason about it**. The model file explains **how to express and execute that intention in the selected model**. The user brief defines **what must be depicted**.
+
+The final prompt is composed from all three sources. Do not substitute the style instruction for the model instruction or vice versa.
+
+### 8.4 Cross-model portability is mandatory
+
+A visual-style instruction defines the style independently of any one generator. The same style (for example, Photorealism) must be usable with every supported image and video model, even though its practical expression will differ by model and task mode.
 
 When preparing work:
-1. Read the selected style card and extract its general visual principles.
+1. Read the selected style instruction and extract its general visual principles.
 2. Read the target model's own instruction file.
 3. Translate the same style intention into that model's supported prompt structure, reference roles, controls, and modality.
 4. Preserve the style's defining visual logic while adapting wording and technical execution.
 5. Evaluate whether the style survives the handoff between image and video models.
 
-Never define a style as “the Qwen look,” “the MiniMax look,” or a model-specific prompt recipe. Do not copy one model's syntax into another model. A model's limitations or failure to render a style successfully do not redefine the style itself.
+Never define a style as “the Qwen look,” “the MiniMax look,” or a model-specific prompt recipe. A model's limitations or failure to render a style successfully do not redefine the style itself.
 
 Keep findings in the correct layer:
-- style-level findings update the model-agnostic style card;
+- style-level findings update the AI style-instruction file;
 - model/version/workflow findings update that model's instruction file;
-- project-specific subject, story, setting, palette, and continuity details stay in the project brief or continuity bible;
+- project-specific subject, story, setting, palette, character design, and continuity details stay in the project brief or continuity bible;
 - editing and assembly findings stay in the production record.
 
-Do not make compatibility matrices, compatibility ratings, or cross-category compatibility analysis mandatory parts of cards. The final card structure will be reviewed with the owner after the model files are prepared.
+Do not make compatibility matrices, compatibility ratings, or cross-category compatibility analysis mandatory parts of cards or style instructions. The final card/schema structure can be reviewed with the owner as the library develops.
 
 ## 9. Human-facing model cards for Telegram
 
@@ -191,14 +217,14 @@ Do not start by writing generation prompts when the story is still unclear. Firs
 
 For current or culturally specific premises, verify the reference and its timing before relying on it. Do not replace a distinctive user concept with a generic plot. Develop the idea while retaining its core comic/dramatic engine.
 
-## 11. Using cards to prepare a generation prompt
+## 11. Using style and model instructions to prepare a generation prompt
 
 When the user describes a project:
 1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
-2. identify the selected visual style or element;
-3. use the card to understand its visual principles and how to express them in prompt language;
-4. adapt only the relevant visual parameters to the actual subject and scene;
-5. consult the target model's instruction file for prompt structure, supported references, syntax, and settings;
+2. identify the selected visual style and consult its AI style-instruction file in `style-instructions/`;
+3. extract the relevant model-agnostic visual principles without importing example-specific subject details;
+4. consult the exact target model/version/task-mode instruction file in `models/`;
+5. translate the style intent into the model's own prompt structure, syntax, reference roles, controls, and settings;
 6. compose the prompt without adding arbitrary content that the user did not request.
 
 Do not turn examples inside a style card into mandatory scene details. Do not add a particular hair colour, garment, age, object, or location merely because it appeared in an illustrative example.
@@ -209,7 +235,7 @@ GitHub is the source of truth for the reusable library: style/visual-element car
 
 Do not add a specific user's story, screenplay, storyboard, continuity bible, shot-by-shot production plan, project references, generated images, clips, editing project, audio assets, or finished video to GitHub unless the owner explicitly asks. A reusable guide explaining **how** the assistant should develop stories may live in GitHub; the actual story and production materials remain outside the library.
 
-- GitHub is the structured source of truth for schemas, cards, model instruction files, and project rules.
+- GitHub is the structured source of truth for schemas, human-facing Telegram cards, AI style-instruction files, model-specific instruction files, and project rules.
 - Telegram is the human-facing library interface, organized by topics/categories.
 - Prepared introductions, model instructions, and approved cards are published to the corresponding group locations.
 - Do not claim automatic publishing or synchronization until the backend, Telegram API integration, topic mapping, and deployment are implemented and tested.
@@ -233,6 +259,7 @@ Do not add a specific user's story, screenplay, storyboard, continuity bible, sh
   11. COMPLETE VISUAL RECIPES — VR
 - Initial example card: `VS-001 — PHOTOREALISM`.
 - The user's quality standard favors detailed, concrete visual observations over generic prompt adjectives.
+- Visual styles have two separate artifacts: a concise Telegram card with numbered visual references and an `AI STYLE INSTRUCTION` link, plus a detailed model-agnostic AI style-instruction file in `style-instructions/`. To generate, provide that style file together with the exact model/task-mode instruction from `models/`.
 - The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
 - The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content. The same style must be adaptable across different image and video models through each model's separate instruction file.
 - Story development must have its own reusable AI guide, separate from style cards and model-specific instructions.
