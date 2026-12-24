@@ -194,7 +194,7 @@ Use accessible language first. Keep specialist terminology where it adds precisi
 
 ## 10. AI usability check
 
-An AI system reading the card should be able to:
+An AI system reading the detailed AI style-instruction file should be able to:
 
 - explain what the selected style or element means without relying only on its name;
 - identify its defining visual principles and relevant parameters;
@@ -203,10 +203,10 @@ An AI system reading the card should be able to:
 - preserve content, identity, appearance, and scene details supplied by the user;
 - avoid inventing fixed hair, eye, or skin colour, age, clothing, pose, objects, or setting;
 - distinguish conditional parameters (relevant only when a certain object/material/subject is present) from universal principles;
-- combine the card's model-agnostic guidance with the separate instruction file for the target model;
+- combine the style instruction's model-agnostic guidance with the separate instruction file for the target model;
 - recognize evidence gaps and uncertainty.
 
-If the card causes the AI to reproduce one example's subject details instead of applying the visual language to the user's requested content, it is not ready.
+If the AI style-instruction file causes the AI to reproduce one example's subject details instead of applying the visual language to the user's requested content, it is not ready.
 
 ## 11. Research handoff format
 
