@@ -32,4 +32,8 @@ The research method is defined in `docs/RESEARCH_TEMPLATE.md`.
 
 The file `visual-card.schema.yaml` is a deprecated pointer. The JSON file is the current draft reference only, pending the structure review.
 
+## Current research drafts
+
+- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — first visual-style research handoff; awaiting owner review and validation through the image/video project.
+
 Example IDs: `VS-001`, `CS-001`, `CP-001`, `LT-001`, `PO-001`, `MT-001`, `CC-001`, `TW-001`, `FS-001`, `DT-001`, `VR-001`.
