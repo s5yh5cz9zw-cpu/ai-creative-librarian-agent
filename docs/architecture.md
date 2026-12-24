@@ -4,10 +4,10 @@
 
 AI Creative Library is one visual-knowledge system with two ways to use it:
 
-- **Human interface:** browse, understand, compare, select, and combine visual elements.
-- **AI interface:** read structured knowledge, reason about parameters and relationships, and translate selected knowledge into target-model instructions.
+- **Human interface:** understand what a visual element means and decide whether to use it in a project.
+- **AI interface:** learn the element's visual logic and use it to write better, task-appropriate prompts.
 
-The two interfaces use the same underlying knowledge. GitHub is the canonical, versioned source of truth. Telegram is the human-facing browsing, navigation, and sharing interface.
+The same knowledge serves both audiences. GitHub is the canonical, versioned source of truth. Telegram is the human-facing browsing, navigation, and sharing interface.
 
 ## 2. Knowledge layers
 
@@ -21,20 +21,24 @@ The two interfaces use the same underlying knowledge. GitHub is the canonical, v
 
 ## 3. Separation of concerns
 
-- A library card explains a visual element in a model-agnostic way.
-- A model instruction file explains how a specific model/version works and how to express instructions for it.
-- A project brief describes the concrete task, subject identity, references, scene, and desired outcome.
-- A composed prompt/instruction set is produced by combining the relevant card knowledge, model instruction file, and project brief.
+- **A library card** explains what a visual element or style is, which visual principles define it, and how an AI assistant should express those principles in a prompt.
+- **A model instruction file** explains how a specific model/version works: its prompt format, reference handling, settings, and workflow.
+- **A project brief and references** define what the user actually wants to depict: subject, identity, appearance, action, objects, setting, and other task-specific content.
+- **A composed prompt** is created by preserving the user's brief, applying the card's visual-language guidance, and expressing it according to the target model's instructions.
 
-Do not put a model's exact syntax or settings into general style knowledge. Do not let a visual-style card define a person's identity. Model-specific adaptations may be linked from a card, but the complete technical guidance lives in the model's own file.
+A style card must not dictate arbitrary subject details. It must not assume a particular person, hair/eye/skin colour, age, outfit, pose, prop, location, or story unless that detail is inherently part of the researched element. It teaches the AI how to communicate the style, not what the image must contain.
+
+Keep model-specific syntax and settings out of general style knowledge. Keep the card model-agnostic and let the model instruction file handle model-specific implementation.
 
 ## 4. End-to-end library workflow
 
-Research brief → source gathering and analysis → evidence-backed research handoff → structured card draft → schema validation → review → generation-model testing where relevant → approved/validated card → Telegram publication.
+Research brief → source gathering and analysis → evidence-backed research handoff → structured card draft → review of the card structure → model-specific prompt guidance is tested where relevant → material is made available in the library.
 
 For an actual generation project:
 
-Project brief + selected cards + target-model instruction file → compatibility analysis → model-appropriate prompt and settings → generation → evaluation → documented test record → knowledge update where justified.
+User brief and references + selected visual card + target-model instruction file → prompt that preserves requested content and communicates the chosen visual language in the model's required format → generation → evaluation → recorded observations.
+
+The library does not require cards to contain compatibility matrices or to score combinations of categories. Users choose the elements they want to bring into a project.
 
 ## 5. Repository layout
 
@@ -49,9 +53,9 @@ Project brief + selected cards + target-model instruction file → compatibility
 
 ## 6. Evidence and lifecycle
 
-A card moves through explicit stages: `draft` → `research_in_progress` → `ready_for_review` → `approved` → `validated`. A card may return to research or testing when new evidence appears. Approval means the knowledge is reviewed; validation means the stated validation scope has actually been tested.
-
 Keep official documentation, research-backed claims, experiments, hypotheses, and validated patterns distinguishable. Record model version, mode, workflow, settings, and reference roles for relevant tests.
+
+The exact card fields and lifecycle are still being reviewed with the project owner. The current JSON Schema is provisional and must not be treated as an approved final structure. In particular, compatibility/relationship fields are not an agreed requirement.
 
 ## 7. Telegram boundary
 
