@@ -65,3 +65,10 @@ Use [MODEL_INSTRUCTION_TEMPLATE.md](MODEL_INSTRUCTION_TEMPLATE.md) when creating
 
 > Перед созданием промпта Мишка должен прочитать инструкцию целиком. В ней описаны особенности именно базовой Qwen Image 2.1; не переносить в неё настройки Turbo или Pro.
 
+### Qwen Image 2.1 — Image Editing
+
+**Отдельная инструкция:** [Qwen Image 2.1 — AI Working Instructions: Image Editing](qwen-image-2.1-image-edit.md)
+
+**Статус:** начальный исследовательский черновик на основе официальной документации QwenLM и Comfy-Org, а также официального Image Edit workflow. Локальные тесты на MacBook M5 Max ещё предстоит провести. Инструкция охватывает single-image editing, multi-reference editing, локальные правки, настройки ComfyUI и отдельный необязательный Prompt Enhancer PE-I2I.
+
+> Это отдельный режим работы. Не переносить автоматически правила T2I на Image Edit и не считать Prompt Enhancer обязательным.
