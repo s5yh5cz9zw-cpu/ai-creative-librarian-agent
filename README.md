@@ -64,22 +64,12 @@ These files are designed to be supplied to an AI assistant as context before ask
 - `data/cards/` — structured visual knowledge cards.
 - `data/schemas/` — machine-readable card structures and validation schemas.
 - `models/` — self-contained, model-specific instruction files.
-- `docs/` — research process, architecture, operating guide, roadmap, and human-facing group documentation.
+- `docs/` — research process, architecture, operating guide, and human-facing group documentation.
 - `bot/` — Telegram bot application and publishing workflow.
-
-## Agreed project sequence
-
-1. Complete the documentation foundation.
-2. Prepare the Telegram group's main-page guide and the instruction files for the models currently used.
-3. Publish these materials in the Telegram group.
-4. Create the first style card: `VS-001 — PHOTOREALISM`.
-5. Test the card and use it to complete the first project.
-
-The detailed sequence is maintained in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Current status
 
-The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema still needs to be tested against a real card. The group guide, individual model instruction files, the first card, and practical validation are upcoming stages. The Telegram bot and production deployment are not implemented yet.
+The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema still needs to be tested against a real card. The group guide, individual model instruction files, the first card, and practical validation are upcoming work. The Telegram bot and production deployment are not implemented yet.
 
 ## Security
 
