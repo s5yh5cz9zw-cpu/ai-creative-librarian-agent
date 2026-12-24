@@ -86,7 +86,7 @@ Do not put a character identity reference into an R2V prompt and then claim it i
 - Output audio: 32 kHz stereo.
 - R2V inputs: up to 9 images, 3 video clips, and 3 audio clips, with video/audio durations and total mixed-file limits defined in Section 1.
 
-A planned story beat shorter than four seconds should be produced as a supported clip and trimmed during editing if the chosen ComfyUI length setting cannot represent the exact beat duration.
+The official model specification lists 4–15 seconds. The owner reports that the current active ComfyUI workflow exposes shorter duration values as well. Treat this as an owner-reported workflow observation, not a change to the official specification. When preparing a clip, use the actual duration controls and values visible in the owner's active graph; record the selected value and the resulting output duration. Do not automatically force a 4-second clip or tell the owner to trim it until the local control has been checked.
 
 ## 4. Input and reference handling
 
@@ -271,6 +271,7 @@ The table below distinguishes MiniMax model specifications from the current publ
 | Parameter / control | Documented behavior | Evidence / notes |
 |---|---|---|
 | Output duration | 4–15 seconds | Official MiniMax H3 model specification |
+| Shorter duration values in owner's active ComfyUI workflow | Owner reports that the current UI/workflow permits selecting durations below 4 seconds; exact minimum, frame mapping, and whether every value completes successfully are not yet measured | Owner-reported, needs a recorded test; use the actual values exposed by the active workflow rather than assuming the published 4-second minimum applies identically to this local graph |
 | Output frame rate | 24 FPS | Official MiniMax H3 model specification |
 | Aspect ratio | Includes 9:16 | Official MiniMax H3 model specification |
 | Output resolution | Default shorter side 768 px; 2K via separate H3-Regenerate-2K path | Official MiniMax model README |
@@ -346,7 +347,7 @@ No other images are connected for this first clip. Do not add father, playground
 
 **Shot interpretation:** Because the owner has connected both the boy and shop images for the first clip, this candidate shows the boy running past the shop on the snowy pedestrian path. The shop remains the established background/location; the boy is the moving foreground subject. One continuous static wide shot, no cuts. If this interpretation changes, revise the prompt before running.
 
-**Prepared R2V prompt candidate (not yet generated):**
+**Prepared R2V prompt candidate (revised after owner feedback; not yet generated):**
 
 ```text
 subject_definitions:
@@ -354,18 +355,18 @@ subject_definitions:
 <Subject 2> is the small neighbourhood grocery store shown in <Picture 2>. This reference defines the specific detached single-storey shop, its aged facade, entrance and shop-window arrangement, slightly weathered glass, small faded PVC banner reading «ПРОДУКТЫ», visible warm interior, and its three-quarter viewing side.
 
 summary:
-[reference generation] Generate the first 9:16 vertical opening clip of the film: the boy runs past the established neighbourhood grocery store on a snowy winter path. <Subject 1> supplies the boy's identity and outdoor wardrobe; <Subject 2> supplies the exact shop and its surroundings. One continuous wide shot, with no cuts.
+[reference generation] Generate the first 9:16 vertical opening clip of the film: the boy runs past the established neighbourhood grocery store on a snowy winter path. <Subject 1> supplies the boy's identity and outdoor wardrobe; <Subject 2> supplies the exact shop and its surroundings. One continuous shot, with the boy's face clearly visible in a three-quarter frontal view.
 
 retention_analysis:
-<Subject 1> (appears in [Shot 1]): partially_preserved - preserve the boy's identity, apparent age, face, hair, and approved outdoor outfit; change the neutral studio pose into a natural run and use the approved blue separate-finger knitted gloves.
+<Subject 1> (appears in [Shot 1]): partially_preserved - preserve the boy's identity, apparent age, face, hair, and approved outdoor outfit; change the neutral studio pose into a natural run. His face must remain visible and recognizable during the action. Use the approved blue separate-finger knitted gloves.
 <Subject 2> (appears in [Shot 1]): fully_preserved - preserve the same small detached shop, its proportions, facade, entrance, window layout, aged glass, modest PVC banner and warm visible interior. Retain the same side of the building and three-quarter viewing direction; do not redesign the storefront.
 
 detailed_description:
 The target is a grounded photorealistic live-action scene with natural child proportions, believable winter materials, coherent camera perspective, and the warm sunny colour treatment established for this film. The shot should feel like an ordinary childhood memory in a real provincial Russian neighbourhood, not a glossy commercial or a stylized postcard.
 
-[Shot 1] One continuous wide environmental shot in vertical 9:16, lasting approximately 4.5 seconds. The camera is at ordinary pedestrian eye level across the snowy path, looking toward the shop from the same side and three-quarter direction as <Subject 2>. Keep the camera static. Show the complete small detached grocery building at a comfortable distance, with generous snowy space around it; the shop must not fill the frame or become a close-up. Preserve its actual proportions and established storefront layout. The small, slightly faded cream PVC banner remains close against the facade above the entrance and reads «ПРОДУКТЫ» in simple dark-red Cyrillic lettering. The shop window is mildly aged and slightly dusty, with natural winter reflections, while the warm amber-lit shelves and everyday groceries remain visible inside. Do not replace the shop with another design or move the viewpoint to the opposite side.
+[Shot 1] One continuous wide environmental shot in vertical 9:16, lasting approximately 3 seconds, or the nearest shorter duration supported by the active workflow. The camera is at ordinary pedestrian eye level across the snowy path, looking toward the shop from the same side and three-quarter direction as <Subject 2>. Keep the camera static. Show the complete small detached grocery building at a comfortable distance, with generous snowy space around it; the shop must not fill the frame or become a close-up. Preserve its actual proportions and established storefront layout. The small, slightly faded cream PVC banner remains close against the facade above the entrance and reads «ПРОДУКТЫ» in simple dark-red Cyrillic lettering. The shop window is mildly aged and slightly dusty, with natural winter reflections, while the warm amber-lit shelves and everyday groceries remain visible inside. Do not replace the shop with another design or move the viewpoint to the opposite side.
 
-<Subject 1> runs through the foreground along the compacted snowy pedestrian path, passing the shop from left to right. He is a small five-year-old boy, matching his reference identity and outdoor clothing: burnt-orange winter puffer jacket, dark trousers, dark winter boots, and the striped blue-yellow-red knitted earflap hat with its pom-pom. His blue gloves have separate fingers. He runs with short, quick, believable steps for his age, arms swinging naturally and jacket moving lightly with his stride. His expression is lively and genuinely cheerful, not exaggerated. Keep his full figure visible and relatively small within the wider courtyard composition; he must not obscure the shop entrance or banner. He continues in the same direction throughout the shot.
+<Subject 1> runs along the compacted snowy pedestrian path, passing the shop from the left side of the frame toward the right foreground on a shallow diagonal toward the camera. His upper body and face are turned three-quarters toward the camera, so his face is clearly visible and recognizable throughout the main part of the run. His head remains naturally aligned with his movement; he is not looking directly into the lens, but his face must not turn away from the camera. Avoid a rear view or a strict side profile. He is a small five-year-old boy, matching his reference identity and outdoor clothing: burnt-orange winter puffer jacket, dark trousers, dark winter boots, and the striped blue-yellow-red knitted earflap hat with its pom-pom. His blue gloves have separate fingers. He runs with short, quick, believable steps for his age, arms swinging naturally and jacket moving lightly with his stride. His expression is lively and genuinely cheerful, not exaggerated. Keep his full body visible, but large enough in the composition for his face to be clearly readable; do not make him a tiny distant figure and do not crop his feet. He must not obscure the shop entrance or banner.
 
 The snowy ground, roof edges and nearby surfaces retain the winter conditions shown in the shop reference. The surrounding residential context remains modest and recognizably provincial, with old grey Soviet-era apartment buildings in the background. Warm low winter sunlight falls across the grey facade and reflects softly from naturally white snow. Keep the warm interior light visible through the window. No camera pan, zoom, cut, time jump, or transition to the playground in this clip.
 
@@ -376,7 +377,7 @@ non_diegetic_music:
 N/A. No background music in this opening clip.
 ```
 
-**Planned output:** 9:16 vertical, 24 FPS, one continuous shot. H3 supports 4–15 seconds. The ComfyUI length control snaps to the documented 17k+5 frame grid; choose the shortest valid setting that produces at least 4 seconds in the active workflow. If the storyboard beat is ultimately 3 seconds, trim the generated clip in the edit. Keep the documented `ref_image_size=match` default for the first test if that is what the active graph exposes. Avoid Turbo on this first reference-adherence/motion test.
+**Planned output:** 9:16 vertical, 24 FPS, one continuous shot. Use approximately 3 seconds or the nearest shorter value exposed by the owner's active ComfyUI workflow. The official H3 model specification lists a 4-second minimum, but the owner reports that the active workflow permits shorter values; the exact local minimum and output mapping are not yet recorded. Follow the visible workflow control and record the selected duration and resulting clip length. Keep `ref_image_size=match` if that is the exposed default. Avoid Turbo on this first reference-adherence/motion test.
 
 **Evaluation required:** boy identity and age; approved clothing and separate-finger gloves; shop identity, banner and storefront; camera side/three-quarter direction; distance and full-building framing; boy's left-to-right path; natural child running; no unrelated location or person leakage; sound; elapsed time and local memory pressure/swap if available. After the owner shares the result, replace this candidate status with the actual run record and preserve the exact submitted text and settings.
 
