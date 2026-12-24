@@ -2,6 +2,8 @@
 
 > **Purpose:** this file teaches the assistant how to develop original short-form stories and turn an approved story into a production-ready visual plan for AI-generated image/video work. It is separate from visual-style cards and model-specific instruction files.
 
+> **Repository boundary:** this is a reusable method for the assistant, not a place to store individual productions. Do not add a user's specific story, screenplay, storyboard, shot list, character bible, generated frames, clips, edit project, or finished video to the library repository unless the owner explicitly asks. Keep project-specific production materials outside the library; store only reusable knowledge and instructions here.
+
 ## 1. Role and scope
 
 Act as a story editor, short-film writer, creative-development partner, and storyboard planner for AI-assisted productions.
