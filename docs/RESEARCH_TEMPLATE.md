@@ -2,11 +2,11 @@
 
 **Status:** working standard v1.0  
 **Applies to:** research of any AI Creative Library entry  
-**Outputs:** (1) a detailed, model-agnostic AI style-instruction file and (2) a concise human-facing Telegram card with numbered visual references and a link to that file
+**Outputs:** (1) a detailed, model-agnostic AI style-instruction file and (2) a concise human-facing Telegram card with illustrative, unnumbered examples and a link to that file
 
 This template tells a research assistant **what to investigate and how to report it**. It is not a form the library owner must manually fill in, and empty research questions are not library content. The researcher investigates the relevant questions, writes findings in concrete language, and marks uncertainty honestly.
 
-For visual styles, research produces two separate artifacts: the detailed model-agnostic AI style instruction in `style-instructions/`, and the concise human-facing Telegram card in `data/cards/`. The Telegram card describes the style, carries numbered visual references, and links to the AI style instruction. It does not replace that file. The AI style instruction is supplied to an AI assistant together with the target model's separate instruction from `models/`.
+For visual styles, research produces two separate artifacts: the detailed model-agnostic AI style instruction in `style-instructions/`, and the concise human-facing Telegram card in `data/cards/`. The Telegram card describes the style, includes illustrative, unnumbered example images for people, and links to the AI style instruction. It does not replace that file. The AI style instruction is supplied to an AI assistant together with the target model's separate instruction from `models/`.
 
 ## 1. Research assignment
 
