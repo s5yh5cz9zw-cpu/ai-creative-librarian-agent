@@ -1,219 +1,275 @@
 # VS-001 — PHOTOREALISM
 
-> **Status:** Research handoff / first card draft. Not yet approved as the final library card.  
+> **Status:** Working style card — ready for owner review and practical validation.  
 > **Category:** Visual Styles (VS)  
 > **Intended media:** Still image and video  
-> **Research checked:** 2026-12-24
+> **Scope:** Model-agnostic visual language for AI image and video generation  
+> **Research checked:** 2026-12-24  
+> **Validation status:** Core principles are research-backed; cross-model performance has not yet been validated.
 
-## 1. Scope and working definition
+## 1. Human overview
 
-For AI Creative Library, **Photorealism** means a visual rendering approach in which the result is perceived as a plausible photograph or live-action camera capture of the requested subject and scene.
+**Photorealism** is a visual rendering approach in which an image or moving sequence looks like a plausible photograph or live-action camera capture of the requested subject and scene.
 
-The effect does not come from detail density alone. It comes from the coherence of several photographic systems working together: spatial perspective, lens and focus behavior, lighting and exposure, material response, color, and the amount and placement of visible detail. A photograph can be soft, grainy, imperfect, brightly lit, low-contrast, or highly controlled and still be photorealistic if those properties make sense for the depicted capture.
+The effect is created by the coherence of the whole picture: believable space and perspective, plausible camera and focus behaviour, consistent light and exposure, material-specific surface response, appropriate detail, and coherent colour. High detail alone does not create realism.
 
-**Terminology boundary:** in art history, *Photorealism* also names a late-1960s/1970s movement in painting and sculpture that used photographs as source material. That historical movement is not the scope of this AI visual-style entry. This card uses the term for photographic-looking image/video rendering. If the library later needs the art-historical movement, it should receive a separate entry or a clearly distinguished sub-entry.
+Photorealism can be clean, polished, colourful, bright, soft, grainy, documentary-like, or carefully staged. These are possible photographic treatments, not fixed requirements of the style.
 
-Photorealism does **not** prescribe a default subject, person, age, body, skin or hair color, clothing, object, location, time of day, palette, composition, camera angle, or story. Those come from the user's brief and references.
+**Choose it when:** the requested result should read as a real captured scene rather than an illustration, painting, graphic, or visibly synthetic render.
 
-## 2. What makes the style recognizable
+**The style does not choose the subject or art direction.** It does not prescribe a person, identity, age, appearance, clothing, location, story, palette, composition, mood, or camera angle. Those come from the user's brief and references.
 
-### 2.1 Camera-plausible space and perspective
+## 2. Scope and boundaries
 
-- Objects and people occupy a coherent three-dimensional space.
-- Relative size, distance, overlap, horizon, verticals, and perspective remain plausible for the stated viewpoint.
-- Lens perspective and focal-length character should support the requested camera distance and framing. A wide-angle view can emphasize spatial depth; a longer focal length can compress the apparent distance between foreground and background. Do not use lens language as decoration or specify a focal length unless it helps clarify the image.
-- Avoid inconsistent scale, warped geometry, or perspective that changes without a reason.
+This entry uses *Photorealism* in the practical AI-creation sense: photographic-looking rendering for still images and video. It does not cover the historical Photorealism movement in painting and sculpture.
 
-**Prompt implication:** describe the shot size, viewpoint, camera distance, and perspective when they materially affect the result. Add lens character only when it helps establish the intended photographic viewpoint.
+Keep three layers separate:
 
-**Evidence:** Canon's lens guide explains how focal length changes the appearance of perspective and the foreground/background relationship. Research-backed.
+1. **User brief and references — content:** who or what appears, what happens, where it happens, and any required design or story details.
+2. **VS-001 — visual rendering:** what makes the result look like a plausible camera capture and how to communicate those properties.
+3. **Target-model instruction — execution:** the exact prompt format, reference roles, controls, settings, and workflow supported by the selected model/version.
 
-### 2.2 Focus and depth of field
+Photorealism is not a guarantee that depicted events are real or documentary evidence. It describes the visual treatment, not the truth of the content.
 
-- Sharpness is organized around a plausible focus plane rather than applied equally to every surface.
-- Focus falls off gradually with distance; transitions from sharp to soft are not necessarily abrupt.
-- Background blur and bokeh are optional photographic choices, not mandatory signs of realism.
-- Depth of field depends on several linked conditions, including aperture, focal length, focus distance, shooting distance, and the distance between subject and background.
+## 3. Defining visual principles
 
-**Prompt implication:** specify what should be in focus and whether the scene needs shallow or deep depth of field. Use shallow focus only when appropriate to the shot and subject-background separation. Do not ask for maximum blur in every image.
+The principles below are the style's shared visual target. They are not a mandatory checklist for every image. Apply only the dimensions relevant to the requested subject, shot, and medium.
 
-**Evidence:** Canon and Cambridge in Colour explain the factors that determine depth of field; Nikon describes shallow and deep depth of field as deliberate choices in video. Research-backed.
+### 3.1 Spatial coherence and camera viewpoint
 
-### 2.3 Lighting, exposure, and tonal structure
+- People, objects, and environments occupy a coherent three-dimensional space.
+- Scale, distance, overlap, horizon, verticals, and contact with the ground or other surfaces make sense from the chosen viewpoint.
+- Camera height, position, distance, and orientation support the requested framing.
+- Lens distortion, if visible, is plausible for the chosen optical character; it should not appear as arbitrary warping.
 
-- Light has a coherent direction, size/softness, intensity, and falloff across the scene.
-- Highlights, midtones, and shadows respond to the same lighting environment.
-- Cast shadows, contact shadows, reflections, and translucent effects should agree with the position and character of the light.
-- Exposure preserves useful detail in important bright and dark areas unless clipping or silhouette is part of the brief.
-- White balance and color temperature should be plausible for the described light sources; the style itself does not impose a warm, cool, neutral, or desaturated palette.
+**Important optical distinction:** geometric perspective is determined primarily by camera position relative to the scene. Focal length controls angle of view and framing. The familiar impression of perspective compression usually appears when the camera moves farther away to keep the subject similarly sized in frame while using a longer focal length. Do not treat a lens number as a magic realism setting.
 
-**Prompt implication:** describe the existing or intended light by its observable behavior. Keep the same light logic across related shots. Do not add a dramatic rim light, glossy highlight, or colored reflection unless the scene supports it.
+**Prompt implication:** describe camera position, height, distance, framing, and spatial relationships when they matter. Mention a lens or focal length only when it clarifies the intended field of view or optical character.
 
-**Evidence:** specialist photography and editing guidance identifies exposure, contrast, highlights, shadows, and white balance as foundational adjustments; over-processing can remove detail and make skin or other surfaces look artificial. Research-backed.
+### 3.2 Focus and optical behaviour
 
-### 2.4 Material and surface response
+- Focus is organized around a plausible focal plane or subject rather than making every surface equally sharp.
+- Depth of field suits the shot size, subject distance, and desired environmental context.
+- Defocused areas transition plausibly; bokeh is an optical characteristic, not an automatic decoration.
+- Motion blur, when present, corresponds to the movement and capture conditions.
 
-When a material is present, it should read as that material through its visible surface and light response:
+**Prompt implication:** identify the important focus target and decide whether the scene needs shallow, moderate, or deep focus. Do not request extreme background blur for every portrait or shot.
 
-- fabric: weave or knit scale where visible, thickness, folds, tension, and sheen appropriate to the fabric;
-- skin: natural tonal and surface variation without uniform smoothing or exaggerated pore emphasis;
-- hair/fur: coherent strand or clump structure, direction, volume, and response to light;
-- metal: reflections and highlights consistent with its finish and surrounding environment;
-- glass/liquid: plausible transparency, refraction, reflections, edge highlights, and interaction with the background;
-- wood, stone, paper, plastic, and other surfaces: distinct texture scale and reflectance rather than one generic glossy surface.
+### 3.3 Light, exposure, and tonal structure
 
-These are conditional dimensions. Include only the materials actually present in the user's subject or references. Do not require skin, cloth, glass, or any other material in every prompt.
+- The direction, size/softness, intensity, and falloff of light remain coherent across the scene.
+- Highlights, midtones, shadows, cast shadows, and contact shadows belong to the same lighting environment.
+- Reflections, translucency, and reflected colour make sense in relation to nearby sources and surfaces.
+- Exposure preserves useful detail in important highlight and shadow areas unless clipping, silhouette, or another deliberate capture effect is part of the brief.
+- White balance and colour temperature respond plausibly to the light sources.
 
-**Prompt implication:** name the material and describe only the surface properties that distinguish it in the current scene. Avoid relying on generic words such as “realistic,” “premium,” or “natural” to create material detail.
+**Prompt implication:** describe the light by its visible behaviour: where it comes from, how soft it is, what it illuminates, and what falls into shadow. Do not add a rim light, glossy highlight, coloured reflection, or dramatic contrast unless the scene supports it.
 
-**Evidence status:** practical prompt-writing synthesis based on photographic surface observation; requires further example-based validation in the library's image/video tests.
+### 3.4 Material and surface response
 
-### 2.5 Detail and texture
+A surface should read as the material specified by the user or visible in the reference. Its texture, reflectance, thickness, transparency, and response to light should agree with that material.
 
-- Detail is selective and appropriate to subject scale, lens, focus, lighting, and output framing.
-- Fine texture should be visible where the image has enough resolution and focus to show it; it should not be uniformly stamped over the whole image.
-- Microtexture should not become random noise, sharpening halos, artificial skin pores, or repetitive surface patterns.
-- A clean digital photograph does not need visible grain, dust, scratches, chromatic aberration, or lens flare.
+Use these as conditional examples, not mandatory content:
 
-**Prompt implication:** state which surfaces need readable detail and how it should behave. Do not use “8K,” “ultra-detailed,” or “sharp everywhere” as substitutes for photographic logic.
+- **Skin:** plausible tonal variation and surface texture at the scale supported by the framing; avoid uniform smoothing and exaggerated pore patterns.
+- **Hair and fur:** coherent strand or clump structure, direction, volume, and light response.
+- **Fabric:** weave or knit only where it can be seen; believable thickness, drape, seams, folds, stretch, and sheen for the actual textile and fit.
+- **Metal:** highlights and reflections consistent with its finish and surrounding environment.
+- **Glass and liquid:** plausible transparency, refraction, reflections, edge highlights, and interaction with the background.
+- **Wood, stone, paper, plastic, concrete, and other surfaces:** material-specific texture scale and reflectance rather than one generic glossy or smooth treatment.
 
-**Evidence status:** partly supported by photography optics and specialist retouching guidance; the specific AI failure patterns remain hypotheses until tested systematically.
+**Prompt implication:** name the actual material and describe the few surface properties that distinguish it in the current shot. Do not say only “realistic texture”; do not invent a material that the brief does not specify.
 
-### 2.6 Color and image processing
+### 3.5 Form, anatomy, and physical interaction
 
-- Color should remain plausible for the light sources, materials, camera exposure, and scene.
-- Saturation, contrast, and white balance may be restrained or stylized according to the brief; Photorealism does not require one fixed grade.
-- Skin, neutrals, and materials should not shift arbitrarily from shot to shot.
-- Retouching or grading should not erase the surface information needed to recognize the material.
+When people, animals, or objects with complex form are present:
 
-**Prompt implication:** specify a color grade only when the brief calls for one. Otherwise, describe the desired color relationships in relation to the scene and light. Avoid aggressive saturation, crushed shadows, clipped whites, and global smoothing unless explicitly requested.
+- anatomy and proportions should be plausible for the depicted subject;
+- joints, weight distribution, balance, and posture should support the action;
+- objects should have coherent volume, construction, and scale;
+- contact, support, gravity, deformation, and interaction between objects should look physically possible.
 
-**Evidence:** Adobe's photo-editing guidance recommends restraint and notes that excessive saturation, contrast that removes highlight/shadow detail, and plastic-looking skin can make edits appear processed. Research-backed, specialist guidance.
+These are conditional rendering requirements. They do not prescribe a particular body, face, pose, species, or object. Identity and appearance must come from the user's brief or references. Exact identity-preservation methods belong to the target-model instruction.
 
-### 2.7 Photographic artifacts and imperfections
+### 3.6 Detail, texture, and resolution
 
-Noise, grain, motion blur, lens flare, distortion, vignetting, dust, scratches, and chromatic aberration are **conditional capture characteristics**, not mandatory ingredients.
+- Detail is selective and appropriate to subject scale, framing, focus, lighting, and output resolution.
+- Fine texture appears where the image has enough resolution and focus to show it.
+- Detail should describe the actual surface, not become random noise, sharpening halos, artificial pores, or repetitive patterns.
+- A clean digital photograph does not need visible grain, dust, scratches, chromatic aberration, lens flare, or vignetting.
 
-Use them only when the requested camera, capture conditions, medium, or creative direction supports them. Do not add a vintage-film treatment just because the user asked for Photorealism.
+**Prompt implication:** specify which surface or feature needs readable detail and why. Do not use “8K,” “ultra-detailed,” or “sharp everywhere” as substitutes for photographic logic.
 
-**Prompt implication:** specify an artifact only when it has a clear role. Prefer a clean, plausible capture over a checklist of “imperfections.”
+### 3.7 Colour and image processing
 
-**Evidence status:** prompt-writing guidance synthesized from photographic principles; exact AI response should be tested.
+- Colour relationships remain plausible for the scene, materials, illumination, exposure, and requested grade.
+- Photorealism has no mandatory palette, saturation level, white balance, or contrast curve.
+- Strong, warm, cool, pastel, or highly saturated colours can all remain photorealistic when their interaction with light and materials is coherent.
+- Grading should not erase important surface detail or produce arbitrary shifts between related shots.
 
-## 3. What Photorealism is not
+**Prompt implication:** use the colour direction supplied by the brief. If none is supplied, do not invent a signature palette. Avoid crushed shadows, clipped highlights, excessive saturation, global smoothing, and heavy filters unless requested.
 
-- **Not “maximum detail.”** High-frequency detail without coherent optics, light, and materials can make an image look synthetic.
-- **Not mandatory shallow depth of field.** Real photographs may use deep focus.
-- **Not automatically cinematic.** Cinematic framing, dramatic lighting, lens flares, teal-orange grading, and film grain are optional creative treatments, not the definition of Photorealism.
-- **Not automatically hyperrealism.** Hyperreal appearance may intentionally exaggerate detail or presence beyond ordinary photographic plausibility.
-- **Not a fixed color palette or lighting setup.** The style adapts to the user's subject, environment, and direction.
-- **Not the historical Photorealism painting movement.** That is a separate art-historical use of the term.
+### 3.8 Temporal consistency for video
 
-## 4. AI guidance: how to write prompts in this visual language
+Across a moving shot or sequence:
 
-The assistant must first preserve the user's actual brief. The style card changes **how the requested content is rendered**, not what the image depicts.
+- identity, anatomy, clothing, objects, and environment remain coherent unless the action changes them;
+- lighting direction, exposure, white balance, contrast, and material response stay stable within the same scene;
+- camera movement and subject movement have plausible speed, acceleration, inertia, and spatial continuity;
+- motion blur follows the movement and capture character;
+- shadows, reflections, and contact relationships update coherently as things move.
 
-### 4.1 Prompt-building sequence
+A photorealistic still frame does not automatically produce photorealistic motion. Temporal stability and believable movement must be evaluated separately.
 
-1. **Start with the user's subject and scene.** Do not invent a person, product, outfit, setting, prop, or action.
-2. **Choose the relevant photographic viewpoint.** Define framing, camera height/distance, perspective, and lens character only as needed.
-3. **Set focus behavior.** Identify the focal subject or plane and choose shallow or deep depth of field only when it suits the shot.
-4. **Describe coherent light.** Specify the source/direction/softness or observable light behavior, then ensure shadows, reflections, and exposure agree.
-5. **Describe material-specific surfaces.** Include only the materials present and the properties that matter in this image.
-6. **Control color and detail.** Preserve plausible tonal relationships; avoid blanket sharpness, excessive smoothing, or decorative artifacts.
-7. **For a sequence or video, maintain continuity.** Keep subject appearance, material response, light direction, color treatment, and photographic logic consistent across related shots unless the story intentionally changes them.
+## 4. What Photorealism is — and is not
 
-This is a flexible checklist, not a fixed prompt grammar. A simple image may need only two or three of these dimensions. A complex scene may need more.
+| It is | It is not |
+|---|---|
+| A plausible photographic or live-action rendering of the requested content | A fixed scene, subject, mood, or colour palette |
+| Coherent camera viewpoint, space, focus, light, and materials | Maximum sharpness or maximum detail everywhere |
+| Material-specific surface and light response | A generic glossy, smooth, or “premium” finish |
+| A flexible photographic treatment | Mandatory shallow depth of field or bokeh |
+| Compatible with clean commercial, documentary, editorial, or cinematic photography | Automatically cinematic, vintage, gritty, desaturated, or dramatic |
+| A visual style that can be requested from different models | A model-specific look or a guarantee that every model can render it equally well |
 
-### 4.2 Adaptation by subject
+**Distinguish nearby terms:**
+- **Cinematic realism** adds choices about dramatic framing, lighting, colour grade, pacing, and mood. It can be photorealistic, but those choices are not part of Photorealism by default.
+- **Hyperrealism** often pushes perceived detail or clarity beyond ordinary photographic plausibility.
+- **Photorealism** aims for a believable photographic capture; it does not require exaggeration.
 
-- **Portrait/person:** preserve the supplied identity and requested appearance; describe skin, hair, and clothing only as relevant; make focus and light believable for the chosen shot.
-- **Fashion:** describe garment construction and material response as well as silhouette; keep the fabric's behavior consistent with its material, fit, and movement.
-- **Product/still life:** protect product geometry and markings; describe finish, reflections, contact with the surface, and shadow behavior.
-- **Architecture/interior:** prioritize perspective, scale, verticals, surface materials, windows/reflections, and coherent natural or artificial light.
-- **Landscape/nature:** describe atmospheric depth, scale, focus, weather, and the way light interacts with surfaces; do not force portrait-style bokeh.
-- **Video/live action:** retain the same photographic treatment over time; describe movement and camera behavior in a way that remains physically plausible. Temporal structure and motion controls belong to the separate video-model instruction.
+## 5. AI assistant instructions: how to use this style
 
-### 4.3 Wording principles
+The assistant must translate the user's requested content into photographic visual logic. Do not simply append “photorealistic, ultra-realistic, 8K” to a prompt.
 
-Prefer observable wording over aesthetic labels. Instead of stacking “photorealistic, ultra-realistic, 8K, masterpiece,” explain the camera viewpoint, focus, light behavior, material, and tonal result that matter.
+### 5.1 Prompt-building procedure
 
-Do not turn camera metadata into a magic recipe. A lens or aperture specification should be coherent with the shot and should not conflict with the camera distance, focus, or framing.
+1. **Preserve the brief.** Extract the requested subject, identity, action, setting, objects, composition, and references. Do not invent replacements.
+2. **Choose the camera viewpoint.** For the specific shot, determine framing, camera height, camera-to-subject distance, and the spatial relationships that need to read clearly.
+3. **Choose focus behaviour.** Decide what should be sharp and how much of the environment must remain legible. Do not default to shallow depth of field.
+4. **Describe coherent light.** Specify the source or direction, softness, falloff, and visible effect on the subject and environment. Keep shadows and reflections consistent.
+5. **Describe only relevant materials.** Use the actual material from the brief/reference and specify the surface response that makes it recognizable.
+6. **Protect form and interaction.** When relevant, make anatomy, object geometry, balance, contact, and gravity coherent.
+7. **Set colour and detail restraint.** Preserve the requested palette or grade; make detail appropriate to framing and resolution.
+8. **For video, add temporal logic.** Preserve identity, light, materials, and scene continuity while describing physically plausible motion.
+9. **Remove irrelevant instructions.** Do not mention pores in a wide street shot, bokeh in every scene, or fabric texture when no textile is visible.
 
-Do not add generic “imperfections” automatically. Do not require pores, wrinkles, freckles, sweat, grain, dust, lens flare, or blur unless the subject and brief call for them.
+This is a reasoning sequence, not a fixed prompt syntax. A simple image may need only a few of these dimensions. A complex scene may need more.
 
-Do not over-describe unchanged parts of a referenced subject. The target model's own instruction file governs its exact prompt syntax, reference handling, and parameter choices.
+### 5.2 Model-agnostic semantic anchor
 
-## 5. Video-specific application of the style
+When useful, the assistant may use the following as a compact semantic starting point, then expand only the relevant dimensions:
 
-This section describes how the still-image style transfers to video; it does not prescribe a video model's prompt syntax.
+> Render the requested content as a plausible photographic capture. Keep the camera viewpoint and spatial geometry coherent; use focus behaviour appropriate to the shot; make lighting, exposure, shadows, and reflections consistent across the scene; give each visible material its own believable surface and light response; keep detail and colour treatment appropriate to the framing and capture conditions. Do not add decorative camera artifacts or a cinematic grade unless requested.
 
-- Establish a photographic capture character for the project and apply it consistently to all shots.
-- Give every shot a reason for its shot size, viewpoint, focus behavior, and camera movement.
-- Keep exposure, white balance, light direction, contrast, and material response coherent between shots in the same scene.
-- Motion blur should correspond to the visible movement and capture character; do not blur every moving object indiscriminately.
-- Subject movement, object interaction, gravity, contact, and reflections should remain physically plausible. These are temporal/physical-continuity requirements, not unique features of Photorealism.
-- Allow deliberate changes in time, weather, location, or lighting only when the story motivates them. Show the transition rather than accidentally changing the scene.
+This is **not** a universal finished prompt and must not be copied blindly. It expresses the shared style intent. The assistant must adapt it to the actual subject, shot, and target model.
 
-For the first library video test, Photorealism will be applied to a multi-shot story. The style card remains independent from the story, characters, and locations; those belong to the creative brief and storyboard.
+### 5.3 Wording principles
 
-## 6. Common prompt errors and failure modes
+- Prefer visible consequences over vague labels. Describe what the light does, how a fabric folds, where focus falls, or how the camera sees the space.
+- Use only details that the shot can plausibly show. Do not request microscopic texture in a distant wide shot.
+- Use concise wording when extra detail adds no useful constraint. More words do not automatically mean more realism.
+- Avoid contradictory directions, such as a flat even light together with deep hard-edged shadows, or a full-body frame with extreme face-only depth of field.
+- Do not add generic “imperfections” automatically. Grain, pores, wrinkles, sweat, dust, lens flare, blur, and distortion are conditional.
+- Do not over-describe unchanged parts of a referenced subject. The target model's own instruction file determines how to handle identity and references.
 
-| Error / symptom | Why it can weaken the result | Better direction |
+## 6. Adapting the style to different content
+
+| Content | Relevant Photorealism concerns |
+|---|---|
+| Portrait or person | Identity from the reference; camera distance and facial perspective; plausible skin/hair rendering; focus and light suited to the framing |
+| Fashion | Garment construction, fit, textile response, folds, tension, and how the actual light falls across the fabric |
+| Product or still life | Product geometry and markings; material finish; reflections; contact points; cast shadows and scale |
+| Architecture or interior | Camera position and verticals; believable scale; construction details; surface materials; window and practical-light behaviour |
+| Street or environment | Spatial depth, environmental context, atmospheric perspective, mixed light sources, and coherent surfaces |
+| Food, liquid, or organic subject | Plausible structure, moisture, translucency, specular response, and interaction with the surrounding light |
+| Video/live action | Temporal consistency, camera movement, physical interaction, motion blur, and continuity of light and material response |
+
+## 7. Cross-model portability — mandatory rule
+
+**VS-001 defines one visual target for every supported image and video model.** It must never become “the Qwen look,” “the MiniMax look,” or a prompt recipe tied to one generator.
+
+The assistant must:
+
+1. Read this card and extract the Photorealism principles relevant to the user's shot.
+2. Read the separate instruction file for the exact target model, version, and task mode.
+3. Translate the same visual intention into that model's own prompt structure, reference syntax, controls, and constraints.
+4. Keep the intended photographic result consistent when moving between image-generation and video-generation stages.
+5. Evaluate the result against the same visual principles, regardless of which model produced it.
+6. Record model-specific successes, limitations, and workarounds in the model's instruction file — not as a redefinition of Photorealism.
+
+**What stays invariant:** photographic plausibility of space, camera viewpoint, focus, lighting, exposure, materials, form, detail, colour, and (for video) temporal continuity.
+
+**What may change:** wording, prompt length, section order, reference notation, input arrangement, model controls, and which details the model can reliably follow.
+
+Cross-model portability means preserving the same style intent, not expecting identical outputs or identical prompts. If a model cannot reproduce a particular property, record that limitation honestly. Do not weaken or redefine the style to fit one model's current capability.
+
+## 8. Common failure modes and diagnostic direction
+
+| Symptom | Likely visual problem | Prompt/review direction |
 |---|---|---|
-| “Photorealistic, 8K, ultra-detailed” with no visual specifics | Gives no clear photographic setup or material behavior | Specify relevant viewpoint, light, focus, and material cues |
-| Everything is equally sharp | Ignores focus plane and optical depth | State the important focus target and plausible depth of field |
-| Strong bokeh in every shot | Adds a stylized look that may conflict with the scene | Use shallow focus only when motivated by shot and camera distance |
-| Plastic or airbrushed skin | Surface treatment loses plausible texture and tonal variation | Keep detail subtle and consistent with the lighting and framing |
-| Fabric looks like rubber or painted-on material | Material response and folds do not support the garment | Describe the actual textile and its construction/behavior when relevant |
-| Highlights and shadows disagree | Lighting appears composited or synthetic | Keep one coherent light logic across subject, material, and setting |
-| Random grain, flares, scratches, or lens distortion | Artifacts become decorative instead of capture-plausible | Add only when the requested capture medium supports them |
-| Over-saturated color or crushed/clipped tones | Processing dominates the photographed subject | Keep tonal and color adjustments restrained unless requested |
-| Arbitrary lens metadata | Technical labels can contradict composition or perspective | Specify camera behavior in visual terms; add lens values only when useful |
+| Image looks “AI-generated” despite high detail | Details do not agree with the camera, light, material, or scene | Review the whole photographic logic; do not simply add more detail words |
+| Plastic or airbrushed skin | Surface variation and tonal transitions are lost | Reduce smoothing/beautification; describe only texture visible at the chosen framing |
+| Fabric looks rubbery, painted-on, or uniformly smooth | Material, construction, tension, and light response are underspecified or inconsistent | Identify the real textile and the visible behaviour of its folds and surface |
+| Subject looks pasted onto the background | Light, perspective, scale, contact shadow, or reflected environment do not agree | Check the relationship between subject and environment |
+| Flat or glowing white surfaces | Highlight detail and tonal separation are lost | Preserve highlight detail and describe believable light falloff |
+| Everything is equally sharp | Focus and depth are not organized around the shot | Identify the focus target and the required environmental clarity |
+| Background blur looks artificial | Blur is too strong or inconsistent with the scene | Reduce or remove it unless subject separation requires it |
+| Colours look synthetic | Saturation, white balance, or grading dominates material appearance | Return to the brief's palette and plausible light/material relationships |
+| Anatomy or object interaction looks impossible | Form, balance, contact, scale, or gravity is inconsistent | Clarify the action and physical relationships; use model-specific controls if available |
+| Video changes appearance between frames | Identity, lighting, materials, or motion is not temporally stable | Separate the issue from still-image quality and inspect the video model's temporal controls |
 
-These are research-informed prompt cautions, not guaranteed model failure modes. Specific model effects must be recorded in the corresponding test log.
+These are diagnostic hypotheses, not guaranteed model failure mechanisms. Record an observed failure against the exact model/version, mode, reference inputs, and settings before treating it as model-specific evidence.
 
-## 7. Research sources and evidence map
+## 9. Evaluation checklist
 
-All sources checked on 2026-12-24.
+Use the same checklist for outputs from every model. Mark each item **pass / partial / fail / not applicable**, and record the visible evidence rather than relying on a general impression.
 
-| ID | Source | Evidence type / reliability | Supports |
+- [ ] Does the image read as a plausible camera capture?
+- [ ] Are camera viewpoint, perspective, scale, and spatial relationships coherent?
+- [ ] Is focus appropriate to the shot and its intended context?
+- [ ] Do light direction, softness, exposure, shadows, and reflections agree?
+- [ ] Do visible materials look like the materials requested?
+- [ ] Are anatomy, form, balance, contact, and object interactions plausible where relevant?
+- [ ] Is detail appropriate to framing and resolution rather than uniformly exaggerated?
+- [ ] Does colour follow the brief without looking arbitrarily processed?
+- [ ] For video: do identity, environment, light, materials, and physical motion remain coherent over time?
+- [ ] Did the model preserve the user's requested content instead of inventing style-related details?
+
+**Validation rule:** one successful example is an observation, not proof that the style is reproducible. Cross-model confidence requires multiple tasks and shot types, including both image and video where those modes are in scope.
+
+## 10. Research sources and evidence map
+
+Sources checked on 2026-12-24. These sources support photographic and optical principles; they do not prove that any specific AI model can reproduce them.
+
+| ID | Source | Evidence type | Supports |
 |---|---|---|---|
-| S1 | National Galleries of Scotland, “Photorealism” — https://www.nationalgalleries.org/art-and-artists/glossary-terms/photorealism | Institutional art-history reference / High | Historical movement distinction and photograph-based source practice |
-| S2 | Sotheby's, “Photorealism” — https://www.sothebys.com/en/photorealism | Specialist art-history reference / High | Movement context and camera-like visual fidelity |
-| S3 | Canon RF Lens World, “Depth of field” — https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/depth-of-field/index.html | Manufacturer technical reference / High | Depth of field dependencies and gradual focus logic |
-| S4 | Canon RF Lens World, “Perspective” — https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/perspective/index.html | Manufacturer technical reference / High | Focal-length-dependent perspective appearance |
-| S5 | Canon RF Lens World, “Aperture and shutter speed” — https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/shutter/index.html | Manufacturer technical reference / High | Depth of field and motion portrayal |
-| S6 | Nikon USA, “How to Use Aperture and ND Filters to Control the Depth-of-Field in Movies” — https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-use-aperture-and-nd-filters-to-control-the-depth-of-field-in-movies | Manufacturer cinematography reference / High | Shallow/deep focus as deliberate video choices |
-| S7 | Adobe Express, “Editing tips for photos: How to enhance images without overediting” — https://www.adobe.com/express/learn/blog/photo-editing-tips | Specialist editing guidance / Medium | Exposure, contrast, highlights/shadows, white balance, restraint, avoiding plastic/overprocessed surfaces |
+| S1 | Hasselblad, “Focal Length Explained: How It Affects Your Photos” — https://store-na.hasselblad.com/blogs/camera-basics/focal-length-explained | Research-backed technical reference from a camera manufacturer | Focal length, field of view, camera position, perspective, portrait working distance, depth-of-field considerations |
+| S2 | Cambridge in Colour, “Understanding Depth of Field in Photography” — https://www.cambridgeincolour.com/tutorials/depth-of-field.htm | Specialist photographic reference | Focus distance, aperture, depth of field, and why background blur is not a universal setting |
+| S3 | Canon RF Lens World, “Depth of Field” — https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/depth-of-field/index.html | Camera manufacturer technical reference | Optical focus and depth-of-field behaviour |
+| S4 | Nikon USA, “How to Use Aperture and ND Filters to Control the Depth-of-Field in Movies” — https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-use-aperture-and-nd-filters-to-control-the-depth-of-field-in-movies | Camera/cinematography technical reference | Depth of field as a deliberate choice in moving images |
+| S5 | Adobe Express, “Editing tips for photos: How to enhance images without overediting” — https://www.adobe.com/express/learn/blog/photo-editing-tips | Specialist editing guidance | Restraint in exposure, contrast, highlights, shadows, white balance, saturation, and preservation of skin/fabric texture |
+| S6 | National Galleries of Scotland, “Photorealism” — https://www.nationalgalleries.org/art-and-artists/glossary-terms/photorealism | Institutional art-history reference | Distinguishing the historical art movement from this library entry's AI photographic-rendering scope |
 
-## 8. Uncertainties and open questions
+### Evidence boundaries
 
-1. The visual card's final structure has not yet been approved; this file is a research handoff, not a final JSON card.
-2. The operational term “Photorealism” may be confused with the historical art movement. Confirm whether the library keeps this name with the scope note or later prefers “Photographic Realism.”
-3. Material-specific prompt guidance is a practical synthesis and requires controlled image examples across skin, textiles, metal, glass, and organic surfaces.
-4. The threshold between believable natural texture and AI-looking over-detail depends on subject, framing, resolution, and model; no universal numeric threshold is established here.
-5. A photorealistic still may not remain photorealistic during animation; temporal consistency and believable motion must be tested separately with the video model.
-6. Model-specific outcomes are not part of this style card. Qwen's T2I instruction governs still generation; MiniMax H3's instruction will govern video generation.
+- **Research-backed:** the underlying photographic, optical, and editing principles listed above.
+- **Library synthesis:** the translation of those principles into a model-agnostic prompt-writing method.
+- **Observed:** only findings recorded from actual generation tests with their model/version, mode, workflow, and settings.
+- **Validated:** a pattern confirmed by repeated, documented tests within a stated scope.
+- **Not established yet:** that every model can reproduce every Photorealism property equally well, or that one prompt wording works unchanged across models.
 
-## 9. Suggested first validation project
+## 11. Open questions and validation plan
 
-**Purpose:** test whether the card's model-agnostic guidance can be applied across a coherent story and multiple shot sizes, then test whether the selected video model preserves the photographic language over time.
+1. Test the same style intention in more than one image model using different subject categories and shot sizes.
+2. Test image-to-video transfer: whether the photographic treatment survives motion, camera movement, and longer sequences.
+3. Separate style-level findings from model-level behaviour and from project-specific art direction.
+4. Review whether the card needs a compact human-facing presentation in Telegram in addition to this full AI-facing library entry.
+5. Refine the card only when tests reveal a reusable style principle, not merely a workaround for one model.
 
-Proposed workflow:
-1. Approve the style definition and boundaries.
-2. Write a separate creative brief and short story; do not let the Photorealism card invent the story.
-3. Build a storyboard with shot IDs, shot purpose, framing, visible action, continuity anchors, and keyframe descriptions.
-4. Generate the required still frames in Qwen Image 2.1 T2I, applying VS-001 and the separate Qwen T2I instruction. Keep the same subject/scene references and visual anchors where needed.
-5. Animate the selected frames as short clips in MiniMax H3. Choose between first-frame I2VA, first-and-last-frame FL2VA, or full-reference Ref2VA according to the actual input roles and shot design; do not mix the mode-specific prompt formats.
-6. Assemble the clips, audio, and transitions in the editing application.
-7. Evaluate still and video results separately: photographic plausibility, identity consistency, lighting/material continuity, motion coherence, temporal artifacts, and sound continuity.
-8. Update the style card only with findings that are genuinely about Photorealism. Record model-specific behavior in the MiniMax H3 or Qwen model instruction files instead.
+**Current readiness:** the definition, scope, prompt method, cross-model rules, and research references are assembled. The card is ready for owner review and practical use as a first working version; cross-model reproducibility remains to be demonstrated.
 
-**Readiness recommendation:** Ready for owner review as the first working research draft. Not yet validated as a complete style card.
-
-## 10. Change history
+## 12. Change history
 
 | Date | Change | Evidence |
 |---|---|---|
-| 2026-12-24 | Initial research handoff created for VS-001 Photorealism. Defined scope for AI photographic rendering, distinguished it from the historical art movement, mapped core photographic cues to specialist sources, and prepared a first multi-shot image/video validation workflow. | S1–S7 in Section 7 |
+| 2026-12-24 | Reworked the initial research handoff into a structured, model-agnostic Photorealism style card. Added the cross-model portability rule, a common evaluation checklist, conditional subject guidance, video continuity, and a concise semantic anchor. Corrected the perspective explanation to distinguish camera position from focal length. | S1–S6; research-backed photographic principles; cross-model validation pending |
