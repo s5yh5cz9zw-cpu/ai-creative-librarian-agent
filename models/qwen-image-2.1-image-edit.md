@@ -247,7 +247,15 @@ Build the instruction in this order, using only the blocks relevant to the task:
    Avoid vague labels such as "dynamic", "fashion pose", or "natural pose" without describing the visible body arrangement. Avoid contradictory arm instructions. When exact left/right placement matters, state the subject's left/right side explicitly and describe its visible location in the frame if helpful. A pose reference image is preferable when precision is essential.
 4. **Specify the garment as a designed object, and use a visual material reference when texture is important.** Identify each garment piece and its construction: cut, neckline, sleeve length, hem, waistband, rise, length, fit, and color. Describe the material through observable properties: knit/weave structure, thickness, opacity, stretch, seam visibility, fold behavior, and sheen. Avoid relying on generic adjectives such as "natural", "realistic", "premium", or "smooth" to create textile detail. If the exact textile surface is important, a close-up fabric or garment reference may communicate the required knit and finish more reliably than accumulating material adjectives. In a multi-reference prompt, identify that image as a material-surface reference only, and state which properties must not transfer (for example, its garment cut, color, logo, or composition). This is an experimental use of the reference workflow, not a guarantee. Remember that each additional reference can increase edit cost.
 5. **Lock camera and framing.** State whether camera viewpoint, subject scale, aspect ratio, full-body visibility, and crop must remain the same. If pose changes, do not imply that the original body silhouette must remain unchanged.
-6. **Describe lighting as physical behavior, not only as "keep the lighting".** When scene continuity matters, identify the visible light direction, softness, contrast, color temperature, shadow falloff, and contact shadow that should carry over. New garment surfaces must respond to that same scene lighting; white or light garments must retain fabric detail rather than becoming featureless bright surfaces.
+6. **Describe lighting as physical behavior, not only as "keep the lighting".** First inspect the source image and anchor the prompt to the light direction and character that are actually visible; do not invent a new key light or lighting setup unless the user requests one. Then specify how that existing light should appear on the changed surface:
+   - visible light-to-mid-tone-to-shadow transitions across different planes of the garment, rather than uniform brightness over the whole outfit;
+   - broad, soft highlights on fabric planes facing the source light, with restrained highlight intensity and preserved detail (especially on white fabric);
+   - soft but legible fold and occlusion shadows at seams, under the arms, around the waist/waistband, elbows, hips, knees, and other areas where fabric folds, overlaps, compresses, or pulls against the body;
+   - natural tonal variation caused by fabric curvature and tension, while keeping the garment's material matte or low-sheen if specified;
+   - subtle environmental color bounce in shadow areas only when it is visibly supported by the source scene (for example, a cool blue reflection from a blue studio environment);
+   - consistent light direction, softness, contrast, and color relationship between the garment, exposed skin, floor, and background.
+   
+   Avoid vague phrases such as "natural lighting", "soft directional light", or "realistic highlights" as the entire lighting instruction. They name a desired quality but do not describe visible evidence of that quality. Do not make the outfit uniformly brighter to simulate better lighting, and do not add hard glossy highlights to a matte textile. A white garment needs readable tonal structure and retained textile detail, not simply more white pixels.
 7. **Protect physical coherence.** Ask for anatomically plausible joints, hands, feet, limb connections, believable garment tension and folds, and consistent contact with the floor. Keep this concise and tied to the requested pose.
 
 #### Prompt quality check before sending
@@ -259,6 +267,8 @@ Build the instruction in this order, using only the blocks relevant to the task:
 - Is identity anchored to the source image without a long verbal inventory of untouched facial features?
 - If the head/face is not meant to change, have we avoided making it an unnecessary generation target?
 - Is the lighting described in terms that can be seen in the source?
+- Does the new garment show visible light-to-mid-tone-to-shadow structure, fold/occlusion shadows, and source-consistent highlights instead of uniform illumination?
+- Are any cool or warm color reflections on the garment actually supported by the source environment?
 - Are identity, pose, camera/framing, and background treated as separate constraints?
 - Does every sentence support a visible result? Remove redundant inventories and generic quality adjectives.
 - Are any preservation instructions contradictory to the requested pose or garment change?
@@ -579,6 +589,53 @@ A review of the official PE-I2I system prompt revealed relevant guidance: identi
 **Evidence status:** The owner's remaining eye drift and fabric smoothness are Observed in QE-I2I-002. The advice about reference-anchored identity and avoiding verbal facial reconstruction is documented in the official PE-I2I system prompt. Its effectiveness in the owner's base-model workflow remains to be Validated.
 
 
+### 9.8 Owner test QE-I2I-003 — source-anchored identity and restrained pose change (Observed)
+
+**Date:** 2026-12-24  
+**Source:** the same original full-body woman image used for QE-I2I-001 and QE-I2I-002. The original source was used as the canvas; this was not a chained edit.  
+**Task:** replace the dark activewear with a warm ivory-white long-sleeve top and full-length leggings; make a moderate three-quarter standing pose change while keeping the head facing the camera in its original orientation; prioritize preservation of the woman's face and identity.  
+**Model configuration:** BF16 diffusion model; INT8 Qwen3-VL text encoder; BF16 VAE; Prompt Enhancer off; Thinking off. One source image. The user reports that generation was approximately twice as fast as the previous configuration. Exact elapsed time, seed, cache settings, and memory telemetry were not recorded. The user reports a brief red memory-pressure-zone excursion at the beginning of generation; whether pressure remained elevated after model loading was not measured.
+
+**Exact prompt submitted:**
+```text
+Edit the woman in the input image. Replace her original outfit and change her body pose while preserving her original facial identity with the highest possible fidelity.
+
+Facial identity — highest priority: The woman's face must remain as close as possible to the original photograph. Treat the original face as an existing photographic feature to preserve, not as a subject to redesign or regenerate. Retain the exact original eye shape, eyelid structure, eye spacing, eyebrow shape, nose, lips, jawline, facial proportions and natural expression. Preserve the original gaze direction and head orientation. Do not change her age, facial structure, makeup or distinctive features. Do not beautify, stylize or reinterpret her face.
+
+Body pose: Change the position of her body into a natural three-quarter standing pose. Turn her shoulders and hips slightly to one side while keeping her head in its original orientation, facing the camera. Place one hand naturally on her waist, with the elbow gently angled outward. Let the opposite arm rest loosely along her thigh. Shift most of her weight onto one leg, with the other leg relaxed and slightly forward. Keep the posture balanced and anatomically natural. Avoid exaggerated curves or artificial posing.
+
+Clothing: Replace the original outfit with a coordinated warm ivory-white activewear set: a fitted long-sleeve cropped athletic top and high-waisted full-length leggings.
+
+The fabric should resemble real premium technical sports knit, not smooth synthetic plastic. Use a fine, tightly knitted textile structure with subtle irregular microtexture, a soft dry matte surface and restrained natural highlights. The material should have realistic thickness and slight elasticity. Show subtle stitching along garment construction lines, natural fabric tension over the shoulders, waist, hips and knees, and small compression folds where the body bends. Avoid perfectly uniform surfaces, excessive shine, rubber-like smoothness or painted-on fabric.
+
+Lighting and photographic integration: Preserve the original blue studio background, camera perspective, framing, subject scale and lighting direction. The white textile must respond to the existing studio light with realistic tonal variation, soft shadows and gentle highlights. Preserve natural skin texture and the original relationship between the subject and the background.
+
+Keep the entire woman within the original frame. Maintain realistic anatomy, natural hands and feet, believable joints and physically plausible clothing.
+```
+
+**Observed result (owner report):**
+- Facial appearance/identity was preserved better than in the earlier runs; this aligns with the owner's priority for this task.
+- The pose changed less than in QE-I2I-002. The owner considered the more restrained change closer to the desired balance between pose editing and identity preservation.
+- The fabric still did not show sufficiently convincing, naturally shaped light. The lighting on the new garment remained too weak/flat or insufficiently integrated with the source scene, according to the owner's assessment.
+- Switching to the INT8 text encoder was accompanied by an approximately 2× faster generation time in this run. This is a local observation for the owner's current M5 Max setup, not a general speed guarantee and not yet a controlled benchmark.
+- Memory pressure briefly entered the red zone at the beginning of generation. Peak unified-memory use, swap, and duration of the spike were not recorded.
+
+**What this test teaches (Observed, single sample only):**
+- A more restrained body-pose change with the head/gaze kept in the source orientation can better serve identity preservation than turning the head into a new angle.
+- The INT8 text encoder is a promising performance configuration for this owner workflow: retain the hybrid BF16-diffusion + INT8-text-encoder setup for a controlled follow-up comparison before changing the diffusion checkpoint.
+- Generic phrases such as "preserve lighting", "soft shadows", "gentle highlights", and "realistic tonal variation" were still insufficient to produce the desired garment-light integration in this sample.
+- The next lighting prompt should describe visible light behavior on garment planes: directional light-to-shadow transitions, highlights on planes facing the existing source light, fold/occlusion shadows, and source-supported ambient color bounce. It must not invent a new lighting setup or merely ask for more brightness.
+- Keep the original source image, identity clause, pose, outfit, model configuration, and settings fixed while testing the revised lighting description. This isolates the lighting prompt variable.
+
+**Interpretation limits:**
+- The user reported the visual outcome; no pixel-level or instrumented comparison was performed.
+- The roughly 2× speed improvement was not timed with a stopwatch or benchmark log in this record and may include other run-to-run differences.
+- The red memory-pressure observation is qualitative. A brief initial spike is not enough to establish sustained memory exhaustion or a need to change model precision again.
+
+**Evidence status:** Observed. The lighting refinement and INT8 speed effect require controlled follow-up tests.
+
+
+
 ## 10. Instructions to the AI assistant using this file
 
 When this file is supplied:
@@ -641,3 +698,4 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added second owner test QE-I2I-002 and Apple Silicon performance investigation: documented INT8 variants, cache controls, resolution cost, and Turbo paths; M5 Max measurements pending. | Second owner-run output; Comfy-Org Qwen-Image-2.1 ComfyUI docs and Comfy-Org model file listings checked on 2026-12-24 |
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added identity-first prompting guidance: anchor unchanged facial identity to the source rather than verbally enumerating facial features; added material-reference testing path and retrospective note after QE-I2I-002. PE-I2I guidance is distinguished from base-model validation. | Official Qwen PE-I2I system_prompt.txt plus owner-observed residual eye drift and overly smooth fabric in QE-I2I-002 |
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added documented stock-VAE checkerboard caveat and the unofficial texture-fix VAE as a separate, unvalidated decoder experiment; explicitly distinguished this from smooth-fabric realism. | Current Comfy-Org Qwen Image 2.1 documentation, VAE decoding artifacts section |
+| 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added owner test QE-I2I-003. Recorded better facial-identity preservation and approximately 2× faster generation with BF16 diffusion + INT8 text encoder (owner-reported), plus a brief initial red memory-pressure spike. Expanded the coupled-edit lighting method to specify garment-plane gradients, fold/occlusion shadows, source-consistent highlights, and supported ambient bounce. | Owner-reported third edit run; exact prompt and configuration recorded in Section 9.8 |
