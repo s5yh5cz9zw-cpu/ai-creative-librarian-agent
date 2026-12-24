@@ -1,18 +1,21 @@
 # Library data
 
-Library entries are stored as structured text files so they can be reviewed, versioned, searched, validated, and reused independently of Telegram.
+This directory contains the human-facing card content and related card metadata.
 
 ## Organization
 
-- `cards/drafts/` — entries being researched or reviewed.
-- `cards/approved/` — reviewed entries ready for use.
-- `cards/archived/` — superseded entries retained for history.
-- `schemas/` — machine-readable card structures and validation contracts.
+- `cards/drafts/` — draft Telegram cards for visual styles and other library elements.
+- `cards/approved/` — reviewed Telegram cards ready for publication.
+- `cards/archived/` — superseded Telegram cards retained for history.
+- `schemas/` — machine-readable structures and validation contracts for card metadata.
+
+Detailed AI instructions for visual styles are stored separately in the repository root under `style-instructions/`. Model-specific instructions remain under `models/`.
 
 ## Standards
 
 - Research instructions: `docs/RESEARCH_TEMPLATE.md`
-- Card contract: `data/schemas/visual-card.schema.json`
-- Card lifecycle: `data/cards/README.md`
+- Telegram card index: `data/cards/README.md`
+- AI style-instruction index: `style-instructions/README.md`
+- Model instruction index: `models/README.md`
 
-The JSON Schema is the current working v1 contract. It must be checked against real cards and may be refined as the first entry is researched and tested. Telegram is not the canonical storage location.
+The Telegram card is a short human-facing introduction with a style ID, description, numbered visual references, and a link to the relevant AI style-instruction file. To generate, provide the linked style instruction together with the exact model/task-mode instruction.
