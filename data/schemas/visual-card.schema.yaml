@@ -1,23 +1,6 @@
-# DRAFT — initial working structure, not a finalized validation schema.
-id: VS-001
-category: visual_styles
-title: ""
-title_ru: ""
-status: draft
-summary: ""
-description: ""
-visual_characteristics:
-  - ""
-prompt_block:
-  language: en
-  text: ""
-model_adaptation:
-  - model: ""
-    tested: false
-    notes: ""
-usage_notes:
-  compatible_with: []
-  avoid_combining_with: []
-references: []
-created_at: ""
-updated_at: ""
+# DEPRECATED POINTER — do not use this file as the card schema.
+# The canonical machine-readable contract is:
+#   visual-card.schema.json
+#
+# This placeholder is retained to avoid silently removing a file from the
+# repository's early history. New cards must be checked against the JSON Schema.
