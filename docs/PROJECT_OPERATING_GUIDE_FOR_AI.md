@@ -261,7 +261,7 @@ Do not add a specific user's story, screenplay, storyboard, continuity bible, sh
 - The user's quality standard favors detailed, concrete visual observations over generic prompt adjectives.
 - Visual styles have two separate artifacts: a concise Telegram card with numbered visual references and an `AI STYLE INSTRUCTION` link, plus a detailed model-agnostic AI style-instruction file in `style-instructions/`. To generate, provide that style file together with the exact model/task-mode instruction from `models/`.
 - The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
-- The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content. The same style must be adaptable across different image and video models through each model's separate instruction file.
+- The AI style-instruction file teaches the AI what a style means and how to formulate prompts that communicate it, without prescribing subject-specific content. The Telegram style card is the human-facing overview with numbered visual references and a link to that file. The same style instruction must be adaptable across different image and video models when combined with each model's separate instruction file.
 - Story development must have its own reusable AI guide, separate from style cards and model-specific instructions.
 - The user prefers a free/low-cost setup without maintaining a personal server or keeping a computer running.
 
