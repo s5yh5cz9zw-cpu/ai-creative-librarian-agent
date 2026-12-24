@@ -157,7 +157,7 @@ When multiple cards belong to the same model family (for example, Qwen Image 2.1
 
 **This compact format applies only to human-facing model cards. Do not use it for visual-style cards.** Visual-style cards have a separate, more detailed structure defined by the style-card principles in Section 8 and the research template.
 
-
+## 10. Using cards to prepare a generation prompt
 
 When the user describes a project:
 1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
@@ -204,61 +204,6 @@ Do not turn examples inside a style card into mandatory scene details. Do not ad
 The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema is provisional and must be reviewed with the owner after the current model instruction files are prepared; do not treat its compatibility/relationship fields or all of its current structure as final. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
 
 ## 14. Repository editing rules
-
-- Before editing an existing file, fetch its current contents and SHA. Update using that SHA.
-- Before creating a new file, check that the path does not already exist.
-- Do not silently overwrite or remove existing project work.
-- When changing a schema, inspect the impact on existing cards and update relevant documentation.
-- If official model documentation or experimental evidence is unavailable, state the gap rather than guessing.
-
-The owner may set a temporary work order in conversation. Follow it, but do not automatically turn a day-specific plan into a permanent repository document unless the owner explicitly requests that.
-
-
-When the user describes a project:
-1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
-2. identify the selected visual style or element;
-3. use the card to understand its visual principles and how to express them in prompt language;
-4. adapt only the relevant visual parameters to the actual subject and scene;
-5. consult the target model's instruction file for prompt structure, supported references, syntax, and settings;
-6. compose the prompt without adding arbitrary content that the user did not request.
-
-Do not turn examples inside a style card into mandatory scene details. Do not add a particular hair colour, garment, age, object, or location merely because it appeared in an illustrative example.
-
-## 10. Repository and Telegram roles
-
-- GitHub is the structured source of truth for schemas, cards, model instruction files, and project rules.
-- Telegram is the human-facing library interface, organized by topics/categories.
-- Prepared introductions, model instructions, and approved cards are published to the corresponding group locations.
-- Do not claim automatic publishing or synchronization until the backend, Telegram API integration, topic mapping, and deployment are implemented and tested.
-- Never ask the user to paste a bot token, API key, password, or recovery code into chat. Store secrets only in deployment secrets/environment variables.
-
-## 11. Current known project decisions
-
-- Repository: `s5yh5cz9zw-cpu/ai-creative-librarian-agent`.
-- Main branch: `main`.
-- Initial categories and prefixes:
-  1. VISUAL STYLES — VS
-  2. COLOR SYSTEMS — CS
-  3. COMPOSITION — CP
-  4. LIGHTING — LT
-  5. POSING — PO
-  6. MOTION — MT
-  7. CREATIVE CONCEPTS — CC
-  8. THEMES & WORLDS — TW
-  9. FASHION & STYLING — FS
-  10. DETAIL TECHNIQUES — DT
-  11. COMPLETE VISUAL RECIPES — VR
-- Initial example card: `VS-001 — PHOTOREALISM`.
-- The user's quality standard favors detailed, concrete visual observations over generic prompt adjectives.
-- The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
-- The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content.
-- The user prefers a free/low-cost setup without maintaining a personal server or keeping a computer running.
-
-## 12. Current implementation status
-
-The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema is provisional and must be reviewed with the owner after the current model instruction files are prepared; do not treat its compatibility/relationship fields or all of its current structure as final. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
-
-## 13. Repository editing rules
 
 - Before editing an existing file, fetch its current contents and SHA. Update using that SHA.
 - Before creating a new file, check that the path does not already exist.
