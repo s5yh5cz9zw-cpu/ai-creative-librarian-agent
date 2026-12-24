@@ -2,25 +2,23 @@
 
 AI Creative Library is a dual-use visual knowledge system: a practical library for people and a structured knowledge source for AI.
 
-It is designed to help creators explore, select, combine, research, and apply visual directions across image and video projects. It is **not** merely a collection of finished prompts.
+It helps creators explore, select, combine, research, and apply visual directions across image and video projects. It is **not** merely a collection of finished prompts.
 
 ## Two ways to use the library
 
 ### For people: explore and build a visual direction
 
-A creator can browse the library, understand individual visual elements, and combine them according to a project's needs. For example, a project might combine a visual style, a color system, a lighting approach, a composition method, and a creative concept.
+A creator can browse the library, understand individual visual elements, and combine them according to a project's needs. A project might combine a visual style, color system, lighting approach, composition method, posing direction, motion language, and creative concept.
 
-The library should make each element understandable and selectable on its own, while also helping people see how elements can work together.
+Each element should be understandable and selectable on its own, while also helping people see how elements work together.
 
 ### For AI: interpret structured visual knowledge
 
-The same library is stored in a machine-readable structure. AI systems can use the detailed descriptions and relationships in its cards to understand what a selected visual element means, identify the parameters that matter, and translate the combination into model-appropriate instructions.
+The same library is stored in a machine-readable structure. AI systems use the detailed descriptions and relationships in its cards to understand what a selected visual element means, identify the parameters that matter, and translate the combination into model-appropriate instructions.
 
 The human-facing and AI-facing uses are not separate databases. They are two interfaces to the same underlying knowledge.
 
 ## What the library stores
-
-The library contains structured knowledge about visual elements, including (but not limited to):
 
 - visual styles and rendering approaches;
 - color systems and palettes;
@@ -36,58 +34,55 @@ The library contains structured knowledge about visual elements, including (but 
 
 The initial category taxonomy is maintained in [config/categories.yaml](config/categories.yaml).
 
-## Core conceptual rules
+## Core principles
 
-1. **Style is not identity.** A visual style describes the visual/rendering language, not a particular person's face, body, or identity. Subject identity is supplied separately through a reference or brief.
+1. **Style is not identity.** A visual style describes rendering language, not a particular person's face, body, or identity. Subject identity comes from a separate reference or brief.
 2. **Style is not concept.** A style describes how something is rendered. A creative concept describes the idea or visual device. They can be combined.
-3. **The library is not a prompt dump.** Cards primarily store structured visual knowledge and reusable semantic blocks, not one universal finished prompt.
-4. **Describe observable properties.** Avoid vague labels such as “beautiful,” “natural,” or “high quality” when concrete visual characteristics can be described instead.
+3. **The library is not a prompt dump.** Cards store structured visual knowledge and reusable semantic blocks, not one universal finished prompt.
+4. **Describe observable properties.** Prefer concrete visual characteristics over vague labels such as “beautiful,” “natural,” or “high quality.”
 5. **Keep knowledge modular.** Visual elements should be selectable independently and combinable without losing their meaning.
-6. **Separate facts from hypotheses.** Official model documentation, our own experimental observations, and validated patterns must be clearly distinguished.
-7. **Model-aware translation.** The same visual knowledge may need different wording, structure, or workflow for different generation models.
+6. **Separate evidence classes.** Official documentation, research-backed findings, experiments, hypotheses, and validated patterns must not be conflated.
+7. **Model-aware translation.** General visual knowledge is translated using a separate instruction file for the target generation model and version.
 
-## How knowledge is created
+## How knowledge is researched
 
-A research template defines **what an AI researcher must investigate and describe**. Its fields are questions or dimensions to be examined, not values that must be manually pre-filled by the library maintainer.
+A research template defines what an AI researcher must investigate and how to report it. Its fields are research questions and dimensions, not values the maintainer must manually pre-fill.
 
-For example, a photorealism card may ask the researcher to investigate pore distribution, pore visibility, skin micro-relief, fine lines, pigmentation, redness, and specular response. The researcher then studies reliable references and fills those fields with specific, actionable descriptions.
+The process defines scope, investigates relevant parameters, uses sources and visual references, records uncertainty, derives reusable semantic blocks, and checks the result for human and AI usability.
 
-The research process should:
-1. identify the scope and definition of the visual element;
-2. investigate each required parameter;
-3. use references and sources where appropriate;
-4. describe concrete, observable characteristics;
-5. record uncertainty, source quality, and gaps;
-6. create modular prompt/description blocks derived from the researched knowledge;
-7. validate the card for clarity, completeness, and usefulness.
+See [docs/RESEARCH_TEMPLATE.md](docs/RESEARCH_TEMPLATE.md).
 
-## Model documentation and adaptation
+## Model instruction files
 
-Each generation model should have its own documentation/profile area. It may contain:
-- official documentation and source links;
-- supported inputs, modes, controls, and constraints;
-- recommended prompt structure and syntax;
-- known limitations and workflow requirements;
-- our experimental observations;
-- validated wording/patterns, with test context.
+Each generation model used in the project gets a separate, self-contained instruction file. It explains the model/version, supported modes and inputs, prompt construction, reference roles, settings, constraints, limitations, and tested patterns, with official facts distinguished from experiments.
 
-When preparing work for a model, use the relevant model profile alongside the selected library cards. Do not present an untested assumption as an official model capability or a validated result.
+These files are designed to be supplied to an AI assistant as context before asking it to work with that specific model. Do not assume that prompt formats or settings transfer between models or versions.
 
 ## Repository layout
 
-- `config/` — category registry and configuration examples.
+- `config/` — category registry and Telegram topic-map example.
 - `data/cards/` — structured visual knowledge cards.
-- `data/schemas/` — card data structures and validation schemas.
-- `models/` — model-specific documentation, profiles, and tested patterns.
+- `data/schemas/` — machine-readable card structures and validation schemas.
+- `models/` — self-contained, model-specific instruction files.
+- `docs/` — research process, architecture, operating guide, roadmap, and human-facing group documentation.
 - `bot/` — Telegram bot application and publishing workflow.
-- `docs/` — project architecture, research process, and operating guidance.
+
+## Agreed project sequence
+
+1. Complete the documentation foundation.
+2. Prepare the Telegram group's main-page guide and the instruction files for the models currently used.
+3. Publish these materials in the Telegram group.
+4. Create the first style card: `VS-001 — PHOTOREALISM`.
+5. Test the card and use it to complete the first project.
+
+The detailed sequence is maintained in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Current status
 
-Foundation stage. The repository structure and initial taxonomy exist. Card and research schemas are still being designed and should not be treated as final until tested. Telegram credentials, real topic IDs, deployment settings, and production bot code are not yet configured.
+The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema still needs to be tested against a real card. The group guide, individual model instruction files, the first card, and practical validation are upcoming stages. The Telegram bot and production deployment are not implemented yet.
 
 ## Security
 
 - Never commit Telegram bot tokens, API keys, passwords, or private credentials.
-- Store secrets in the hosting provider's environment variables.
+- Store secrets in hosting-provider environment variables.
 - Keep private deployment configuration and sensitive identifiers out of public documentation.
