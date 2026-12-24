@@ -1,6 +1,6 @@
 # Qwen Image 2.1 — AI Working Instructions
 
-> **Document status:** Research draft. Official sources were checked on 2026-12-24. The local ComfyUI workflow was inspected, and the owner's initial visual tests were summarized. The prompt guidance below is a working model-specific guide, not a claim that every recommendation has been experimentally validated. Read the complete file before writing prompts or suggesting settings.
+> **Document status:** Reviewed working guide for Text-to-Image prompt preparation in the owner's current ComfyUI workflow. Official sources were checked on 2026-12-24, and the local T2I workflow was inspected. Image editing, multi-reference composition, and transparent RGBA are documented at model level but are not yet fully validated in the owner's local workflow. Read the complete file before writing prompts or suggesting settings.
 
 ## 0. File metadata
 
@@ -16,7 +16,7 @@
 - **Primary owner workflow:** ComfyUI, Text-to-Image, BF16 model weights.
 - **Owner environment snapshot:** Apple Silicon MacBook Pro M5 Max, 48 GB unified memory; ComfyUI v0.49.0-57-g28a70744d and PyTorch 2.17.0.dev20261223 were reported during December 2026 testing. Treat software versions as a dated snapshot, not permanent requirements.
 - **Research last checked:** 2026-12-24.
-- **Documentation status:** Draft — official model documentation reviewed; owner prompt experiments require further capture and controlled validation.
+- **Documentation status:** Reviewed working guide for the owner's T2I workflow; additional modes and controlled prompt experiments remain open.
 - **Known separate variants:** Qwen-Image-2.1-Turbo and Qwen-Image-2.1 Pro. They are not interchangeable with this base-model instruction. In particular, do not transfer Turbo's 8-step schedule to the base checkpoint.
 
 ## 1. What this model is for
