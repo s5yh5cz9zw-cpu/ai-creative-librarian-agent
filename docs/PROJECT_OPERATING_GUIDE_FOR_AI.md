@@ -205,6 +205,10 @@ Do not turn examples inside a style card into mandatory scene details. Do not ad
 
 ## 12. Repository and Telegram roles
 
+GitHub is the source of truth for the reusable library: style/visual-element cards, schemas, research standards, model-specific instructions, and general operating guides for the assistant. It is not the storage location for individual client/creator productions.
+
+Do not add a specific user's story, screenplay, storyboard, continuity bible, shot-by-shot production plan, project references, generated images, clips, editing project, audio assets, or finished video to GitHub unless the owner explicitly asks. A reusable guide explaining **how** the assistant should develop stories may live in GitHub; the actual story and production materials remain outside the library.
+
 - GitHub is the structured source of truth for schemas, cards, model instruction files, and project rules.
 - Telegram is the human-facing library interface, organized by topics/categories.
 - Prepared introductions, model instructions, and approved cards are published to the corresponding group locations.
