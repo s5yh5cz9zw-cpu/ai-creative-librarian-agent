@@ -222,6 +222,45 @@ The base model's official README uses English examples but does not establish a 
 
 The Comfy-Org base Image Edit template uses CFG 1. Its documentation states that at CFG 1 ComfyUI skips the negative-conditioning pass, so a negative prompt has no effect. Put critical preservation and exclusion requirements in the positive edit instruction while using CFG 1. Raise CFG only as a deliberate experiment if negative conditioning is needed; do not silently assume the negative prompt is active.
 
+
+### 5.9 Coupled full-subject edits: changing clothing and pose together
+
+**Purpose:** use this prompt mode when the requested edit changes several connected properties of the same person (for example, outfit + body pose + head direction) while the person and the surrounding scene must remain recognizable.
+
+This is not a simple localized edit. Do not apply the short localized-edit structure mechanically. The prompt must describe a coherent target image, because the model has to coordinate garment construction, body geometry, identity, camera framing, and scene lighting in one generation.
+
+Build the instruction in this order, using only the blocks relevant to the task:
+
+1. **Declare the source and scope.** State that the supplied image is the canvas and identify the person being edited. Say whether the result should remain the same photograph/scene or become a new composition.
+2. **Lock identity separately from pose.** Preserve the same person's facial identity and distinctive features, hair, skin tone, and body proportions. Do not confuse identity preservation with keeping the original head angle or expression if those are explicitly being changed. For high-priority identity tests, name the specific facial traits that must remain stable (for example, eye shape and spacing) rather than relying only on "same face".
+3. **Describe the target pose as body geometry.** Work from torso orientation to limbs:
+   - torso/chest and pelvis direction relative to the camera;
+   - weight-bearing leg and the position/bend of the other leg;
+   - each arm separately, including which hand is visible and where it rests;
+   - head direction and gaze.
+   Avoid vague labels such as "dynamic", "fashion pose", or "natural pose" without describing the visible body arrangement. Avoid contradictory arm instructions. When exact left/right placement matters, state the subject's left/right side explicitly and describe its visible location in the frame if helpful. A pose reference image is preferable when precision is essential.
+4. **Specify the garment as a designed object.** Identify each garment piece and its construction: cut, neckline, sleeve length, hem, waistband, rise, length, fit, and color. Describe the material through observable properties: knit/weave or surface grain, thickness, opacity, stretch, seam visibility, fold behavior, and sheen. Do not use vague or potentially misleading shorthand such as "smooth fabric" when a visibly textured textile is wanted.
+5. **Lock camera and framing.** State whether camera viewpoint, subject scale, aspect ratio, full-body visibility, and crop must remain the same. If pose changes, do not imply that the original body silhouette must remain unchanged.
+6. **Describe lighting as physical behavior, not only as "keep the lighting".** When scene continuity matters, identify the visible light direction, softness, contrast, color temperature, shadow falloff, and contact shadow that should carry over. New garment surfaces must respond to that same scene lighting; white or light garments must retain fabric detail rather than becoming featureless bright surfaces.
+7. **Protect physical coherence.** Ask for anatomically plausible joints, hands, feet, limb connections, believable garment tension and folds, and consistent contact with the floor. Keep this concise and tied to the requested pose.
+
+#### Prompt quality check before sending
+
+- Can the desired final pose be visualized from the wording alone?
+- Is each arm assigned one unambiguous position?
+- Is the garment described by construction and surface behavior, not just color and category?
+- Is the lighting described in terms that can be seen in the source?
+- Are identity, pose, camera/framing, and background treated as separate constraints?
+- Does every sentence support a visible result? Remove redundant inventories and generic quality adjectives.
+- Are any preservation instructions contradictory to the requested pose or garment change?
+
+For this task type, "preserve everything else" is usually too broad by itself. Name the high-value invariants (identity, body proportions, camera/framing, background, and lighting) while allowing the requested pose and clothing to change.
+
+#### Baseline-testing rule
+
+When evaluating a prompt, always run it against the original source image with the same model, workflow, and settings. Do not use the previous edited output as the next baseline: chained edits accumulate drift and make it impossible to tell whether a prompt-writing change improved the result. A previous output may be used for a separate refinement experiment, but it must be labelled as a chained-edit test, not as a baseline comparison.
+
+
 ## 6. Settings and parameters
 
 The table below distinguishes the current ComfyUI template defaults from model-level recommendations. The owner has not yet validated these settings on the M5 Max.
@@ -371,26 +410,67 @@ No completed Image Edit output has yet been confirmed in the owner's local Comfy
 
 A single successful run is **Observed**, not automatically Validated.
 
+
+### 9.5 Owner test QE-I2I-001 — outfit replacement + pose change (Observed)
+
+**Date:** 2026-12-24  
+**Source:** one full-body image of a woman in a dark activewear set against a blue studio background. The original source image was used as the canvas.  
+**Task:** replace the dark sleeveless activewear set with a milk-white long-sleeve cropped top and high-waisted full-length leggings; change the pose to a three-quarter back-facing stance with the head turned toward the camera. Preserve the woman, full-body framing, blue studio background, and scene lighting.
+
+**Exact prompt submitted:**
+```text
+Edit the woman in the input image. Change her outfit to a coordinated milk-white activewear set: a fitted long-sleeve cropped sports top and high-waisted full-length leggings, made of matte, smooth performance fabric.
+
+Change her pose noticeably. She is now standing in a three-quarter back-facing position, with her torso turned away from the camera and her head turned back toward the camera over her shoulder. One hand rests naturally on her waist, the other arm hangs relaxed by her side. Her legs are positioned naturally, with a stable, balanced stance.
+
+Preserve the woman's original facial identity, facial features, hairstyle, hair color, skin tone, and body proportions. Keep her recognizable as the same woman. Maintain realistic human anatomy, natural hands and feet, and physically plausible clothing folds.
+
+Keep the original blue studio background, camera framing, full-body composition, and lighting unchanged. Do not add any objects or people.
+```
+
+**Known settings:** one source image; Prompt Enhancer off; Thinking off; 25 steps; CFG 1; Euler sampler; Simple scheduler; negative prompt empty. Source/output canvas shown as 896 × 1152. Seed and cache settings were not recorded.
+
+**Observed result:**
+- The outfit category, light color, long sleeves, cropped hem, and leggings were applied.
+- The body orientation changed substantially toward a three-quarter back view; the head remained turned toward the camera.
+- The woman remained recognizable and the blue studio background and full-body framing were largely retained.
+- The user's assessment identified three quality problems: the eyes/face rendering did not look right, the clothing surface looked too smooth/unnatural, and the light on the new outfit/subject did not integrate convincingly with the background lighting.
+- The requested arm arrangement was not reproduced as clearly as the wording intended: the hand/arm placement was ambiguous in the output.
+- "Matte, smooth performance fabric" specified a finish but not a convincing textile structure; the word "smooth" may have encouraged an overly uniform surface. This is a plausible prompt-level explanation, not a proven causal finding.
+- "Keep the lighting unchanged" did not describe the actual direction, softness, contrast, or shadow behavior. The result shows that this preservation phrase alone was insufficient in this sample.
+
+**What this test teaches (Observed, single sample only):**
+- For combined garment + pose changes, use the dedicated full-subject prompt structure in Section 5.9 rather than a short generic edit instruction.
+- Define each arm and leg position more concretely; generic "one hand ... the other arm ..." wording may leave the exact pose underdetermined.
+- Describe the intended textile surface and construction, not only color, garment type, and "matte/smooth" finish.
+- Translate "preserve lighting" into observable light direction, softness, contrast, and shadow/contact behavior.
+- Keep the face/identity constraint separate from the requested head turn and body pose.
+- The next baseline comparison must start again from the original source image. Do not use this output as the input for the next prompt-writing test.
+
+**Evidence status:** Observed. One run does not establish a general model limitation or a validated prompt rule.
+
+
 ## 10. Instructions to the AI assistant using this file
 
 When this file is supplied:
 
 1. Read the complete file before writing an Image Edit prompt or recommending settings.
-2. Confirm the task type: localized edit, attribute change, removal/addition, background change, multi-reference transfer, new composition from references, outpainting, or transparent-layer edit.
-3. Confirm which image is the canvas and preserve the exact supplied order of additional references.
-4. Use `<image1>`, `<image2>`, etc. for multi-image ComfyUI prompts according to the actual input order.
-5. Separate the requested change from the elements that must remain unchanged.
-6. For a local edit, do not re-describe the entire image. Describe the target and use a concise preservation clause.
-7. For a new composition based on references, actively specify composition, environment, lighting, and visual treatment according to the brief.
-8. Point to the correct reference for identity, product design, garment, pose, or scene content; do not invent details that are not visible or requested.
-9. Keep exact text strings intact. Do not invent text.
-10. Do not rely on a negative prompt at CFG 1.
-11. Assume Prompt Enhancer is off unless the user explicitly enables it. Do not impose PE's internal system prompt on the base model.
-12. Do not transfer Turbo settings to the base checkpoint.
-13. Distinguish model-level capabilities from what the active ComfyUI graph actually supports.
-14. Never invent node names, mask behavior, image limits, parameter ranges, or hardware requirements.
-15. If the desired behavior is uncertain, propose a small controlled test and state which variable it isolates.
-16. Keep observed owner results separate from official documentation.
+2. Confirm the task type: localized edit, attribute change, removal/addition, background change, multi-reference transfer, new composition from references, outpainting, transparent-layer edit, or coupled full-subject edit (for example, clothing + pose).
+3. For coupled full-subject edits, follow Section 5.9: specify pose geometry, garment construction/material, identity, camera/framing, and lighting as separate coordinated constraints.
+4. Confirm which image is the canvas and preserve the exact supplied order of additional references.
+5. Use `<image1>`, `<image2>`, etc. for multi-image ComfyUI prompts according to the actual input order.
+6. Separate the requested change from the elements that must remain unchanged.
+7. For a local edit, do not re-describe the entire image. Describe the target and use a concise preservation clause.
+8. For a new composition based on references, actively specify composition, environment, lighting, and visual treatment according to the brief.
+9. Point to the correct reference for identity, product design, garment, pose, or scene content; do not invent details that are not visible or requested.
+10. Keep exact text strings intact. Do not invent text.
+11. Do not rely on a negative prompt at CFG 1.
+12. Assume Prompt Enhancer is off unless the user explicitly enables it. Do not impose PE's internal system prompt on the base model.
+13. Do not transfer Turbo settings to the base checkpoint.
+14. Distinguish model-level capabilities from what the active ComfyUI graph actually supports.
+15. Never invent node names, mask behavior, image limits, parameter ranges, or hardware requirements.
+16. If the desired behavior is uncertain, propose a small controlled test and state which variable it isolates.
+17. Keep observed owner results separate from official documentation.
 
 The goal is not to write the longest possible edit prompt. The goal is to make the requested change unambiguous while protecting the content the user wants to keep.
 
@@ -419,3 +499,4 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 | Date | Model/version | Change | Evidence/source |
 |---|---|---|---|
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Initial research draft created; official model README, ComfyUI docs, workflow template, and PE-I2I documentation reviewed; local owner tests pending | QwenLM README/model card; Comfy-Org docs and workflow JSON; Qwen PE-I2I model card and system prompt |
+| 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added a dedicated coupled full-subject prompt method (clothing + pose), baseline-testing rule, and first owner test record QE-I2I-001. Findings remain Observed, not Validated. | One owner-run ComfyUI edit from the original source image; exact prompt and known settings recorded in Section 9.5 |
