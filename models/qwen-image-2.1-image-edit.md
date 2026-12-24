@@ -351,6 +351,58 @@ Start with:
 
 Increase one variable at a time.
 
+
+### 7.4 Apple Silicon performance investigation — documented options and owner test plan
+
+**Owner hardware:** M5 Max, 48 GB unified memory. The current local baseline uses BF16 diffusion and BF16 base text encoder, plus the BF16 VAE. Prompt Enhancer is optional and should remain disabled during baseline performance tests.
+
+#### Model-weight footprint
+
+The owner's installed BF16 files were previously confirmed in Terminal as approximately:
+- diffusion model: 13 GB;
+- Qwen3-VL 8B text encoder: 16 GB;
+- VAE: 644 MB.
+
+The published Comfy-Org repository also provides lower-memory INT8 ConvRot variants:
+- `qwen_image_2.1_int8_convrot.safetensors`: 7.26 GB;
+- `qwen3vl_8b_int8_convrot.safetensors`: 9.35 GB.
+
+Comfy-Org identifies these INT8 variants as the lower-memory versions used by the templates, and BF16 as full precision requiring more memory. Approximate checkpoint-file savings against the owner's reported BF16 files:
+- INT8 text encoder instead of BF16: about 6–7 GB less on disk;
+- INT8 diffusion instead of BF16: about 5–6 GB less on disk;
+- both INT8: about 12 GB less combined checkpoint storage.
+
+These are file-size comparisons, not guaranteed peak-RAM savings. Actual MPS allocations, temporary tensors, caches, model residency, macOS use, and swap must be measured.
+
+#### Recommended order of investigation
+
+Do not change several things at once. Preserve the current BF16 workflow as the reference and duplicate the workflow before experiments.
+
+1. **First candidate: BF16 diffusion + INT8 text encoder + BF16 VAE.** This isolates text-encoder quantization while retaining the current diffusion precision. It is a reasonable speed/memory compromise to test on Apple Silicon. A community M6 Mac mini benchmark reported faster sampling with BF16 diffusion while retaining the INT8 text encoder than with the all-INT8 template, but this is anecdotal, from different hardware and software, and is not proof for the owner's M5 Max.
+2. **Second candidate: INT8 diffusion + INT8 text encoder + BF16 VAE.** This is the official lower-memory template pairing. Test whether the ConvRot diffusion checkpoint runs correctly and whether it is faster or slower on this MPS setup; Comfy-Org's lower-memory designation does not promise faster Apple Silicon inference.
+3. **Then evaluate cache storage precision.** The Qwen Image 2.1 Cache node's `dtype=int8` halves cache storage and is documented as being close to BF16 accuracy. `int4` quarters it but roughly doubles per-step error; do not begin with int4. Keep `device=auto` initially. `device=off` recomputes the prefix each step and is slower, so it is a debugging option, not a speed optimization.
+4. **Only after memory is stable, test faster sampling.** The official Turbo Image Edit workflow uses a separate Turbo diffusion checkpoint and a fixed 8-step `ManualSigmas` schedule. The official Turbo LoRA route reuses the base checkpoint and is documented for 8 steps with the base `euler/simple` sampler/scheduler. Keep these as separate experiments; do not alter the Turbo schedule or assume the base and Turbo step settings are interchangeable.
+5. **Do not reduce resolution blindly.** The recent test images are 896×1184 (about 1.06 MP), which is already near a 1 MP canvas. Confirm the actual Image Edit `resolution` and `custom_size` controls before changing them. Comfy-Org documents that canvas pixel count is a major driver of sampling cost and that `resolution=0` follows the first image's dimensions; a nonzero value is a total pixel budget.
+6. **Keep the Prompt Enhancer off.** With `refine_prompt=false`, its branch is not evaluated and its separate text encoder is not required for the base edit run. Do not count the downloaded PE checkpoint as an active runtime load unless logs show it was loaded.
+
+#### Fair comparison protocol
+
+For every test, record:
+- exact diffusion, text-encoder, and VAE filenames;
+- ComfyUI commit/version and PyTorch version;
+- MPS availability and any startup flags;
+- source dimensions, effective output dimensions, `resolution`, and `custom_size`;
+- `steps`, CFG, sampler, scheduler, seed, cache device and cache dtype;
+- PE state;
+- time to load models separately from sampling time;
+- peak memory pressure, swap delta, ComfyUI process RSS, and MPS allocated/driver-allocated memory if available;
+- output quality and any errors or fallback to CPU.
+
+Use the same source, prompt, output dimensions, settings, and seed when comparing precision variants. Run one variant at a time and allow memory to settle between tests. A faster run that enters swap or produces unstable output is not an optimization.
+
+**Evidence status:** model file sizes, template variant choices, resolution behavior, cache controls, and Turbo options are documented by Comfy-Org. The hybrid BF16-diffusion/INT8-text-encoder pairing is a candidate supported by a separate community benchmark, not yet tested by the owner. No M5 Max performance claim is validated yet.
+
+
 ## 8. Limitations and failure modes
 
 | Symptom | Evidence / likely interpretation | Mitigation or next test |
@@ -526,9 +578,14 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 
 ## 11. Open questions and items to verify
 
-1. Run the official Image Edit workflow locally with BF16 diffusion and BF16 base text encoder on the owner's M5 Max.
-2. Confirm whether PE-I2I checkpoint is ignored by the loader when `refine_prompt` is off, as Comfy-Org documentation states.
-3. Record peak unified memory and runtime for a 1 MP single-image edit.
+1. Establish a repeatable BF16-diffusion + BF16-text-encoder baseline on the owner's M5 Max, recording model-load time, sampling time, peak unified memory, swap, and MPS allocator values.
+2. Compare BF16 diffusion + INT8 text encoder against the baseline using the same source, prompt, canvas, seed, and settings.
+3. Compare INT8 diffusion + INT8 text encoder only after the hybrid configuration is measured; verify MPS compatibility, output quality, runtime, and peak memory.
+4. Measure cache `dtype=int8` versus `default` with the model pair held fixed; test int4 only if memory is still constrained.
+5. Test the official 8-step Turbo Image Edit route or official Turbo LoRA separately after the base workflow is stable; compare quality and elapsed time.
+6. Confirm actual Image Edit resolution/custom_size values; test smaller canvas only if a measurable memory/runtime benefit is needed.
+7. Confirm whether PE-I2I checkpoint is ignored by the loader when `refine_prompt` is off, as Comfy-Org documentation states.
+8. Test PE-I2I memory and latency only if the owner elects to use it.
 4. Compare a concise localized edit prompt with a more detailed one while keeping all settings fixed.
 5. Test garment transfer with `image_1` as person/canvas and `image_2` as garment reference.
 6. Test whether identity and unrelated accessories remain stable during garment edits.
@@ -550,3 +607,4 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 |---|---|---|---|
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Initial research draft created; official model README, ComfyUI docs, workflow template, and PE-I2I documentation reviewed; local owner tests pending | QwenLM README/model card; Comfy-Org docs and workflow JSON; Qwen PE-I2I model card and system prompt |
 | 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added a dedicated coupled full-subject prompt method (clothing + pose), baseline-testing rule, and first owner test record QE-I2I-001. Findings remain Observed, not Validated. | One owner-run ComfyUI edit from the original source image; exact prompt and known settings recorded in Section 9.5 |
+| 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Added second owner test QE-I2I-002 and Apple Silicon performance investigation: documented INT8 variants, cache controls, resolution cost, and Turbo paths; M5 Max measurements pending. | Second owner-run output; Comfy-Org Qwen-Image-2.1 ComfyUI docs and Comfy-Org model file listings checked on 2026-12-24 |
