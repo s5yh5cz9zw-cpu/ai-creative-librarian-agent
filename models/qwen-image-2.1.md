@@ -515,7 +515,64 @@ The setting is a minimal architectural studio with a muted cobalt-blue floor and
 
 **Unresolved metadata:** exact generation date, seed, dimensions, steps, CFG, sampler/scheduler, checkpoint precision, generated image filename, and whether the Prompt Enhancer was off for this exact run. The user's normal baseline is enhancer-off; do not mark that as confirmed for this specific run until checked.
 
-### 9.3 Required complete test record format
+### 9.3 Additional recovered owner prompts — product, editorial portrait, and graphic poster
+
+These three exact prompts were supplied by the owner on 2026-12-24. They are stored verbatim. Their exact corresponding output images, seeds, and run metadata have not yet been positively matched, so do not merge them into the summarized observation records solely on the basis of task category.
+
+#### QWEN21-PROMPT-002 — Experimental graphic design poster: FORM / MOTION
+
+**Task:** Vertical exhibition poster / flat graphic design.  
+**Prompt source:** Exact text supplied by the owner.  
+**Evidence status:** Observed prompt text recovered; matching output and evaluation pending.
+
+\`\`\`text
+A contemporary experimental graphic design poster for an exhibition titled "FORM / MOTION". Vertical poster layout inspired by Swiss modernist typography and contemporary art direction. The composition is asymmetrical and structured by an underlying grid. An oversized bold black sans-serif title occupies the upper-left area, with the words "FORM" and "MOTION" arranged on separate lines. The typography is large, tightly spaced and partially cropped by the poster edges. In the centre and lower-right area, several abstract geometric forms overlap: a large cobalt-blue sphere, a flattened acid-lime circle and a deep-black rectangular shape. The forms create a sense of movement and tension without becoming decorative clutter. A small secondary line near the bottom reads "AN EXHIBITION OF CONTEMPORARY DESIGN". A final small line reads "OBJECTS · SPACE · MATERIAL". All text is correctly spelled, clearly legible and aligned to the same grid. The palette is limited to warm off-white, vivid cobalt blue, acid lime and black. Strong negative space, precise typographic hierarchy, bold geometric balance, refined print-design aesthetic. Flat graphic artwork, not a photograph, no mockup, no frame, no three-dimensional physical poster.
+\`\`\`
+
+**Prompt characteristics worth tracking:** exact title and supporting copy; asymmetrical grid; controlled geometric vocabulary; limited palette; typography hierarchy; explicit instruction for flat artwork rather than a photographed poster mockup.
+
+**Association note:** this prompt contains no human figure. It must not be identified as the earlier reported fashion-figure poster test with the cropped supporting leg and poorly rendered eyes unless the matching output proves that association.
+
+#### QWEN21-PROMPT-003 — Editorial fashion portrait
+
+**Task:** Close-up editorial fashion portrait, upper-chest crop.  
+**Prompt source:** Exact text supplied by the owner.  
+**Evidence status:** Observed prompt text recovered; matching output and evaluation pending.
+
+\`\`\`text
+A close-up editorial fashion portrait of a young adult woman, framed from the upper chest. Her shoulders are turned slightly away from the camera while her face is directed toward the lens. Her gaze is intense and composed, looking just past the camera. Her expression is serious and relaxed, without a smile. Dark hair falls naturally around her face, with a few loose strands near the cheek. She wears a simple black structured jacket. The composition places her slightly to the right, leaving some negative space on the left. The background is a softly blurred dark grey architectural surface. Directional window light comes from the left, illuminating one side of her face while the other remains in gentle shadow. Visible natural skin texture, realistic facial proportions, understated editorial fashion photography.
+\`\`\`
+
+**Prompt characteristics worth tracking:** upper-chest crop; shoulders and face oriented differently; gaze just past the lens; simple styling; asymmetrical subject placement with negative space; directional window light; restrained description of natural skin texture.
+
+#### QWEN21-PROMPT-004 — Sculptural product photograph: table lamp
+
+**Task:** Contemporary product still life / advertising photograph.  
+**Prompt source:** Exact text supplied by the owner.  
+**Evidence status:** Observed prompt text recovered; matching output and evaluation pending.
+
+\`\`\`text
+A sculptural table lamp with a deep burgundy dome-shaped shade and a curved brushed aluminum stem. The lamp stands alone on a pale limestone pedestal, slightly off-centre in the frame. Its silhouette is clean and distinctive, with a smooth matte shade contrasting against the subtly reflective metal. Soft directional studio light comes from the upper left, creating a gentle highlight along the metal curve and a defined shadow on the pedestal. The background is a warm muted grey, seamless and uncluttered. Contemporary product photography, restrained composition, realistic material rendering and precise reflections. No additional objects, no text, no logos.
+\`\`\`
+
+**Prompt characteristics worth tracking:** one isolated product; distinct material contrast between matte burgundy shade and brushed aluminum stem; pale limestone support; off-centre placement; controlled studio light; clear exclusions against props, text, and logos.
+
+### 9.4 Prompt-to-output matching still required
+
+The owner has now supplied exact prompt text for:
+- an activewear campaign with a full-length model and left-side advertising space (Section 9.2);
+- a Swiss-modernist-inspired geometric exhibition poster (Section 9.3);
+- a close-up editorial fashion portrait (Section 9.3);
+- an isolated sculptural table-lamp product photograph (Section 9.3).
+
+Do not assume these four prompts map one-to-one onto the four earlier observation rows. In particular:
+- the earlier observation of a designer poster with a fashion figure is not the same described task as the geometric FORM / MOTION poster;
+- the activewear prompt includes full-body framing and an explicit support-foot instruction, but it has not yet been established which generated image/run it belongs to;
+- the portrait and table-lamp prompts may correspond to earlier successful portrait and product tests, but the output associations still need confirmation.
+
+When the matching images or run history become available, link each prompt to its output and record the actual result. Until then, these are exact recovered prompt examples with incomplete run metadata, not fully validated recipes.
+
+### 9.5 Required complete test record format
 
 For each future test, include:
 - test ID and date;
@@ -532,7 +589,7 @@ For each future test, include:
 
 A test without its exact prompt may be logged as an observation, but it is not a reusable prompt example.
 
-### 9.4 Official examples are not owner validation
+### 9.6 Official examples are not owner validation
 
 The official QwenLM repository contains examples of:
 - T2I generation from a short natural-language prompt;
