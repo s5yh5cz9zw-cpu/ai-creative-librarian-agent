@@ -8,7 +8,7 @@ A Telegram card is a concise, human-facing introduction to a visual style or oth
 - A short, accessible definition of the style.
 - A few characteristic visible traits.
 - When the style is useful.
-- Numbered visual reference images that demonstrate the style. Use stable IDs tied to the style, e.g. `VS-001-REF-01`, `VS-001-REF-02`.
+- Illustrative images accompanying the Telegram post to help people see and recognize the style. Do not number them or treat them as model-input references.
 - A clearly visible `AI STYLE INSTRUCTION` link to the matching detailed file in `style-instructions/`.
 
 Keep Telegram cards quick to scan. Do not put long research, prompt-writing methodology, technical settings, or model-specific syntax in them.
@@ -35,7 +35,7 @@ The file `visual-card.schema.yaml` is a deprecated pointer. The JSON file is the
 
 ## Current research drafts
 
-- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — human-facing Telegram card draft. Its visual-reference images still need to be selected and assigned stable IDs.
+- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — human-facing Telegram card draft. Its illustrative images still need to be selected; they will be displayed without numbering and are for human orientation only.
 - **AI STYLE INSTRUCTION:** [VS-001 — PHOTOREALISM](../../style-instructions/VS-001-photorealism.md) — detailed, model-agnostic file for an AI assistant; cross-model validation is pending.
 
 Example IDs: `VS-001`, `CS-001`, `CP-001`, `LT-001`, `PO-001`, `MT-001`, `CC-001`, `TW-001`, `FS-001`, `DT-001`, `VR-001`.
