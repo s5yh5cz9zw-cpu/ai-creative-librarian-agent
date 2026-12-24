@@ -30,7 +30,7 @@ Never pretend that an unimplemented feature already works. Distinguish the plann
 
 A person browses the library, learns what an element means, selects useful elements, and combines them into a visual direction for a project. A combination may include visual style, color system, composition, lighting, posing, motion, creative concept, theme, fashion/styling, detail technique, or a complete visual recipe.
 
-The library should support clear browsing, comparison, selection, compatibility notes, and composition of a project-specific visual direction.
+The library should help people understand individual visual elements and decide which ones to use in a project. Compatibility analysis is not a required library feature.
 
 ### AI use
 
@@ -99,34 +99,41 @@ A model instruction file is not a generic prompt template. It is an operating ma
 
 ## 8. Card design principles
 
-The machine-readable card contract is `data/schemas/visual-card.schema.json`. It is a working v1 schema and should be tested against real entries before being treated as permanent.
+The current machine-readable file `data/schemas/visual-card.schema.json` is provisional. The project owner wants to review the final card structure after the current model-instruction files have been prepared. Do not treat every current schema field as an approved requirement, and do not redesign the schema before that review.
 
-A card should support:
-- stable ID and category;
-- canonical and localized title;
-- scope and definition;
-- a human-readable explanation and selection guidance;
-- researched visual parameters with findings and evidence;
-- modular model-agnostic AI semantic blocks;
-- relationships, compatibility, conflicts, and failure modes;
-- references, limitations, and uncertainty;
-- optional links to model-specific adaptations;
-- review and validation status with test context.
+The central purpose of an AI-facing style card is to **teach an AI assistant what the style means and how to write a prompt that communicates that style correctly**.
 
-Keep general visual knowledge separate from model-specific wording. Do not replace modular knowledge with one giant universal prompt.
+A style card is not a ready-made scene description and must not fill in content that belongs to the user's request. It must not prescribe a specific person's face, identity, skin/hair/eye colour, age, clothing, pose, props, location, or story as a default example. Such details come from the user's brief or references.
 
-## 9. Combining library elements
+The card should explain:
+- the visual logic and defining principles of the style;
+- the observable parameters that help distinguish it;
+- how to translate those principles into prompt language;
+- how to adapt the guidance to different subjects, scenes, and creative tasks;
+- which parameters are conditional and apply only when the relevant subject/material/object is present;
+- common prompt-writing errors and what may weaken or distort the style;
+- sources, evidence, and uncertainty.
+
+Keep three layers separate:
+1. **User brief/references:** what must appear in this particular image or video.
+2. **Style card:** how that content should be visually rendered and how to express that in prompt language.
+3. **Model instruction file:** how to format and parameterize the prompt for the chosen model/version.
+
+The card's prompt-writing guidance is model-agnostic. Exact syntax, reference handling, settings, and workflow belong in the model instruction file.
+
+Do not make compatibility matrices, compatibility ratings, or cross-category compatibility analysis mandatory parts of cards. The final card structure will be reviewed with the owner after the model files are prepared.
+
+## 9. Using cards to prepare a generation prompt
 
 When the user describes a project:
-1. identify the desired outcome and constraints;
-2. select only relevant library dimensions;
-3. explain meaningful compatibility or tension between selected elements;
-4. keep subject identity and project-specific content separate;
-5. consult the target model's instruction file;
-6. compose model-appropriate instructions from the relevant knowledge;
-7. preserve the user's creative intent and references.
+1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
+2. identify the selected visual style or element;
+3. use the card to understand its visual principles and how to express them in prompt language;
+4. adapt only the relevant visual parameters to the actual subject and scene;
+5. consult the target model's instruction file for prompt structure, supported references, syntax, and settings;
+6. compose the prompt without adding arbitrary content that the user did not request.
 
-Do not assume all elements are automatically compatible. Explain actual conflicts and conditions, not vague aesthetic objections.
+Do not turn examples inside a style card into mandatory scene details. Do not add a particular hair colour, garment, age, object, or location merely because it appeared in an illustrative example.
 
 ## 10. Repository and Telegram roles
 
@@ -155,11 +162,12 @@ Do not assume all elements are automatically compatible. Explain actual conflict
 - Initial example card: `VS-001 — PHOTOREALISM`.
 - The user's quality standard favors detailed, concrete visual observations over generic prompt adjectives.
 - The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
+- The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content.
 - The user prefers a free/low-cost setup without maintaining a personal server or keeping a computer running.
 
 ## 12. Current implementation status
 
-The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema still needs to be tested against the first real card. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
+The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema is provisional and must be reviewed with the owner after the current model instruction files are prepared; do not treat its compatibility/relationship fields or all of its current structure as final. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
 
 ## 13. Repository editing rules
 
