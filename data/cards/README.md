@@ -1,6 +1,6 @@
 # Visual library cards
 
-A Telegram card is a concise, human-facing introduction to a visual style or other library element. It helps people understand the element, inspect its numbered visual references, and open the detailed AI instruction file.
+A Telegram card is a concise, human-facing introduction to a visual style or other library element. It helps people understand the element, view illustrative visual examples, and open the detailed AI instruction file.
 
 ## What a human-facing style card contains
 
