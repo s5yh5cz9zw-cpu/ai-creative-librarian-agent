@@ -18,4 +18,4 @@ Detailed AI instructions for visual styles are stored separately in the reposito
 - AI style-instruction index: `style-instructions/README.md`
 - Model instruction index: `models/README.md`
 
-The Telegram card is a short human-facing introduction with a style ID, description, numbered visual references, and a link to the relevant AI style-instruction file. To generate, provide the linked style instruction together with the exact model/task-mode instruction.
+The Telegram card is a short human-facing introduction with a style ID, description, illustrative unnumbered images for human orientation, and one link to the relevant AI style-instruction file. To generate, provide the linked style instruction together with the exact model/task-mode instruction.
