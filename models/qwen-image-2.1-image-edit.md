@@ -611,23 +611,26 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 3. Compare INT8 diffusion + INT8 text encoder only after the hybrid configuration is measured; verify MPS compatibility, output quality, runtime, and peak memory.
 4. Measure cache `dtype=int8` versus `default` with the model pair held fixed; test int4 only if memory is still constrained.
 5. Test the official 8-step Turbo Image Edit route or official Turbo LoRA separately after the base workflow is stable; compare quality and elapsed time.
-6. Confirm actual Image Edit resolution/custom_size values; test smaller canvas only if a measurable memory/runtime benefit is needed.
-7. Confirm whether PE-I2I checkpoint is ignored by the loader when `refine_prompt` is off, as Comfy-Org documentation states.
-8. Test PE-I2I memory and latency only if the owner elects to use it.
-4. Compare a concise localized edit prompt with a more detailed one while keeping all settings fixed.
-5. Test garment transfer with `image_1` as person/canvas and `image_2` as garment reference.
-6. Test whether identity and unrelated accessories remain stable during garment edits.
-7. Test a localized color change with and without a colored Paint Pen annotation.
-8. Test removal of an object and inspect whether the newly exposed area is coherent.
-9. Test a background replacement while preserving the foreground subject.
-10. Test multiple references and verify slot numbering and role isolation.
-11. Test Russian versus English edit prompts under otherwise identical conditions.
-12. Test exact Cyrillic text replacement and preservation.
-13. Compare 25 steps with 40 steps on a fixed seed for one localized edit and one full-frame edit.
-14. Compare `resolution=0` with a modest nonzero pixel budget and measure output quality, runtime, and memory.
-15. Test cache `device` and `dtype` options only after a stable baseline.
-16. Test RGBA editing and verify alpha-channel preservation through the actual save path.
-17. Determine whether any separate-mask workflow is exposed in the owner's current ComfyUI version.
+6. Confirm actual Image Edit `resolution/custom_size` values; test a smaller canvas only if a measurable memory/runtime benefit is needed.
+7. With the original portrait as the only input, compare a concise source-anchored identity clause against the previous verbose facial-feature inventory. Keep seed and every setting fixed; record eye shape/spacing, eyelids, and overall likeness. This tests PE-I2I's recommendation in the base model.
+8. After performance is stable, test a close-up crop of the same original face as an extra identity-only reference (`image_2`), with `image_1` remaining the edit canvas. Compare against the one-image baseline and record any blending, likeness, latency, and memory changes.
+9. Separately test a close-up real textile/material reference for the activewear surface. State that it supplies only the textile construction/surface and not garment cut, color, branding, or composition. Compare this with text-only material description; do not combine this test with the identity-crop test.
+10. If actual checkerboard artifacts are visible in detailed photo-style output, compare the stock VAE with the unofficial texture-fix VAE using identical latents/seed where the workflow permits. Do not treat this as a test of whether VAE improves smooth-fabric realism.
+11. Confirm whether PE-I2I checkpoint is ignored by the loader when `refine_prompt` is off, as Comfy-Org documentation states.
+12. Test PE-I2I memory and latency only if the owner elects to use it.
+13. Compare a concise localized edit prompt with a more detailed one while keeping all settings fixed.
+14. Test garment transfer with `image_1` as person/canvas and `image_2` as garment reference.
+15. Test a localized color change with and without a colored Paint Pen annotation.
+16. Test removal of an object and inspect whether the newly exposed area is coherent.
+17. Test a background replacement while preserving the foreground subject.
+18. Test multiple references and verify slot numbering and role isolation.
+19. Test Russian versus English edit prompts under otherwise identical conditions.
+20. Test exact Cyrillic text replacement and preservation.
+21. Compare 25 steps with 40 steps on a fixed seed for one localized edit and one full-frame edit.
+22. Compare `resolution=0` with a modest nonzero pixel budget and measure output quality, runtime, and memory.
+23. Test cache `device` options only after a stable baseline.
+24. Test RGBA editing and verify alpha-channel preservation through the actual save path.
+25. Determine whether any separate-mask workflow is exposed in the owner's current ComfyUI version.
 
 ## 12. Change history
 
