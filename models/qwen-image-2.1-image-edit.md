@@ -1,0 +1,421 @@
+# Qwen Image 2.1 — AI Working Instructions: Image Editing
+
+> **Document status:** Initial research draft for image editing in the owner's local ComfyUI workflow. Official model and ComfyUI documentation checked on 2026-12-24. Local workflow has been inspected, but image-edit behavior on the owner's Apple Silicon system is not yet validated. Read the complete file before writing an edit prompt or recommending settings.
+
+## 0. File metadata
+
+- **Model:** Qwen-Image-2.1 base/original checkpoint.
+- **Exact model identifier:** `Qwen/Qwen-Image-2.1`.
+- **Developer:** Qwen Team / QwenLM.
+- **Model family:** Qwen Image 2.1.
+- **Task covered here:** instruction-based image editing (image-to-image), including localized edits and multi-image reference composition.
+- **Not covered:** Text-to-Image prompt preparation (see `models/qwen-image-2.1.md`); video generation; Turbo or Pro variants.
+- **Visual generation component:** 7B-parameter, 32-layer single-stream Diffusion Transformer.
+- **Text encoder:** Qwen3-VL 8B.
+- **VAE:** 64-channel RGBA VAE with 16× spatial compression.
+- **Owner environment snapshot:** Apple Silicon MacBook Pro M5 Max, 48 GB unified memory. Previously reported ComfyUI v0.49.0-57-g28a70744d and PyTorch 2.17.0.dev20261223; confirm current versions before treating this as a live environment record.
+- **Owner's installed model files (confirmed in Terminal on 2026-12-24):**
+  - `models/diffusion_models/qwen_image_2.1_bf16.safetensors`
+  - `models/text_encoders/qwen3vl_8b_bf16.safetensors`
+  - `models/vae/qwen_image_2.1_vae_bf16.safetensors`
+  - `models/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors` (optional Image Edit Prompt Enhancer)
+- **Research last checked:** 2026-12-24.
+- **Documentation status:** initial research draft; local editing tests pending.
+
+## 1. What this mode is for
+
+Qwen-Image-2.1 uses the same base image model for text-to-image generation and instruction-based editing. In Image Edit, the model receives an existing image plus a natural-language instruction describing the requested transformation.
+
+Officially documented editing uses include:
+- changing an object, attribute, garment, background, or other part of an existing image;
+- preserving the rest of the source image while applying a localized change;
+- using one or more additional images as content references;
+- combining subjects or elements from multiple images;
+- editing transparent layers and extracting subjects;
+- specifying target regions through circles, painted annotations, or separate masks at the model-capability level.
+
+These are model-level capabilities. The exact controls available depend on the workflow and runtime. Do not assume that every editing method is exposed by every ComfyUI graph.
+
+## 2. Official sources
+
+All sources checked on 2026-12-24.
+
+| Source | Publisher | URL | Supports |
+|---|---|---|---|
+| Qwen-Image-2.1 README | QwenLM | https://github.com/QwenLM/Qwen-Image-2.1/blob/main/README.md | Model architecture, image editing, multi-reference examples, RGBA, resolution, base inference defaults |
+| Qwen-Image-2.1 model card | Qwen / Hugging Face | https://huggingface.co/Qwen/Qwen-Image-2.1 | Model identity, editing quick start, capability summary |
+| Qwen-Image-2.1 release article | Qwen | https://qwen.ai/blog?id=qwen-image-2.1 | Release capabilities, local editing via circles, painted annotations, masks |
+| Qwen-Image-2.1 in ComfyUI | Comfy-Org docs | https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1 | Current ComfyUI edit workflow, image slots, resolution, sampler, cache, PE controls |
+| Official ComfyUI Image Edit workflow | Comfy-Org | https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_qwen_image_2_1_image_edit.json | Actual graph, subgraph inputs, default UI values, nodes, model dependencies |
+| Comfy-Org model files | Comfy-Org / Hugging Face | https://huggingface.co/Comfy-Org/Qwen-Image-2.1 | ComfyUI-compatible checkpoint filenames and storage locations |
+| PE-I2I model card | Qwen / Hugging Face | https://huggingface.co/Qwen/Qwen-Image-2.1-PE-I2I | Optional edit-specific prompt rewriter, output format |
+| PE-I2I system prompt | Qwen / Hugging Face | https://huggingface.co/Qwen/Qwen-Image-2.1-PE-I2I/blob/main/system_prompt.txt | Exact behavior rules for the separate Prompt Enhancer, not the base image model |
+| Prompt-rewrite repository guide | QwenLM | https://github.com/QwenLM/Qwen-Image-2.1/tree/main/prompt_rewrite | Separate T2I and edit prompt-rewriter design and runtime |
+
+### Source interpretation
+
+- QwenLM sources define model-level capabilities and the Diffusers example.
+- Comfy-Org documentation and workflow JSON define the actual ComfyUI graph and its exposed controls.
+- PE-I2I is a separate fine-tuned Qwen3.5-VL 9B prompt-rewriting model. Its system prompt is not the base Qwen-Image-2.1 prompt specification.
+- The ComfyUI guide currently documents up to 16 slots in its Text Encode node, while the official Qwen model README states up to 10 reference images and the published Image Edit template wires 10 slots. Treat **10 images as the conservative documented workflow limit** until a higher count is tested in the owner's setup.
+
+## 3. Task modes and capabilities
+
+### 3.1 Single-image instruction editing
+
+**Status: Official.**
+
+The base model accepts a source image and a natural-language edit instruction. The official Diffusers example passes `prompt` and `image` to `QwenImage21Pipeline`.
+
+For a constrained edit, the instruction should make clear:
+1. the exact operation or attribute to change;
+2. the target object or region;
+3. what must remain unchanged;
+4. any exact replacement value (color, wording, material, shape, object, etc.).
+
+Do not turn a narrow edit into a full re-description of the image. Over-describing untouched content may unintentionally invite regeneration or drift.
+
+### 3.2 Multi-image editing and reference composition
+
+**Status: Official capability.**
+
+The QwenLM README documents up to 10 reference images for multi-subject composition. The ComfyUI Text Encode Qwen Image 2.1 node supports image slots. The current Comfy-Org Image Edit template wires `image_1` through `image_10`.
+
+In the ComfyUI template:
+- `image_1` is the canvas / image being edited;
+- `image_2` and subsequent images are additional content references;
+- reference order is significant;
+- the prompt identifies images with tags such as `<image1>`, `<image2>`, etc.
+
+Example pattern:
+```text
+Keep the person and pose in <image1> unchanged. Transfer the light-blue denim shirt from <image2> onto the person. Preserve the person's facial identity, hair, body shape, pose, and all unrelated elements of <image1>.
+```
+
+This is a documented ComfyUI prompt pattern. It does not guarantee perfect semantic separation. The model may blend details from references; validate important identity, garment, and product transfers.
+
+Never reorder, remove, or renumber references without updating every corresponding tag in the prompt.
+
+### 3.3 Localized / region-guided editing
+
+**Status: Official model capability; workflow-specific implementation.**
+
+Qwen's release materials describe three region specification approaches:
+- colored circles;
+- painted annotations;
+- separate masks.
+
+The current Comfy-Org Image Edit template documents a specific practical method using the Mask Editor on the `LoadImage` node that supplies `image_1`:
+1. right-click the source `LoadImage` node and open Mask Editor;
+2. use Paint Pen to mark the target region;
+3. save the marked image;
+4. refer to the mark's color in the prompt, e.g. "change the jacket in the red area".
+
+Important implementation detail: in this ComfyUI workflow, Paint Pen strokes are drawn onto the image's RGB layer, not stored as a separate mask. Saving writes the marked image back to the node; the visible annotation itself becomes part of the conditioning image. Keep the mark inside the intended edit region. If the mark color could be reproduced in the result, explicitly state the desired final color.
+
+Do not describe this template's Paint Pen workflow as a true mask input. Separate-mask editing is an official model capability, but its exact local node path must be inspected and tested separately.
+
+### 3.4 Transparent-layer editing and subject extraction
+
+**Status: Official model capability.**
+
+Qwen-Image-2.1 uses a four-channel RGBA VAE and the release materials describe editing transparent layers and extracting subjects. Actual alpha preservation depends on the workflow's decode and save path. The current Image Edit template saves PNG through SaveImageAdvanced; verify the output alpha channel before claiming transparent-layer editing works end-to-end in the owner's setup.
+
+## 4. Input and reference handling
+
+### 4.1 The canvas image
+
+The first image is the edit target. It defines the initial composition and the content that should survive unless the user explicitly asks to change it.
+
+When editing in place, the output generally follows the first image's aspect ratio. In the PE-I2I output contract this can be represented as `ratio_follow: "<image1>"`; this field belongs to the separate prompt-enhancer pipeline, not the base diffusion model's native prompt syntax.
+
+### 4.2 Additional reference images
+
+Assign each supplied image an explicit role:
+- source/canvas to edit;
+- person or identity source;
+- garment or accessory source;
+- product/object source;
+- pose or composition source;
+- environment/background source;
+- style or lighting reference.
+
+These are explanatory roles in the prompt, not native named slots beyond the ordered image inputs. Say exactly what is taken from each reference and what is not. If the role is ambiguous, ask a focused clarification before composing the prompt.
+
+### 4.3 Image tags
+
+For multiple-image ComfyUI editing, use the exact ordered tags `<image1>` through `<image10>` as applicable. Tag numbers refer to input order, not file names or visual similarity.
+
+For one source image, the PE-I2I system prompt says not to use numbered tags and to refer to it naturally. This is a rule of the optional PE-I2I rewriter. The ComfyUI base-model example uses tags when multiple references are present. Do not treat PE's single-image wording as a special token requirement for the base model.
+
+### 4.4 Reference limits and image preprocessing
+
+- QwenLM model README: up to 10 reference images — **Official**.
+- ComfyUI Text Encode node: up to 16 slots — **Comfy-Org documentation**.
+- Published ComfyUI Image Edit template: first 10 slots wired — **Official workflow implementation**.
+- Exact maximum dimensions, formats, and preprocessing limits for every runtime: not fully specified here; inspect the active workflow and runtime.
+- Extra reference images may have different dimensions/aspect ratios from the canvas in the ComfyUI template. The output canvas follows `image_1`.
+
+## 5. Prompt construction — most important section
+
+### 5.1 Official base-model prompt format
+
+The base Qwen-Image-2.1 documentation uses ordinary natural-language edit instructions. It does not define a rigid grammar, mandatory headings, universal word count, or required special tokens for single-image editing.
+
+The ComfyUI multi-reference workflow uses explicit `<imageN>` tags to identify ordered images. Use them when multiple references are connected.
+
+### 5.2 Core editing principle
+
+**Change exactly what the user requested; preserve everything else that matters.**
+
+For every edit, distinguish two sets:
+
+- **Change:** the target object/attribute/region and the desired end state.
+- **Preserve:** identity, composition, pose, camera perspective, other objects, product construction, markings, text, background, lighting, or rendering medium that must remain stable.
+
+Preservation instructions should be selective and purposeful. Do not write an exhaustive visual inventory of the entire image when a short preservation clause is enough. Over-describing untouched details may encourage unnecessary regeneration.
+
+### 5.3 Recommended prompt structure for a localized edit
+
+Use only the parts relevant to the request:
+
+1. **Operation first:** replace, recolor, remove, add, restore, reshape, extend, relight, etc.
+2. **Target identification:** identify the exact object, person, garment, region, or area. Use spatial location or a colored annotation when useful.
+3. **Desired result:** specify the new color, material, shape, wording, object, surface, or other visible state.
+4. **Reference mapping:** if additional images are used, say which feature comes from each `<imageN>`.
+5. **Preservation clause:** name the high-value elements that must remain unchanged.
+6. **Physical coherence:** when removing or moving something exposes a new area, briefly describe what should appear there if needed.
+7. **Output framing:** specify outpainting or a canvas/aspect change only when requested.
+
+### 5.4 Recommended prompt structure for a new composition based on references
+
+When the user wants more than a local change—e.g. placing a person in a new scene, creating a photo shoot, poster, or composite—build the new composition deliberately:
+- state the intended output and composition;
+- identify the source of each subject/object via image tags;
+- specify scene, layout, camera, lighting, and visual treatment;
+- preserve identity-defining features from the correct reference;
+- avoid importing unrelated details from the other references.
+
+Do not use the restrained local-edit structure for a brief that explicitly asks for a newly designed composition.
+
+### 5.5 Identity and preservation
+
+When identity is supplied by a reference, point to that reference rather than trying to recreate the face from a verbal description. Preserve personal accessories and distinctive product markings when they matter to recognition. Do not alter the source medium (photo, illustration, anime, sketch, 3D render, painting) unless the user requests a style or medium change.
+
+This is also emphasized in the official PE-I2I system prompt. Treat it as a useful prompt-rewriter policy, not proof that the base model always obeys perfectly.
+
+### 5.6 Text in images
+
+When text must remain or be changed:
+- quote exact wording character-for-character;
+- preserve the requested script, capitalization, punctuation, and line breaks when specified;
+- identify which text should change and which should remain;
+- do not invent text that the user did not request.
+
+The PE-I2I system prompt gives detailed language-selection rules for its own rewriting output. Do not automatically treat those as base-model guarantees. Exact Cyrillic and multilingual text preservation must be tested in the owner's workflow.
+
+### 5.7 Language and wording
+
+The base model's official README uses English examples but does not establish a universal requirement that all edit prompts be English. Russian prompt behavior and exact Cyrillic handling in the owner's ComfyUI workflow remain unverified. Test Russian and English on equivalent tasks before recommending a language preference.
+
+### 5.8 Negative prompt
+
+The Comfy-Org base Image Edit template uses CFG 1. Its documentation states that at CFG 1 ComfyUI skips the negative-conditioning pass, so a negative prompt has no effect. Put critical preservation and exclusion requirements in the positive edit instruction while using CFG 1. Raise CFG only as a deliberate experiment if negative conditioning is needed; do not silently assume the negative prompt is active.
+
+## 6. Settings and parameters
+
+The table below distinguishes the current ComfyUI template defaults from model-level recommendations. The owner has not yet validated these settings on the M5 Max.
+
+| ComfyUI control | Template value / range | Meaning and evidence |
+|---|---|---|
+| `resolution` | Template: `0`; node range documented as 0–4096, step 32 | Controls edit canvas pixel budget. At 0, canvas follows `image_1` size, rounded to multiples of 32. Above 0, scales the aspect ratio of `image_1` to a total pixel budget (not width or height). Comfy-Org docs. |
+| `custom_size` | Off | Off: use canvas derived from `image_1`. On: use Resolution Selector width/height. Keep custom dimensions close to the resized `image_1` size or the edit may shift. Comfy-Org docs. |
+| `width` / `height` | Template: 1024 × 1024; only used with custom size | Explicit canvas dimensions via Resolution Selector. Must be kept close to the canvas/reference dimensions. |
+| `steps` | Template: 25 | Comfy-Org template default. Qwen Diffusers base example uses 40 steps; Comfy-Org says published base pipeline uses about 40–50 Euler steps. Comfy-Org also reports simple localized edits may hold up at 4–8 steps, while whole-frame edits and stubborn details may need more. These are separate workflow guidance, not a universal rule. |
+| `cfg` | Template: 1 | Official ComfyUI path. At 1, negative conditioning is skipped and negative prompt is unused. Comfy-Org docs report CFG 2 can follow dense prompts more closely but may over-sharpen edges; treat as an experiment. |
+| `sampler` | `euler` | Template/default path; official Diffusers example uses the Qwen pipeline rather than exposing ComfyUI sampler selection. |
+| `scheduler` | `simple` | Template default. |
+| `negative_prompt` | Empty | No effect at CFG 1 in the documented ComfyUI workflow. |
+| `seed` | Random/variable | Controls repeatability in the workflow; record it for comparisons. |
+| Cache `device` | `auto` | Qwen Image 2.1 Cache node. Options: auto, gpu, cpu, off. Auto uses spare VRAM then RAM; cpu uses RAM; off recomputes prefix every step and is slower but useful for debugging. Experimental node per Comfy-Org. |
+| Cache `dtype` | `default` | Options: default, int8, int4. Comfy-Org describes default as lossless; int8 halves cache size at about BF16 accuracy; int4 quarters it but roughly doubles per-step error. Experimental node. |
+| `refine_prompt` | Off | Optional PE-I2I rewrite. When off, raw prompt goes directly to image model. PE branch is evaluated only when this switch is on; PE checkpoint is not required for a normal run with it off. |
+| `thinking` | Off | PE-I2I reasoning mode. Only relevant when using Prompt Enhancer; official Comfy-Org guide says turn it on together with refine_prompt and raise max_length first. |
+| `max_length` | Template: 4096; node supports up to 32768 | Token budget shared by PE reasoning and rewritten prompt. Comfy-Org warns that 4096 may be too small with thinking enabled and can yield an empty rewrite. PE-I2I model card/repo gives 24000 max_new_tokens for its standalone reference setup; do not assume the ComfyUI node setting maps one-to-one without testing. |
+
+### 6.1 Resolution notes
+
+- The model supports native 2K generation/editing at model level.
+- In the ComfyUI Image Edit template, output size follows `image_1` by default.
+- `resolution = 0` preserves each reference's native pixel size except rounding to a multiple of 32.
+- A nonzero `resolution` is a total pixel budget. Example in Comfy-Org docs: a 3000×4000 source with resolution 1024 becomes approximately 896×1184.
+- The cost of the edit is strongly affected by the pixel dimensions of the canvas and by the number/size of references.
+- Targets well above the model's trained 2K size may reduce prompt adherence, according to Comfy-Org docs.
+- On the owner's 48 GB unified-memory Mac, do not assume 2K or native-size editing will fit comfortably. Start with a modest canvas and measure memory/time.
+
+### 6.2 Prompt Enhancer (PE-I2I)
+
+This is a separate optional model, not part of the base image-editing checkpoint:
+- Checkpoint: `Qwen/Qwen-Image-2.1-PE-I2I`, repackaged for ComfyUI as `qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors`.
+- Architecture: fine-tuned Qwen3.5-VL 9B.
+- Input: raw edit instruction plus source image(s).
+- Output: a more precise actionable editing instruction; standalone PE output also includes canvas-ratio fields `wh_ratio` and `ratio_follow`.
+- The Image Edit PE is not interchangeable with the T2I PE.
+- ComfyUI template: `refine_prompt` is off by default. When off, prompt passes through unchanged and the PE branch is not evaluated. When on, the enhancer rewrite is sent to the image model.
+- PE system prompt includes detailed rules for image-grounded interpretation, attribute preservation, image-tag use, and aspect-ratio choice. These rules describe the rewriter's behavior, not mandatory base-model syntax.
+- If PE is enabled, inspect the rewritten prompt using the subgraph's Preview Any node before relying on it. If reasoning is enabled, raise max_length to avoid truncating the reasoning block and getting an empty rewrite.
+- Owner preference: Prompt Enhancer is optional; do not make it a required part of the standard prompt workflow.
+
+## 7. Workflow and environment
+
+### 7.1 Official ComfyUI graph
+
+Workflow: `image_qwen_image_2_1_image_edit.json` from Comfy-Org workflow_templates.
+
+Main visible nodes include:
+- Qwen Image 2.1 subgraph (model, text encoder, VAE, sampling, cache, edit prompt);
+- LoadImage for `image_1` (edit canvas);
+- LoadImage for `image_2` (additional content reference in the published example);
+- ImageCompare for before/after;
+- SaveImageAdvanced for PNG output.
+
+The subgraph accepts up to 10 image slots in this template. It contains:
+- diffusion model loader;
+- base Qwen3-VL text encoder;
+- VAE loader;
+- optional PE-I2I text encoder and TextGenerateV2 branch;
+- Qwen Image 2.1 text encoding, sampling, cache, and decode components.
+
+### 7.2 Owner's installed files and workflow compatibility
+
+The official template's default model selectors request INT8 for the diffusion model and base text encoder, while the owner has BF16 versions. The VAE selector already matches the owner's installed VAE. The PE-I2I file has since been downloaded by the owner.
+
+For the owner's local workflow, verify the selectors point to the exact installed filenames:
+- diffusion model: `qwen_image_2.1_bf16.safetensors`;
+- base text encoder: `qwen3vl_8b_bf16.safetensors`;
+- VAE: `qwen_image_2.1_vae_bf16.safetensors`;
+- PE-I2I: `qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors`.
+
+Do not assume the official template's INT8 defaults match the owner's BF16 setup. Do not replace one checkpoint with another precision or variant without changing the loader to the correct installed file.
+
+### 7.3 Hardware and memory
+
+The owner uses Apple Silicon M5 Max with 48 GB unified memory. BF16 model weights are large and share unified memory with the operating system, ComfyUI, intermediate tensors, references, and cache. No reliable measured Image Edit peak-memory figure is available yet. Do not claim that a given image size will fit until tested.
+
+Start with:
+- one source image;
+- no extra references;
+- a modest source image / canvas around 1 MP;
+- template steps 25 and CFG 1;
+- PE off for the first base-model test;
+- record memory pressure, runtime, output size, and result.
+
+Increase one variable at a time.
+
+## 8. Limitations and failure modes
+
+| Symptom | Evidence / likely interpretation | Mitigation or next test |
+|---|---|---|
+| Unrequested parts of image change | Common editing risk; exact causes not yet validated in owner's setup | Make the change target explicit; add a concise preservation clause for high-value invariants; avoid re-describing untouched areas in excessive detail. |
+| Requested change is too weak | Editing may be under-specified or too conservative; no owner test yet | State the desired end state clearly and unambiguously; do not weaken the requested change while writing preservation instructions. |
+| Face/identity drifts during garment or scene edits | Model-level documentation claims identity preservation, not a guarantee | Point to the correct identity source image; explicitly preserve face/identity and accessories; test with one reference first. |
+| Wrong reference contributes to the edit | Ordered image slots can be confused if numbering/order changes | Keep a reference manifest; identify each image role and use matching `<imageN>` tags. |
+| Marked area is not followed | Annotation may be too broad, unclear, or its color may be misinterpreted | Keep mark within target area; name the mark color in the prompt; specify final desired color if necessary. |
+| Output canvas unexpectedly changes or edit shifts | Canvas size/custom_size mismatch | Keep custom size off initially; inspect `image_1` dimensions and resolution setting. If custom size is on, keep canvas close to the resized source. |
+| Slow generation / high memory | Large canvas and multiple large references increase cost | Check canvas pixel dimensions first; reduce resolution or reference count for diagnosis; inspect cache settings. |
+| Negative prompt appears ignored | At CFG 1 negative conditioning is skipped in the documented ComfyUI workflow | Put critical exclusions in positive prompt or test a higher CFG deliberately. |
+| PE rewrite is blank | Comfy-Org docs warn that reasoning may consume the 4096-token budget and leave no room for a closing reasoning block / rewritten prompt | Keep PE off unless needed; if on with thinking, increase max_length toward PE-I2I's documented 24000 token budget and inspect Preview Any. |
+| VAE alpha / downstream node issue | RGBA output can break custom nodes expecting RGB | Inspect alpha output; use SplitImageWithAlpha where required by downstream RGB-only nodes. |
+
+Do not present an untested cause as fact. Record owner-run failures with exact workflow, prompt, source image, settings, and output.
+
+## 9. Tested patterns and examples
+
+### 9.1 Official single-image editing example (not owner-tested)
+
+**Source:** QwenLM README / Diffusers example.  
+**Task:** change the background of an input image to a sunset beach.  
+**Prompt:** `Change the background to a sunset beach`.  
+**Input:** one source image.  
+**Settings:** base checkpoint BF16; 40 inference steps; seed 42 in the documented example.  
+**Evidence:** Official example, not a ComfyUI or owner test.
+
+### 9.2 Official detailed editing example (not owner-tested)
+
+**Source:** QwenLM README.  
+**Task:** turn a yacht sketch into a photorealistic yacht image.  
+**Prompt characteristics:** explicit vessel structure, colors, side profile, sea, horizon, sky, lighting, reflections, and full-object framing.  
+**Evidence:** Official example. Do not treat its long prompt as a mandatory format for localized edits.
+
+### 9.3 Official ComfyUI multi-image example (not owner-tested)
+
+**Source:** Comfy-Org Image Edit template.  
+**Canvas:** `image_1`, portrait of a model wearing denim.  
+**Reference:** `image_2`, light-blue denim shirt.  
+**Prompt intent:** replace the character's clothing using the shirt reference while preserving the person.  
+**Workflow defaults:** resolution 0, CFG 1, 25 steps, Euler / Simple, cache auto/default, refine_prompt off, thinking off, PNG output.  
+**Evidence:** Official workflow example, not owner validation.
+
+### 9.4 Owner test records
+
+No completed Image Edit output has yet been confirmed in the owner's local ComfyUI setup. Add test records only after a real run. Each record must include:
+- test ID and date;
+- exact source image(s), their order, and roles;
+- exact prompt as submitted;
+- checkpoint, text encoder, VAE, PE state;
+- ComfyUI and PyTorch versions;
+- resolution, steps, CFG, sampler, scheduler, seed, cache device/dtype;
+- output path and result assessment;
+- what changed correctly and what drifted;
+- evidence status: Observed or Validated.
+
+A single successful run is **Observed**, not automatically Validated.
+
+## 10. Instructions to the AI assistant using this file
+
+When this file is supplied:
+
+1. Read the complete file before writing an Image Edit prompt or recommending settings.
+2. Confirm the task type: localized edit, attribute change, removal/addition, background change, multi-reference transfer, new composition from references, outpainting, or transparent-layer edit.
+3. Confirm which image is the canvas and preserve the exact supplied order of additional references.
+4. Use `<image1>`, `<image2>`, etc. for multi-image ComfyUI prompts according to the actual input order.
+5. Separate the requested change from the elements that must remain unchanged.
+6. For a local edit, do not re-describe the entire image. Describe the target and use a concise preservation clause.
+7. For a new composition based on references, actively specify composition, environment, lighting, and visual treatment according to the brief.
+8. Point to the correct reference for identity, product design, garment, pose, or scene content; do not invent details that are not visible or requested.
+9. Keep exact text strings intact. Do not invent text.
+10. Do not rely on a negative prompt at CFG 1.
+11. Assume Prompt Enhancer is off unless the user explicitly enables it. Do not impose PE's internal system prompt on the base model.
+12. Do not transfer Turbo settings to the base checkpoint.
+13. Distinguish model-level capabilities from what the active ComfyUI graph actually supports.
+14. Never invent node names, mask behavior, image limits, parameter ranges, or hardware requirements.
+15. If the desired behavior is uncertain, propose a small controlled test and state which variable it isolates.
+16. Keep observed owner results separate from official documentation.
+
+The goal is not to write the longest possible edit prompt. The goal is to make the requested change unambiguous while protecting the content the user wants to keep.
+
+## 11. Open questions and items to verify
+
+1. Run the official Image Edit workflow locally with BF16 diffusion and BF16 base text encoder on the owner's M5 Max.
+2. Confirm whether PE-I2I checkpoint is ignored by the loader when `refine_prompt` is off, as Comfy-Org documentation states.
+3. Record peak unified memory and runtime for a 1 MP single-image edit.
+4. Compare a concise localized edit prompt with a more detailed one while keeping all settings fixed.
+5. Test garment transfer with `image_1` as person/canvas and `image_2` as garment reference.
+6. Test whether identity and unrelated accessories remain stable during garment edits.
+7. Test a localized color change with and without a colored Paint Pen annotation.
+8. Test removal of an object and inspect whether the newly exposed area is coherent.
+9. Test a background replacement while preserving the foreground subject.
+10. Test multiple references and verify slot numbering and role isolation.
+11. Test Russian versus English edit prompts under otherwise identical conditions.
+12. Test exact Cyrillic text replacement and preservation.
+13. Compare 25 steps with 40 steps on a fixed seed for one localized edit and one full-frame edit.
+14. Compare `resolution=0` with a modest nonzero pixel budget and measure output quality, runtime, and memory.
+15. Test cache `device` and `dtype` options only after a stable baseline.
+16. Test RGBA editing and verify alpha-channel preservation through the actual save path.
+17. Determine whether any separate-mask workflow is exposed in the owner's current ComfyUI version.
+
+## 12. Change history
+
+| Date | Model/version | Change | Evidence/source |
+|---|---|---|---|
+| 2026-12-24 | Qwen-Image-2.1 base, Image Edit | Initial research draft created; official model README, ComfyUI docs, workflow template, and PE-I2I documentation reviewed; local owner tests pending | QwenLM README/model card; Comfy-Org docs and workflow JSON; Qwen PE-I2I model card and system prompt |
