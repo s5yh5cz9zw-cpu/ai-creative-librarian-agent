@@ -434,11 +434,31 @@ Do not invent causal explanations for a failure based only on its visual symptom
 
 ## 9. Tested patterns and examples
 
-### 9.1 Current owner experiment record
+### 9.1 Owner experiment records — December 2026
 
-The four observations in Section 8 are the only owner experiments currently summarized in this file. They are useful as research leads but are incomplete as reproducible examples because the exact source prompts and run parameters are unavailable.
+The following records capture the actual test sequence discussed with the owner. They are **Observed**, not universal validated patterns.
 
-When recording a new test, include:
+| Test ID | Task | Prompt status | Result / owner feedback | Evidence |
+|---|---|---|---|---|
+| QWEN21-OBS-001 | Product / object advertising photograph (explicitly not perfume) | Original prompt text not recovered from the files and conversation material currently accessible | The result was considered good. This was the first practical object-focused prompt in the sequence. | Observed |
+| QWEN21-OBS-002 | Advertising portrait | Original prompt text not recovered from the files and conversation material currently accessible | The result was considered good overall. | Observed |
+| QWEN21-OBS-003 | Designer poster with a fashion figure | Original first-version prompt text not recovered | The woman looked too AI-generated; the supporting leg extended outside the frame; the eyes were poorly rendered. | Observed |
+| QWEN21-OBS-004 | Revised designer-poster prompt | Exact revised prompt text not recovered | The owner explicitly said the revised result was better. This is the successful revision we want to preserve once the exact prompt is recovered. | Observed |
+
+**Important recovery note:** The workflow JSON `квен т2ф.json` contains the sample input `green apple` in the active T2I node and contains the official template's separate long fashion-poster example. Neither is the owner's actual product, advertising-portrait, or revised-poster test prompt. They must not be copied into the owner experiment records as if they were those prompts.
+
+The image attachments currently accessible in the Library do not contain the exact prompt metadata for these four test runs. Some other saved fashion and portrait images belong to different dates/projects and cannot safely be attributed to this Qwen Image 2.1 prompt experiment. Therefore, the original prompt text is deliberately left unreconstructed rather than silently replaced with invented wording.
+
+When the original prompts are recovered, preserve them verbatim and add:
+- the complete prompt exactly as submitted to Qwen Image 2.1 (not a paraphrase or later rewrite);
+- the corresponding output image or stable file reference;
+- the generation settings and seed when available;
+- whether the prompt is the first version or a revision;
+- a short note describing the specific change between versions.
+
+### 9.2 Required complete test record format
+
+For each future test, include:
 - test ID and date;
 - exact checkpoint and model files;
 - ComfyUI/PyTorch versions;
@@ -446,12 +466,14 @@ When recording a new test, include:
 - full prompt as actually submitted to the base model;
 - reference images and their order/roles, if any;
 - width, height, steps, CFG, sampler, scheduler, seed, and precision;
-- whether Prompt Enhancer was enabled;
+- whether Prompt Enhancer was enabled (normally **off** for the owner's baseline);
 - output and a concise result assessment;
 - what worked, what failed, and what changed in the next run;
 - evidence status: Observed or Validated.
 
-### 9.2 Official examples are not owner validation
+A test without its exact prompt may be logged as an observation, but it is not a reusable prompt example.
+
+### 9.3 Official examples are not owner validation
 
 The official QwenLM repository contains examples of:
 - T2I generation from a short natural-language prompt;
