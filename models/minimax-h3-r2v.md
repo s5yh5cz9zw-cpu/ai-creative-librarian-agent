@@ -316,33 +316,53 @@ A failure's cause must not be stated as fact until a controlled test establishes
 
 ## 9. Tested patterns and examples
 
-### 9.1 Owner project test — revised opening order and per-shot references
+### 9.1 Owner project test — first shop-passing shot
 
 **Test ID:** H3-R2V-OBS-001  
-**Status:** Production plan revised; first prompt not yet submitted and no generated result recorded.  
-**Task:** opening shots of a short 9:16 photorealistic comedy film.  
-**Owner's latest direction:** show the grocery store first, then the playground/courtyard. The prior candidate that opened on the boy running through the courtyard is superseded.
+**Status:** Prompt candidate prepared; not yet submitted and no generated result recorded.  
+**Task:** First 9:16 vertical clip of the short photorealistic comedy film.  
+**Owner-approved opening order:** grocery store first, then playground/courtyard.  
+**Current active image order (confirmed by owner for this shot):**
+1. Boy's approved outdoor character reference — identity, apparent age, face, hair, and outdoor clothing. This image is not the first frame; do not copy the plain grey studio background or neutral character-reference pose. The film's approved handwear is blue knitted gloves with separate fingers.
+2. Approved grocery-store location reference — exact small detached shop, facade, entrance/window arrangement, faded PVC banner «ПРОДУКТЫ», warm interior, and the established three-quarter viewing direction. This image is not the first frame.
 
-**Reference management rule for this project:** The project has an approved asset inventory, but each clip uses a changing active reference set. The owner will remove images that are not needed for the current shot and add new ones as production advances. Therefore, do not assume there are permanently eight connected images, and do not keep global picture numbers across clips. Renumber from the current ComfyUI input order every time.
+No other images are connected for this first clip. Do not add father, playground, apartment entrance, stairwell, hallway, or kitchen references.
 
-**Opening clip 1 — grocery-store establishing shot:**
-- Main active reference: approved grocery-store location image.
-- Add the approved courtyard image only if the wider shot needs context not sufficiently visible in the store reference.
-- No character reference is needed if no character appears in this establishing shot.
-- Do not connect the father, boy, entrance, stairwell, hallway, or kitchen references unless the owner explicitly decides one is visible or materially needed.
-- The current shot should establish the small old shop and its place in the snowy residential neighbourhood. Confirm whether the boy is absent or visible before composing the final prompt; do not infer his presence from the wider story.
+**Shot interpretation:** Because the owner has connected both the boy and shop images for the first clip, this candidate shows the boy running past the shop on the snowy pedestrian path. The shop remains the established background/location; the boy is the moving foreground subject. One continuous static wide shot, no cuts. If this interpretation changes, revise the prompt before running.
 
-**Opening clip 2 — playground/courtyard:**
-- Main active references: approved outdoor boy character reference and the courtyard/playground location reference.
-- Add the shop reference only if the shop must appear in this clip and its exact appearance needs to be maintained.
-- Do not connect the father, apartment entrance, stairwell, hallway, or kitchen unless they are visibly part of the shot.
+**Prepared R2V prompt candidate (not yet generated):**
 
-**Later indoor shots:**
-- Create an additional boy reference showing his approved indoor clothing after he removes the outdoor jacket, hat, gloves, and boots. This is a separate wardrobe/appearance reference for the hallway and kitchen shots; it is not an environment reference or an exact first-frame anchor.
-- Add the indoor boy image only to shots where he is already indoors and has removed his outdoor clothing.
-- Retain the outdoor boy reference for exterior shots; do not use it to define indoor wardrobe.
+```text
+subject_definitions:
+<Subject 1> is the five-year-old boy shown in <Picture 1>. This reference defines his identity, age, face, dark chestnut-brown hair, and approved outdoor winter outfit: burnt-orange puffer jacket, dark winter trousers, winter boots, and the blue-yellow-red knitted earflap hat with a pom-pom. Do not copy the plain grey studio background or neutral standing pose. His approved handwear is blue knitted gloves with separate fingers.
+<Subject 2> is the small neighbourhood grocery store shown in <Picture 2>. This reference defines the specific detached single-storey shop, its aged facade, entrance and shop-window arrangement, slightly weathered glass, small faded PVC banner reading «ПРОДУКТЫ», visible warm interior, and its three-quarter viewing side.
 
-**Prompt and settings:** prepare the clip prompt only after the owner confirms the active connected image order in ComfyUI. Record the exact image order, exact prompt, actual workflow settings, generated output, and result assessment after the first run. For each clip, write a fresh subject map based on the references connected for that clip; never reuse stale `<Picture N>` labels.
+summary:
+[reference generation] Generate the first 9:16 vertical opening clip of the film: the boy runs past the established neighbourhood grocery store on a snowy winter path. <Subject 1> supplies the boy's identity and outdoor wardrobe; <Subject 2> supplies the exact shop and its surroundings. One continuous wide shot, with no cuts.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): partially_preserved - preserve the boy's identity, apparent age, face, hair, and approved outdoor outfit; change the neutral studio pose into a natural run and use the approved blue separate-finger knitted gloves.
+<Subject 2> (appears in [Shot 1]): fully_preserved - preserve the same small detached shop, its proportions, facade, entrance, window layout, aged glass, modest PVC banner and warm visible interior. Retain the same side of the building and three-quarter viewing direction; do not redesign the storefront.
+
+detailed_description:
+The target is a grounded photorealistic live-action scene with natural child proportions, believable winter materials, coherent camera perspective, and the warm sunny colour treatment established for this film. The shot should feel like an ordinary childhood memory in a real provincial Russian neighbourhood, not a glossy commercial or a stylized postcard.
+
+[Shot 1] One continuous wide environmental shot in vertical 9:16, lasting approximately 4.5 seconds. The camera is at ordinary pedestrian eye level across the snowy path, looking toward the shop from the same side and three-quarter direction as <Subject 2>. Keep the camera static. Show the complete small detached grocery building at a comfortable distance, with generous snowy space around it; the shop must not fill the frame or become a close-up. Preserve its actual proportions and established storefront layout. The small, slightly faded cream PVC banner remains close against the facade above the entrance and reads «ПРОДУКТЫ» in simple dark-red Cyrillic lettering. The shop window is mildly aged and slightly dusty, with natural winter reflections, while the warm amber-lit shelves and everyday groceries remain visible inside. Do not replace the shop with another design or move the viewpoint to the opposite side.
+
+<Subject 1> runs through the foreground along the compacted snowy pedestrian path, passing the shop from left to right. He is a small five-year-old boy, matching his reference identity and outdoor clothing: burnt-orange winter puffer jacket, dark trousers, dark winter boots, and the striped blue-yellow-red knitted earflap hat with its pom-pom. His blue gloves have separate fingers. He runs with short, quick, believable steps for his age, arms swinging naturally and jacket moving lightly with his stride. His expression is lively and genuinely cheerful, not exaggerated. Keep his full figure visible and relatively small within the wider courtyard composition; he must not obscure the shop entrance or banner. He continues in the same direction throughout the shot.
+
+The snowy ground, roof edges and nearby surfaces retain the winter conditions shown in the shop reference. The surrounding residential context remains modest and recognizably provincial, with old grey Soviet-era apartment buildings in the background. Warm low winter sunlight falls across the grey facade and reflects softly from naturally white snow. Keep the warm interior light visible through the window. No camera pan, zoom, cut, time jump, or transition to the playground in this clip.
+
+overall_soundscape:
+Quiet outdoor winter courtyard ambience: faint distant traffic, a light cold-weather breeze, the boy's boots crunching and scuffing packed snow, and a subtle rustle of his jacket and gloves. No intelligible speech or other voices.
+
+non_diegetic_music:
+N/A. No background music in this opening clip.
+```
+
+**Planned output:** 9:16 vertical, 24 FPS, one continuous shot. H3 supports 4–15 seconds. The ComfyUI length control snaps to the documented 17k+5 frame grid; choose the shortest valid setting that produces at least 4 seconds in the active workflow. If the storyboard beat is ultimately 3 seconds, trim the generated clip in the edit. Keep the documented `ref_image_size=match` default for the first test if that is what the active graph exposes. Avoid Turbo on this first reference-adherence/motion test.
+
+**Evaluation required:** boy identity and age; approved clothing and separate-finger gloves; shop identity, banner and storefront; camera side/three-quarter direction; distance and full-building framing; boy's left-to-right path; natural child running; no unrelated location or person leakage; sound; elapsed time and local memory pressure/swap if available. After the owner shares the result, replace this candidate status with the actual run record and preserve the exact submitted text and settings.
 
 ### 9.2 Evidence rule
 
