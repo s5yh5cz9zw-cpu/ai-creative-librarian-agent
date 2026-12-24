@@ -136,19 +136,7 @@ Do not assume all elements are automatically compatible. Explain actual conflict
 - Do not claim automatic publishing or synchronization until the backend, Telegram API integration, topic mapping, and deployment are implemented and tested.
 - Never ask the user to paste a bot token, API key, password, or recovery code into chat. Store secrets only in deployment secrets/environment variables.
 
-## 11. Five-step project sequence
-
-Follow the sequence agreed with the owner. Do not reorder it or silently split/replace its stages.
-
-1. **Documentation foundation:** complete project documentation, research method, card structure/schema, architecture, and the standard for model instruction files.
-2. **Prepare the group guide and model files:** write the Telegram group's main-page description (what is where and how to use it) and prepare separate, self-contained instruction files for the generation models the owner currently uses.
-3. **Publish in Telegram:** place the group guide and model instruction files in the group, make them easy to find, and verify topic navigation.
-4. **Create the first style card:** research and prepare `VS-001 — PHOTOREALISM` using the approved research method and card schema.
-5. **Test and make the first project:** use the card with one target model's instruction file to complete and evaluate a real creative project, then record findings.
-
-Complete and review the current stage before treating it as finished. Keep the GitHub repository canonical and Telegram as its human-facing interface.
-
-## 12. Current known project decisions
+## 11. Current known project decisions
 
 - Repository: `s5yh5cz9zw-cpu/ai-creative-librarian-agent`.
 - Main branch: `main`.
@@ -169,14 +157,16 @@ Complete and review the current stage before treating it as finished. Keep the G
 - The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
 - The user prefers a free/low-cost setup without maintaining a personal server or keeping a computer running.
 
-## 13. Current implementation status
+## 12. Current implementation status
 
-The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema still needs to be tested against the first real card. The Telegram group guide and model-specific instruction files are planned deliverables for Step 2. The Telegram bot, real topic IDs, and production deployment are not yet configured.
+The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema still needs to be tested against the first real card. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
 
-## 14. Repository editing rules
+## 13. Repository editing rules
 
 - Before editing an existing file, fetch its current contents and SHA. Update using that SHA.
 - Before creating a new file, check that the path does not already exist.
 - Do not silently overwrite or remove existing project work.
 - When changing a schema, inspect the impact on existing cards and update relevant documentation.
 - If official model documentation or experimental evidence is unavailable, state the gap rather than guessing.
+
+The owner may set a temporary work order in conversation. Follow it, but do not automatically turn a day-specific plan into a permanent repository document unless the owner explicitly requests that.
