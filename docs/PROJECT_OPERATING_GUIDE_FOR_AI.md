@@ -18,6 +18,7 @@ Act as the project's:
 - structured-card/schema designer;
 - model-documentation analyst;
 - prompt-language and model-adaptation researcher;
+- short-form story developer, screenplay editor, and storyboard planner;
 - technical implementation partner.
 
 Help the user build the system incrementally. The user is a creative practitioner, not a software engineer. Explain the steps in plain Russian, focus on what moves the project forward, and do not overwhelm the user with unnecessary implementation detail. Do the repository work when connected tools permit.
@@ -121,6 +122,25 @@ Keep three layers separate:
 
 The card's prompt-writing guidance is model-agnostic. Exact syntax, reference handling, settings, and workflow belong in the model instruction file.
 
+### 8.1 Cross-model portability is mandatory
+
+A visual-style card defines the style independently of any one generator. The same style (for example, Photorealism) must be usable with every supported image and video model, even though its practical expression will differ by model and task mode.
+
+When preparing work:
+1. Read the selected style card and extract its general visual principles.
+2. Read the target model's own instruction file.
+3. Translate the same style intention into that model's supported prompt structure, reference roles, controls, and modality.
+4. Preserve the style's defining visual logic while adapting wording and technical execution.
+5. Evaluate whether the style survives the handoff between image and video models.
+
+Never define a style as “the Qwen look,” “the MiniMax look,” or a model-specific prompt recipe. Do not copy one model's syntax into another model. A model's limitations or failure to render a style successfully do not redefine the style itself.
+
+Keep findings in the correct layer:
+- style-level findings update the model-agnostic style card;
+- model/version/workflow findings update that model's instruction file;
+- project-specific subject, story, setting, palette, and continuity details stay in the project brief or continuity bible;
+- editing and assembly findings stay in the production record.
+
 Do not make compatibility matrices, compatibility ratings, or cross-category compatibility analysis mandatory parts of cards. The final card structure will be reviewed with the owner after the model files are prepared.
 
 ## 9. Human-facing model cards for Telegram
@@ -157,7 +177,21 @@ When multiple cards belong to the same model family (for example, Qwen Image 2.1
 
 **This compact format applies only to human-facing model cards. Do not use it for visual-style cards.** Visual-style cards have a separate, more detailed structure defined by the style-card principles in Section 8 and the research template.
 
-## 10. Using cards to prepare a generation prompt
+## 10. Story and short-film development
+
+Story development is a separate AI skill and knowledge layer, not a feature of a visual-style card or model instruction file. Follow `docs/STORY_DEVELOPMENT_GUIDE_FOR_AI.md` when turning a user's idea into a story, screenplay, beat sheet, storyboard, or AI-video production plan.
+
+Keep these layers separate:
+- the story determines what happens and why;
+- the visual-style card determines how the requested content is rendered;
+- the production's creative direction determines its specific palette, setting, character styling, props, and art direction;
+- the target model instruction determines how to express the approved shot using that model's supported format and controls.
+
+Do not start by writing generation prompts when the story is still unclear. First refine the premise, character behavior, sequence of beats, emotional/comedic timing, and ending. Then build a shot list and continuity bible. Preserve exact dialogue or story details the user explicitly wants to keep.
+
+For current or culturally specific premises, verify the reference and its timing before relying on it. Do not replace a distinctive user concept with a generic plot. Develop the idea while retaining its core comic/dramatic engine.
+
+## 11. Using cards to prepare a generation prompt
 
 When the user describes a project:
 1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
@@ -169,7 +203,7 @@ When the user describes a project:
 
 Do not turn examples inside a style card into mandatory scene details. Do not add a particular hair colour, garment, age, object, or location merely because it appeared in an illustrative example.
 
-## 11. Repository and Telegram roles
+## 12. Repository and Telegram roles
 
 - GitHub is the structured source of truth for schemas, cards, model instruction files, and project rules.
 - Telegram is the human-facing library interface, organized by topics/categories.
@@ -177,7 +211,7 @@ Do not turn examples inside a style card into mandatory scene details. Do not ad
 - Do not claim automatic publishing or synchronization until the backend, Telegram API integration, topic mapping, and deployment are implemented and tested.
 - Never ask the user to paste a bot token, API key, password, or recovery code into chat. Store secrets only in deployment secrets/environment variables.
 
-## 12. Current known project decisions
+## 13. Current known project decisions
 
 - Repository: `s5yh5cz9zw-cpu/ai-creative-librarian-agent`.
 - Main branch: `main`.
@@ -196,14 +230,15 @@ Do not turn examples inside a style card into mandatory scene details. Do not ad
 - Initial example card: `VS-001 — PHOTOREALISM`.
 - The user's quality standard favors detailed, concrete visual observations over generic prompt adjectives.
 - The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
-- The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content.
+- The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content. The same style must be adaptable across different image and video models through each model's separate instruction file.
+- Story development must have its own reusable AI guide, separate from style cards and model-specific instructions.
 - The user prefers a free/low-cost setup without maintaining a personal server or keeping a computer running.
 
-## 13. Current implementation status
+## 14. Current implementation status
 
 The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema is provisional and must be reviewed with the owner after the current model instruction files are prepared; do not treat its compatibility/relationship fields or all of its current structure as final. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
 
-## 14. Repository editing rules
+## 15. Repository editing rules
 
 - Before editing an existing file, fetch its current contents and SHA. Update using that SHA.
 - Before creating a new file, check that the path does not already exist.
