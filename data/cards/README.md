@@ -2,25 +2,26 @@
 
 A Telegram card is a concise, human-facing introduction to a visual style or other library element. It helps people understand the element, inspect its numbered visual references, and open the detailed AI instruction file.
 
-## Central rule for AI-facing cards
+## What a human-facing style card contains
 
-A card explains:
+- Style ID and name, e.g. `VS-001 — PHOTOREALISM`.
+- A short, accessible definition of the style.
+- A few characteristic visible traits.
+- When the style is useful.
+- Numbered visual reference images that demonstrate the style. Use stable IDs tied to the style, e.g. `VS-001-REF-01`, `VS-001-REF-02`.
+- A clearly visible `AI STYLE INSTRUCTION` link to the matching detailed file in `style-instructions/`.
 
-- what the style/visual element means;
-- which visual principles define it;
-- which observable parameters matter;
-- how to express those principles in prompt language;
-- how to adapt the guidance to the user's actual subject, scene, and references.
+Keep Telegram cards quick to scan. Do not put long research, prompt-writing methodology, technical settings, or model-specific syntax in them.
 
-A card does **not** prescribe a default person, face, hair/eye/skin colour, age, outfit, pose, prop, location, or story. Those are supplied by the user's brief or references unless the researched element itself specifically concerns that property.
+## Keep the three knowledge layers separate
 
-Keep these three sources separate:
+1. **User brief and project references** — what should appear: subject, identity, action, objects, setting, story, and project-specific art direction.
+2. **AI style-instruction file** — what the selected visual style means and how an AI assistant should communicate it in a prompt. This file is detailed and model-agnostic.
+3. **Model instruction file** — how to format and execute the prompt for the exact model/version/task mode, including supported references, syntax, controls, settings, and workflow.
 
-1. User brief and references — what should appear.
-2. Visual card — how the selected style/element should be represented and described in a prompt.
-3. Model instruction file — how to format and parameterize that prompt for the chosen model/version.
+For generation, provide the AI assistant with both the selected style-instruction file and the exact model/task-mode instruction file. The Telegram card itself is not a generation manual.
 
-Detailed model-agnostic visual-style guidance is stored separately in `style-instructions/`. Model-specific syntax, reference inputs, settings, and workflow belong in `models/`. For generation, supply the AI assistant with both the selected style-instruction file and the exact model/task-mode instruction file.
+A style entry must not prescribe a default person, face, hair/eye/skin colour, age, outfit, pose, prop, location, or story. Those are supplied by the user's brief or references unless the researched element itself specifically concerns that property.
 
 Do not make compatibility lists, compatibility ratings, or category relationship matrices a required part of a card.
 
@@ -28,13 +29,13 @@ Do not make compatibility lists, compatibility ratings, or category relationship
 
 The research method is defined in `docs/RESEARCH_TEMPLATE.md`.
 
-**Important:** the current `data/schemas/visual-card.schema.json` is provisional. The project owner will review the actual card structure after the currently requested model instruction files are prepared. Do not treat the current set of schema fields as a final approved contract or use its compatibility/relationship fields as a settled requirement.
+**Important:** the current `data/schemas/visual-card.schema.json` is provisional. The project owner will review the actual card structure after the current model-instruction files are prepared. Do not treat the current set of schema fields as a final approved contract or use its compatibility/relationship fields as a settled requirement.
 
 The file `visual-card.schema.yaml` is a deprecated pointer. The JSON file is the current draft reference only, pending the structure review.
 
 ## Current research drafts
 
-- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — human-facing Telegram card draft. The numbered visual-reference set is still to be selected and added.
-- **AI STYLE INSTRUCTION:** [VS-001 — PHOTOREALISM](../../style-instructions/VS-001-photorealism.md) — detailed, model-agnostic instruction for an AI assistant; cross-model validation is pending.
+- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — human-facing Telegram card draft. Its visual-reference images still need to be selected and assigned stable IDs.
+- **AI STYLE INSTRUCTION:** [VS-001 — PHOTOREALISM](../../style-instructions/VS-001-photorealism.md) — detailed, model-agnostic file for an AI assistant; cross-model validation is pending.
 
 Example IDs: `VS-001`, `CS-001`, `CP-001`, `LT-001`, `PO-001`, `MT-001`, `CC-001`, `TW-001`, `FS-001`, `DT-001`, `VR-001`.
