@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/s5yh5cz9zw-cpu/ai-creative-librarian-agent/blob/main/data/schemas/visual-card.schema.json",
   "title": "AI Creative Library Visual Card",
-  "description": "Structured, evidence-backed and model-agnostic visual knowledge card. Model-specific prompt syntax belongs in separate model profiles.",
+  "description": "PROVISIONAL DRAFT — not an approved final card design. The project owner will review the actual card structure after the current model instruction files are prepared. The intended AI-facing purpose of a style card is to teach what the style means and how to write a prompt that communicates it, while preserving the user's brief and avoiding arbitrary subject-specific content. Compatibility/relationship fields are not agreed requirements.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -674,5 +674,6 @@
         }
       }
     }
-  }
+  },
+  "x-project-design-note": "Provisional only. During the upcoming card-structure review, ensure the AI layer explicitly teaches model-agnostic prompt construction for the visual style/element. It must preserve the user's brief and must not hard-code a particular subject, identity, hair/eye/skin colour, outfit, pose, props, or scene. Compatibility analysis is not a required card feature. Do not finalize this schema before the model instruction files are prepared and the owner reviews the card layout."
 }
