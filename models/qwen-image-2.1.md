@@ -456,7 +456,64 @@ When the original prompts are recovered, preserve them verbatim and add:
 - whether the prompt is the first version or a revision;
 - a short note describing the specific change between versions.
 
-### 9.2 Required complete test record format
+### 9.2 Recovered owner prompt — activewear campaign / vertical advertising portrait
+
+**Test ID:** QWEN21-PROMPT-001  
+**Date recovered:** 2026-12-24  
+**Task:** Full-length premium activewear campaign photograph with empty copy space on the left. The brief describes a vertical advertising composition rather than a neutral headshot.  
+**Prompt source:** Exact text supplied by the owner in chat.  
+**Workflow:** Qwen Image 2.1 T2I, Prompt Enhancer intended to remain off. The exact run settings, seed, output-image link, and whether this prompt maps to the previously discussed poster observation still need to be attached.  
+**Evidence status:** Observed prompt text recovered; output association and final visual assessment pending.
+
+The owner supplied the prompt in two parts: a complete Version 3 prompt containing a long eye-detail paragraph, followed by an explicit instruction to replace that paragraph with a shorter version. Both the source wording and the assembled result are preserved below.
+
+#### Version 3 — source prompt as supplied
+
+\`\`\`text
+A premium activewear campaign photograph featuring a single athletic adult woman wearing a fitted charcoal sports top and deep graphite leggings. Full-length head-to-toe composition: her entire body, including both legs and both feet, is visible inside the frame, with clear breathing room above her head and below her feet. No part of her body touches or crosses the image borders.
+
+The model stands in a stable, natural fashion pose. Her weight rests on one straight supporting leg, with the supporting foot fully planted on the studio floor. Her other leg is slightly bent and positioned a little forward, without excessive extension. Her torso is turned gently three-quarters toward the camera, while her face is directed toward the lens. Both eyes are clearly visible and looking directly into the camera.
+
+The eyes are a precise focal point of the portrait: naturally shaped eyelids following the curvature of each eye, clearly defined upper and lower eyelid margins, realistic irises and pupils with consistent proportions, subtle natural reflections in the eyes. Both pupils are aligned toward the same point, creating a coherent direct gaze. The eyes have natural depth and moisture, without exaggerated brightness, oversized irises, artificial sharpness or a glassy appearance. Eyelashes are individually subtle rather than thick or doll-like. The area around the eyes retains realistic skin texture and fine natural creases. The expression remains composed and confident, without an exaggerated stare.
+
+The model is positioned in the right third of the vertical composition. The left side remains open and uncluttered for advertising copy. The camera is placed at approximately waist height, several steps away from the model, using a natural perspective without wide-angle distortion.
+
+Her skin shows realistic fine texture, visible pores and subtle tonal variation. Facial features are clearly defined, with natural proportions and no heavy retouching or smoothing. The activewear has a close, believable fit, with visible fabric weave, realistic stretch, seams and natural folds around the waist, hips and knees.
+
+The setting is a minimal architectural studio with a muted cobalt-blue floor and matching backdrop. Soft directional light illuminates the model's face and body, while a more defined side light creates geometric shadows across the background and floor. Premium editorial sportswear campaign photography, realistic human proportions, controlled colour palette, refined commercial art direction. No additional people, no logos, no text.
+\`\`\`
+
+#### Requested change
+
+Replace the entire paragraph beginning “The eyes are a precise focal point of the portrait” with this shorter description. Do not append the replacement after the original paragraph.
+
+#### Version 3 — assembled prompt after the eye-paragraph replacement
+
+\`\`\`text
+A premium activewear campaign photograph featuring a single athletic adult woman wearing a fitted charcoal sports top and deep graphite leggings. Full-length head-to-toe composition: her entire body, including both legs and both feet, is visible inside the frame, with clear breathing room above her head and below her feet. No part of her body touches or crosses the image borders.
+
+The model stands in a stable, natural fashion pose. Her weight rests on one straight supporting leg, with the supporting foot fully planted on the studio floor. Her other leg is slightly bent and positioned a little forward, without excessive extension. Her torso is turned gently three-quarters toward the camera, while her face is directed toward the lens. Both eyes are clearly visible and looking directly into the camera.
+
+Her eyes have natural proportions and a relaxed, focused gaze. The irises, pupils and eyelids are clearly defined but not overly sharp or emphasized. The eyes look naturally integrated into her face, with subtle catchlights and realistic surrounding skin.
+
+The model is positioned in the right third of the vertical composition. The left side remains open and uncluttered for advertising copy. The camera is placed at approximately waist height, several steps away from the model, using a natural perspective without wide-angle distortion.
+
+Her skin shows realistic fine texture, visible pores and subtle tonal variation. Facial features are clearly defined, with natural proportions and no heavy retouching or smoothing. The activewear has a close, believable fit, with visible fabric weave, realistic stretch, seams and natural folds around the waist, hips and knees.
+
+The setting is a minimal architectural studio with a muted cobalt-blue floor and matching backdrop. Soft directional light illuminates the model's face and body, while a more defined side light creates geometric shadows across the background and floor. Premium editorial sportswear campaign photography, realistic human proportions, controlled colour palette, refined commercial art direction. No additional people, no logos, no text.
+\`\`\`
+
+**What this prompt can teach us (initial observation, not yet validated):**
+- The prompt clearly protects full-body framing and explicitly keeps both feet inside the frame. This is a useful response to the earlier reported problem of a supporting leg/foot leaving the image boundary.
+- The pose is described through weight distribution, planted support foot, and a mildly bent secondary leg, rather than relying only on “natural pose”.
+- The layout reserves the left third for copy and places the model in the right third. This should be treated as a deliberate advertising-layout instruction, not as a universal portrait composition.
+- Version 3 spends a full paragraph anatomically specifying the eyes. The owner explicitly requested replacing it with the shorter paragraph above. Preserve both versions so the effect of this wording change can be evaluated rather than assuming it caused an improvement.
+- The revised eye paragraph reduces the number of micro-instructions while retaining natural proportions, a focused gaze, clear definition, subtle catchlights, and realistic surrounding skin.
+- No conclusion about which eye paragraph performs better should be made until the matching generated outputs are compared under the same workflow and settings.
+
+**Unresolved metadata:** exact generation date, seed, dimensions, steps, CFG, sampler/scheduler, checkpoint precision, generated image filename, and whether the Prompt Enhancer was off for this exact run. The user's normal baseline is enhancer-off; do not mark that as confirmed for this specific run until checked.
+
+### 9.3 Required complete test record format
 
 For each future test, include:
 - test ID and date;
@@ -473,7 +530,26 @@ For each future test, include:
 
 A test without its exact prompt may be logged as an observation, but it is not a reusable prompt example.
 
-### 9.3 Official examples are not owner validation
+### 9.4 Official examples are not owner validation
+
+
+
+For each future test, include:
+- test ID and date;
+- exact checkpoint and model files;
+- ComfyUI/PyTorch versions;
+- task mode;
+- full prompt as actually submitted to the base model;
+- reference images and their order/roles, if any;
+- width, height, steps, CFG, sampler, scheduler, seed, and precision;
+- whether Prompt Enhancer was enabled (normally **off** for the owner's baseline);
+- output and a concise result assessment;
+- what worked, what failed, and what changed in the next run;
+- evidence status: Observed or Validated.
+
+A test without its exact prompt may be logged as an observation, but it is not a reusable prompt example.
+
+### 9.5 Official examples are not owner validation
 
 The official QwenLM repository contains examples of:
 - T2I generation from a short natural-language prompt;
