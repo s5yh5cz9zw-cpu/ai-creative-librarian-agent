@@ -123,7 +123,96 @@ The card's prompt-writing guidance is model-agnostic. Exact syntax, reference ha
 
 Do not make compatibility matrices, compatibility ratings, or cross-category compatibility analysis mandatory parts of cards. The final card structure will be reviewed with the owner after the model files are prepared.
 
-## 9. Using cards to prepare a generation prompt
+## 9. Human-facing model cards for Telegram
+
+Model cards are short, scannable introductions for people browsing the Telegram library. They are **not** the detailed AI instruction files and are **not** visual-style cards.
+
+Keep each card brief enough to understand while scrolling. Use the same structure across models:
+
+1. **Model name** — the exact model/family name.
+2. **Task or mode** — for example, Text-to-Image, Image Edit, or Video-to-Video. Create separate cards for materially different task modes when they have separate instruction files.
+3. **TYPE** — one short sentence identifying what the model/mode does.
+4. **SUITABLE FOR** — a compact list of the main tasks or use cases.
+5. **DISTINCTIVE FEATURE** (or **ОСОБЕННОСТЬ**) — one concise, useful characteristic or limitation. Avoid marketing language and unsupported guarantees.
+6. **AI INSTRUCTION** — a clearly visible link to the exact corresponding model-specific instruction file in this GitHub repository. The link is essential: it is the file a user attaches or provides to an AI assistant before asking it to prepare prompts for that model/mode.
+
+Recommended compact presentation:
+
+```text
+# MODEL NAME
+TASK / MODE
+
+TYPE: One-line description of the task.
+
+SUITABLE FOR: A few concrete use cases.
+
+FEATURE: One concise distinguishing point or important limitation.
+
+AI INSTRUCTION: [Open the model-specific instruction file](<GitHub URL>)
+```
+
+Keep the card focused on quick orientation. Do not include long setup instructions, full parameter tables, extensive prompt-writing methodology, long capability inventories, or research history. Put those details in the linked AI instruction file. Do not omit or replace the AI INSTRUCTION link with a general model homepage.
+
+When multiple cards belong to the same model family (for example, Qwen Image 2.1 Text-to-Image and Qwen Image 2.1 Image Edit), keep the structure and length consistent, but link each card to its own exact task-specific instruction file.
+
+**This compact format applies only to human-facing model cards. Do not use it for visual-style cards.** Visual-style cards have a separate, more detailed structure defined by the style-card principles in Section 8 and the research template.
+
+
+
+When the user describes a project:
+1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
+2. identify the selected visual style or element;
+3. use the card to understand its visual principles and how to express them in prompt language;
+4. adapt only the relevant visual parameters to the actual subject and scene;
+5. consult the target model's instruction file for prompt structure, supported references, syntax, and settings;
+6. compose the prompt without adding arbitrary content that the user did not request.
+
+Do not turn examples inside a style card into mandatory scene details. Do not add a particular hair colour, garment, age, object, or location merely because it appeared in an illustrative example.
+
+## 11. Repository and Telegram roles
+
+- GitHub is the structured source of truth for schemas, cards, model instruction files, and project rules.
+- Telegram is the human-facing library interface, organized by topics/categories.
+- Prepared introductions, model instructions, and approved cards are published to the corresponding group locations.
+- Do not claim automatic publishing or synchronization until the backend, Telegram API integration, topic mapping, and deployment are implemented and tested.
+- Never ask the user to paste a bot token, API key, password, or recovery code into chat. Store secrets only in deployment secrets/environment variables.
+
+## 12. Current known project decisions
+
+- Repository: `s5yh5cz9zw-cpu/ai-creative-librarian-agent`.
+- Main branch: `main`.
+- Initial categories and prefixes:
+  1. VISUAL STYLES — VS
+  2. COLOR SYSTEMS — CS
+  3. COMPOSITION — CP
+  4. LIGHTING — LT
+  5. POSING — PO
+  6. MOTION — MT
+  7. CREATIVE CONCEPTS — CC
+  8. THEMES & WORLDS — TW
+  9. FASHION & STYLING — FS
+  10. DETAIL TECHNIQUES — DT
+  11. COMPLETE VISUAL RECIPES — VR
+- Initial example card: `VS-001 — PHOTOREALISM`.
+- The user's quality standard favors detailed, concrete visual observations over generic prompt adjectives.
+- The user wants model instruction files to be self-contained and reusable as context for another AI assistant.
+- The user wants style cards to teach AI what a style means and how to formulate a prompt that communicates it, without prescribing subject-specific content.
+- The user prefers a free/low-cost setup without maintaining a personal server or keeping a computer running.
+
+## 13. Current implementation status
+
+The repository foundation, initial taxonomy, research template, and draft JSON card schema are present. The schema is provisional and must be reviewed with the owner after the current model instruction files are prepared; do not treat its compatibility/relationship fields or all of its current structure as final. The Telegram group guide and model-specific instruction files are planned work. The Telegram bot, real topic IDs, and production deployment are not yet configured.
+
+## 14. Repository editing rules
+
+- Before editing an existing file, fetch its current contents and SHA. Update using that SHA.
+- Before creating a new file, check that the path does not already exist.
+- Do not silently overwrite or remove existing project work.
+- When changing a schema, inspect the impact on existing cards and update relevant documentation.
+- If official model documentation or experimental evidence is unavailable, state the gap rather than guessing.
+
+The owner may set a temporary work order in conversation. Follow it, but do not automatically turn a day-specific plan into a permanent repository document unless the owner explicitly requests that.
+
 
 When the user describes a project:
 1. preserve the requested subject, identity, appearance, action, setting, and references from the brief;
