@@ -34,6 +34,6 @@ The file `visual-card.schema.yaml` is a deprecated pointer. The JSON file is the
 
 ## Current research drafts
 
-- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — first visual-style research handoff; awaiting owner review and validation through the image/video project.
+- [VS-001 — PHOTOREALISM](drafts/VS-001-photorealism.md) — structured, model-agnostic style card draft; defines shared photographic principles and how to adapt them across image and video models. Ready for owner review; cross-model validation is pending.
 
 Example IDs: `VS-001`, `CS-001`, `CP-001`, `LT-001`, `PO-001`, `MT-001`, `CC-001`, `TW-001`, `FS-001`, `DT-001`, `VR-001`.
