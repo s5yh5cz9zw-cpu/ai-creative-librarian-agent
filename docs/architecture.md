@@ -48,7 +48,7 @@ The library does not require cards to contain compatibility matrices or to score
 - `data/cards/archived/` — superseded entries retained for history.
 - `data/schemas/` — machine-readable data contracts.
 - `models/` — model-specific instruction files and source notes.
-- `docs/` — architecture, research method, operating guide, roadmap, and human-facing group description.
+- `docs/` — architecture, research method, operating guide, and human-facing group documentation.
 - `bot/` — Telegram bot application and publishing workflow.
 
 ## 6. Evidence and lifecycle
