@@ -447,9 +447,11 @@ The following records capture the actual test sequence discussed with the owner.
 
 **Important recovery note:** The workflow JSON `квен т2ф.json` contains the sample input `green apple` in the active T2I node and contains the official template's separate long fashion-poster example. Neither is the owner's actual product, advertising-portrait, or revised-poster test prompt. They must not be copied into the owner experiment records as if they were those prompts.
 
-The image attachments currently accessible in the Library do not contain the exact prompt metadata for these four test runs. Some other saved fashion and portrait images belong to different dates/projects and cannot safely be attributed to this Qwen Image 2.1 prompt experiment. Therefore, the original prompt text is deliberately left unreconstructed rather than silently replaced with invented wording.
+The image attachments currently accessible in the Library do not contain the exact prompt metadata for these four summarized test runs. Some other saved fashion and portrait images belong to different dates/projects and cannot safely be attributed to this Qwen Image 2.1 prompt experiment. Therefore, the missing original texts for those specific runs are deliberately left unreconstructed rather than silently replaced with invented wording.
 
-When the original prompts are recovered, preserve them verbatim and add:
+The activewear campaign prompt recovered in Section 9.2 is stored as its own exact prompt record. It has not yet been unambiguously linked to QWEN21-OBS-001, -002, -003, or -004. Do not silently merge it into the product-photo, advertising-portrait, or poster record until the matching output/run is identified.
+
+When additional original prompts are recovered, preserve them verbatim and add:
 - the complete prompt exactly as submitted to Qwen Image 2.1 (not a paraphrase or later rewrite);
 - the corresponding output image or stable file reference;
 - the generation settings and seed when available;
@@ -531,25 +533,6 @@ For each future test, include:
 A test without its exact prompt may be logged as an observation, but it is not a reusable prompt example.
 
 ### 9.4 Official examples are not owner validation
-
-
-
-For each future test, include:
-- test ID and date;
-- exact checkpoint and model files;
-- ComfyUI/PyTorch versions;
-- task mode;
-- full prompt as actually submitted to the base model;
-- reference images and their order/roles, if any;
-- width, height, steps, CFG, sampler, scheduler, seed, and precision;
-- whether Prompt Enhancer was enabled (normally **off** for the owner's baseline);
-- output and a concise result assessment;
-- what worked, what failed, and what changed in the next run;
-- evidence status: Observed or Validated.
-
-A test without its exact prompt may be logged as an observation, but it is not a reusable prompt example.
-
-### 9.5 Official examples are not owner validation
 
 The official QwenLM repository contains examples of:
 - T2I generation from a short natural-language prompt;
