@@ -44,3 +44,24 @@ Choose exact names only after confirming the model/version the owner actually us
 ## Template
 
 Use [MODEL_INSTRUCTION_TEMPLATE.md](MODEL_INSTRUCTION_TEMPLATE.md) when creating a model guide. Do not create model-specific files by copying assumptions from another model.
+
+## Available model cards
+
+### Qwen Image 2.1
+
+**Что это:** универсальная модель для генерации и редактирования изображений. Подходит для рекламных предметных изображений, портретов, fashion/editorial-визуалов, дизайнерских постеров и композиций с точной типографикой.
+
+**Для чего использовать:**
+- создавать изображения по текстовому описанию (Text-to-Image);
+- собирать композиции на основе нескольких референсов;
+- редактировать существующее изображение;
+- создавать изображения с прозрачным фоном (RGBA).
+
+**Текущий профиль в ComfyUI:** базовая версия Qwen Image 2.1, BF16; 1024 × 1024, 25 steps, CFG 1, Euler / Simple, Prompt Enhancer выключен. Это зафиксированный рабочий стартовый профиль, а не универсально оптимальные настройки.
+
+**Статус:** инструкция готова для подготовки T2I-промптов под текущий workflow. Возможности multi-reference, image editing и RGBA описаны по официальной документации модели, но их работу в локальном workflow ещё нужно отдельно проверить.
+
+**Инструкция для Мишки перед работой:** [Qwen Image 2.1 — AI Working Instructions](qwen-image-2.1.md)
+
+> Перед созданием промпта Мишка должен прочитать инструкцию целиком. В ней описаны особенности именно базовой Qwen Image 2.1; не переносить в неё настройки Turbo или Pro.
+
