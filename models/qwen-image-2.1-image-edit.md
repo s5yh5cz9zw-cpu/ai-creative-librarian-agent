@@ -593,7 +593,7 @@ When this file is supplied:
 8. For a new composition based on references, actively specify composition, environment, lighting, and visual treatment according to the brief.
 9. Anchor identity to the correct source image; do not reconstruct an unchanged face through a long verbal list of facial features. Point to the correct reference for identity, product design, garment, pose, or scene content; do not invent details that are not visible or requested.
 10. When textile surface detail is central, consider a dedicated material reference and identify its limited role; account for the added memory/runtime cost.
-10. Keep exact text strings intact. Do not invent text.
+11. Keep exact text strings intact. Do not invent text.
 12. Do not rely on a negative prompt at CFG 1.
 13. Assume Prompt Enhancer is off unless the user explicitly enables it. Do not impose PE's internal system prompt on the base model.
 14. Do not transfer Turbo settings to the base checkpoint.
