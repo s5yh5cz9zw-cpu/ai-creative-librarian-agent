@@ -173,10 +173,10 @@ After the research has been distilled into the AI style-instruction file, create
 - a plain-language definition of the style;
 - a short set of characteristic visible traits;
 - when a person might choose the style;
-- numbered visual references that demonstrate the style (assign stable IDs such as `VS-001-REF-01`; do not invent or number images before they are selected);
+- illustrative visual examples accompanying the Telegram post, selected to help people recognize the style; do not assign reference numbers or IDs;
 - a clearly visible link labelled `AI STYLE INSTRUCTION` to the corresponding detailed file in `style-instructions/`.
 
-Keep this Telegram card brief and easy to scan. Do not copy the full research, prompt-writing method, source history, or model settings into it. The linked AI style-instruction file is provided to an AI assistant along with the exact target model instruction.
+Keep this Telegram card brief and easy to scan. Do not copy the full research, prompt-writing method, source history, or model settings into it. The linked AI style-instruction file is provided to an AI assistant with the relevant project brief. The images displayed with the Telegram card are examples for human orientation only; they are not model input references unless the user explicitly selects one for the current project.
 
 ## 9. Human usability check
 
@@ -220,7 +220,7 @@ Before preparing the two deliverables, provide a compact research handoff:
 6. **Common misinterpretations and failure modes**
 7. **Suggested validation tests**
 8. **Human-facing summary** for the Telegram card
-9. **Proposed numbered visual-reference set** — identify what examples are needed; assign final IDs only after images are selected
+9. **Proposed illustrative examples** — identify the kinds of images that would help a person understand the style; do not number them or treat them as generation inputs
 10. **Readiness recommendation** for each artifact
 
 The handoff is a research result, not automatically an approved Telegram card or AI style instruction. The card schema remains subject to review with the project owner.
@@ -234,7 +234,7 @@ Do not treat an entry as ready for review until the applicable checks pass:
 - claims are traceable to sources or explicitly marked as observations/hypotheses;
 - descriptions are concrete and observable;
 - the detailed AI style instruction explains how to write prompts that communicate the element's visual logic;
-- the Telegram card is short, human-readable, includes a numbered visual-reference plan, and links to the correct AI style instruction;
+- the Telegram card is short, human-readable, includes illustrative unnumbered style examples, and contains one link to the correct AI style instruction;
 - guidance adapts to different subjects and briefs rather than prescribing example-specific content;
 - subject identity and project-specific details remain separate from style;
 - model-specific syntax/settings are left to the target model instruction file;
