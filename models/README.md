@@ -69,6 +69,6 @@ Use [MODEL_INSTRUCTION_TEMPLATE.md](MODEL_INSTRUCTION_TEMPLATE.md) when creating
 
 **Отдельная инструкция:** [Qwen Image 2.1 — AI Working Instructions: Image Editing](qwen-image-2.1-image-edit.md)
 
-**Статус:** начальный исследовательский черновик на основе официальной документации QwenLM и Comfy-Org, а также официального Image Edit workflow. Локальные тесты на MacBook M5 Max ещё предстоит провести. Инструкция охватывает single-image editing, multi-reference editing, локальные правки, настройки ComfyUI и отдельный необязательный Prompt Enhancer PE-I2I.
+**Статус:** исследовательский черновик на основе официальной документации QwenLM и Comfy-Org и трёх локальных тестов на MacBook M5 Max (статус результатов — Observed, не Validated). Зафиксированы вопросы сохранения лица, изменения позы, фактуры ткани и интеграции освещения; отдельно записано ускорение примерно в 2 раза после перехода на INT8 Text Encoder (наблюдение владельца, без контролируемого замера). Четвёртый полный промпт с более лаконичным описанием света одобрен для следующего запуска, но ещё не сгенерирован. Инструкция охватывает single-image editing, multi-reference editing, локальные правки, настройки ComfyUI и отдельный необязательный Prompt Enhancer PE-I2I.
 
 > Это отдельный режим работы. Не переносить автоматически правила T2I на Image Edit и не считать Prompt Enhancer обязательным.
