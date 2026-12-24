@@ -316,68 +316,33 @@ A failure's cause must not be stated as fact until a controlled test establishes
 
 ## 9. Tested patterns and examples
 
-### 9.1 Owner project test — first courtyard shot
+### 9.1 Owner project test — revised opening order and per-shot references
 
 **Test ID:** H3-R2V-OBS-001  
-**Status:** Prompt prepared for first run; no generated result yet.  
-**Task:** opening shot of a short 9:16 photorealistic comedy film.  
-**Planned clip:** one continuous establishing shot of the snowy residential courtyard; the five-year-old boy runs into/through the scene. The storyboard beat is about 3 seconds, but H3 output duration starts at 4 seconds; trim in editing if needed.  
-**Planned reference order (one approved image per role):**
+**Status:** Production plan revised; first prompt not yet submitted and no generated result recorded.  
+**Task:** opening shots of a short 9:16 photorealistic comedy film.  
+**Owner's latest direction:** show the grocery store first, then the playground/courtyard. The prior candidate that opened on the boy running through the courtyard is superseded.
 
-1. Boy character reference — identity, age, face, hair, and approved clothing. Do not copy the plain grey studio background or neutral standing pose. Correct the handwear to separate-finger blue knitted gloves if the image shows mittens.
-2. Father character reference — future-scene identity continuity only; father must not appear in this opening shot.
-3. Snowy courtyard reference — the active environment for this shot: old grey Khrushchev buildings, snow-covered paths, playground, warm winter sunlight.
-4. Grocery store reference — future location continuity only; the shop is not a subject of this opening shot.
-5. Apartment entrance reference — future location continuity only; not visible in this shot.
-6. Stairwell reference — future location continuity only; not visible in this shot.
-7. Apartment hallway reference — future location continuity only; not visible in this shot.
-8. Kitchen reference — future location continuity only; not visible in this shot.
+**Reference management rule for this project:** The project has an approved asset inventory, but each clip uses a changing active reference set. The owner will remove images that are not needed for the current shot and add new ones as production advances. Therefore, do not assume there are permanently eight connected images, and do not keep global picture numbers across clips. Renumber from the current ComfyUI input order every time.
 
-**Planned settings:** 9:16 vertical; 24 FPS; shortest supported clip duration that the active ComfyUI workflow accepts (verify its frame-count snapping); `ref_image_size=match` unless the workflow differs. Do not enable Turbo for the first identity/reference adherence test unless the owner explicitly chooses it.
+**Opening clip 1 — grocery-store establishing shot:**
+- Main active reference: approved grocery-store location image.
+- Add the approved courtyard image only if the wider shot needs context not sufficiently visible in the store reference.
+- No character reference is needed if no character appears in this establishing shot.
+- Do not connect the father, boy, entrance, stairwell, hallway, or kitchen references unless the owner explicitly decides one is visible or materially needed.
+- The current shot should establish the small old shop and its place in the snowy residential neighbourhood. Confirm whether the boy is absent or visible before composing the final prompt; do not infer his presence from the wider story.
 
-**Prepared prompt candidate (not yet generated):** The following R2V prompt is the current first-run candidate. After generation, retain the exact submitted text and record the actual workflow settings and output assessment.
+**Opening clip 2 — playground/courtyard:**
+- Main active references: approved outdoor boy character reference and the courtyard/playground location reference.
+- Add the shop reference only if the shop must appear in this clip and its exact appearance needs to be maintained.
+- Do not connect the father, apartment entrance, stairwell, hallway, or kitchen unless they are visibly part of the shot.
 
-```text
-subject_definitions:
-<Subject 1> is the five-year-old boy shown in <Picture 1>. Use this image for his identity, childlike facial appearance, dark chestnut-brown hair, orange winter puffer jacket, blue-yellow-red knitted earflap hat with pom-pom, dark trousers, and winter boots. Do not copy the plain grey studio background or his neutral standing pose. The approved handwear for the film is blue knitted gloves with separate fingers, not mittens.
-<Subject 2> is the father shown in <Picture 2>. This image defines his adult identity and appearance for later family scenes; he is not visible in this opening courtyard shot.
-<Subject 3> is the snow-covered residential courtyard shown in <Picture 3>. This is the active environment reference for the opening shot: old grey Khrushchev apartment blocks, playground, snow, courtyard paths, parked cars, and warm winter sunlight.
-<Subject 4> is the small neighbourhood grocery store shown in <Picture 4>. It is a later location in the same film and is not visible in this opening shot.
-<Subject 5> is the apartment building entrance shown in <Picture 5>. It is a later location in the same film and is not visible in this opening shot.
-<Subject 6> is the worn interior stairwell shown in <Picture 6>. It is a later location in the same film and is not visible in this opening shot.
-<Subject 7> is the apartment hallway shown in <Picture 7>. It is a later location in the same film and is not visible in this opening shot.
-<Subject 8> is the family kitchen shown in <Picture 8>. It is a later location in the same film and is not visible in this opening shot.
+**Later indoor shots:**
+- Create an additional boy reference showing his approved indoor clothing after he removes the outdoor jacket, hat, gloves, and boots. This is a separate wardrobe/appearance reference for the hallway and kitchen shots; it is not an environment reference or an exact first-frame anchor.
+- Add the indoor boy image only to shots where he is already indoors and has removed his outdoor clothing.
+- Retain the outdoor boy reference for exterior shots; do not use it to define indoor wardrobe.
 
-summary:
-[reference generation] Generate the opening shot of a photorealistic vertical 9:16 short film. Use <Subject 1> for the boy's identity and approved winter clothing, and <Subject 3> for the courtyard environment. The other supplied references define continuity for later scenes only; they must not introduce their people, rooms, or locations into this opening courtyard shot. One continuous shot, with no cuts.
-
-retention_analysis:
-<Subject 1> ([Shot 1]): partially_preserved - preserve the boy's identity, apparent age, face, dark hair, hat, jacket, trousers, and boots; adapt his pose to a natural run and use the approved blue separate-finger knitted gloves rather than mittens.
-<Subject 2> (not visible in [Shot 1]): weak_reference - father identity is reserved for later kitchen scenes; do not show him now.
-<Subject 3> ([Shot 1]): fully_preserved - use this courtyard as the setting and retain its old grey residential architecture, snow-covered ground, playground character, varied parked cars, and warm winter atmosphere.
-<Subject 4> (not visible in [Shot 1]): weak_reference - grocery store is reserved for a later shot; do not show its storefront or sign now.
-<Subject 5> (not visible in [Shot 1]): weak_reference - apartment entrance is reserved for a later shot; do not show it now.
-<Subject 6> (not visible in [Shot 1]): weak_reference - interior stairwell is reserved for a later shot; do not show it now.
-<Subject 7> (not visible in [Shot 1]): weak_reference - apartment hallway is reserved for a later shot; do not show it now.
-<Subject 8> (not visible in [Shot 1]): weak_reference - kitchen is reserved for a later shot; do not show it now.
-
-detailed_description:
-The target is a grounded photorealistic live-action scene with natural child proportions, believable winter materials, and a warm, sunlit colour treatment. The image should feel like an ordinary childhood memory in a real provincial Russian courtyard, not a glossy commercial or a stylized postcard.
-
-[Shot 1] A single continuous wide establishing shot in vertical 9:16. The camera is at ordinary human eye level from within the snowy courtyard, looking naturally across the space. The composition shows a broad area of snow-covered foreground, the old grey five-story Khrushchev apartment buildings, and the familiar playground in the middle distance. Preserve the spatial character and photographic atmosphere of <Subject 3>: weathered grey concrete-panel facades, modest balconies, old playground equipment with red, blue and yellow details, a few clearly different older parked cars, snow-covered benches and bare trees. Warm low winter sunlight falls across the facades and reflects softly from the white snow. The snow remains naturally white, not blue or grey; warm light comes from the sun and a few amber apartment windows rather than from an orange filter.
-
-<Subject 1> is the only person in the courtyard. He is a small five-year-old boy, recognizably matching his character reference, wearing the same burnt-orange puffer jacket, dark winter trousers, dark boots, and the striped blue-yellow-red knitted earflap hat with its pom-pom. His blue knitted gloves have separate fingers. He is already moving with cheerful energy, running naturally along a compacted snowy footpath from the left side of the frame toward the right, continuing deeper across the courtyard. His short steps, lightly swinging arms, and small body movements look physically believable for a five-year-old child. His expression is lively and genuinely happy, not exaggerated or theatrical. Keep his full body visible as he runs and preserve his small scale within the large courtyard; he should not fill the frame or become a close-up portrait.
-
-The camera remains in a stable static wide shot. Do not follow the boy with a pan or zoom. Let his movement create the action while the courtyard remains spatially clear and consistent. No cut, no time jump, and no change of location. The boy continues in the same left-to-right screen direction throughout the shot. The grocery store, entrance, stairwell, hallway, kitchen, and father references are not shown in this shot.
-
-overall_soundscape:
-Quiet outdoor winter courtyard ambience: soft distant traffic, a light cold-weather breeze, the boy's winter boots crunching and scuffing the packed snow, and a faint rustle of his jacket and gloves. No intelligible speech or other voices.
-
-non_diegetic_music:
-N/A. No background music in this opening shot.
-```
-
-**Evaluation required:** boy identity/age, handwear, outfit continuity, courtyard match, unwanted appearance of later locations/characters, action legibility, natural running biomechanics, camera stability, ambient sound, elapsed time, memory pressure/swap if local.
+**Prompt and settings:** prepare the clip prompt only after the owner confirms the active connected image order in ComfyUI. Record the exact image order, exact prompt, actual workflow settings, generated output, and result assessment after the first run. For each clip, write a fresh subject map based on the references connected for that clip; never reuse stale `<Picture N>` labels.
 
 ### 9.2 Evidence rule
 
