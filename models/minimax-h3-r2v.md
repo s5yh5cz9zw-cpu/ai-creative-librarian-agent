@@ -41,7 +41,8 @@ All sources below were checked on 2026-12-24.
 | Source | Publisher | Direct URL | What it supports |
 |---|---|---|---|
 | MiniMax H3 model repository / README | MiniMax | https://github.com/MiniMax-AI/MiniMax-H3 | Model variants, input limits, output duration, aspect ratios, FPS, audio, architecture, open-weight workflow |
-| Full-Reference Mode Rewrite Output Format Guide | MiniMax, in the H3 repository | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md | R2V six-section structure, Subject/Picture labels, retention analysis, shot description |
+| Official H3 Prompt Writing Skill and Full-Reference Guide | MiniMax, in the H3 repository | https://github.com/MiniMax-AI/MiniMax-H3/tree/main/.agents/skills/h3-prompt-writing | Current R2V six-section structure, Subject/Picture/Video/Audio labels, retention analysis, shot description and mode distinctions |
+| Full-Reference Mode Rewrite Output Format Guide (legacy hosted copy) | MiniMax | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md | Earlier published R2V six-section guide; cross-check against the current repository skill |
 | Base Video Prompt Writing Guide | MiniMax, in the H3 repository | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md | Shared shot, camera, sound, dialogue, and timing conventions |
 | MiniMax H3 in ComfyUI — native workflows | Comfy-Org | https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native | ComfyUI R2V workflow, reference input ordering, limits, model files, ref_image_size, Turbo notes |
 | MiniMax H3 Prompt Guide in ComfyUI | Comfy-Org | https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide | Workflow-specific prompt rules, field lengths, audio fields, shot timing, resolution, R2V reminders |
@@ -124,11 +125,26 @@ For each supplied image, state:
 
 A reference image may supply several aspects, but name the intended priority. Do not assume the model has native identity/pose/environment slots beyond the ordered reference inputs and textual instructions.
 
-### 4.4 References intended for later scenes
+### 4.4 Build a different active reference set for each shot
 
-An image can describe a character or location that is part of the wider film but does not appear in the current clip. If such images are included in an R2V request, explicitly say they are continuity references for later shots and must not appear in the current shot. Mark their current-shot relationship as `weak_reference` only when they genuinely provide broad continuity context. This is a prompt strategy to test, not a documented guarantee that unused references will have zero influence.
+Do **not** automatically connect the entire film's image inventory to every clip. Keep all approved project assets available, but select only the minimum useful references for the current shot.
 
-For clean controlled tests, prefer only references that materially serve the current shot. If the owner elects to include a full project reference set, record that choice as an experiment and evaluate reference interference.
+For each new clip:
+
+1. Decide which characters, locations, wardrobe variants, and props are actually visible.
+2. Connect only images needed to define those visible elements. Add a continuity reference only when it serves a concrete purpose.
+3. Remove references that are irrelevant to the current shot. Do not keep future locations or characters connected just because they will appear later.
+4. After adding, removing, or reordering images, read their current ComfyUI connection order and renumber them from `<Picture 1>` for this clip.
+5. Update `subject_definitions`, `summary`, `retention_analysis`, and all picture tags to match the new active order.
+6. Before generation, report the exact active reference order and verify it against the visible ComfyUI slots.
+
+This per-shot selection is the preferred working procedure for the owner's film. It reduces opportunities for unrelated references to compete or leak into the shot. Any quality or memory benefit remains unmeasured in the owner's local workflow.
+
+### 4.5 References intended for later scenes
+
+By default, omit images for characters and locations that are not visible in the current clip. If an owner-directed test deliberately keeps future-scene references connected, label them as continuity-only and state that they must not appear in the current shot. Use `weak_reference` only when they genuinely supply broad context.
+
+This is a prompt strategy, not a guarantee that unused references will have zero influence. Record any reference interference and compare with a controlled run using only active-shot references.
 
 ### 4.5 Reference images are not automatically first frames
 
@@ -374,8 +390,9 @@ When this file is supplied:
 
 1. Read the full document before writing any MiniMax H3 R2V prompt.
 2. Confirm that the active task is H3-Base-Ref2VA / R2V, not FL2VA/I2V/T2V.
-3. Obtain the actual ordered list of connected references. Preserve numbering exactly.
-4. Follow the six-section R2V structure in the documented order.
+3. Select the smallest useful active reference set for this exact shot; do not preload the whole project asset inventory by default.
+4. Re-number the currently connected images from `<Picture 1>` in their actual ComfyUI order for every clip. Any add/remove/reorder operation requires updating all labels and tags in the prompt.
+5. Follow the six-section R2V structure in the documented order.
 5. Separate reusable subjects (`<Subject N>`) from concrete frame anchors (`<Picture N>`).
 6. Do not call a character or location reference an exact first frame unless it is explicitly used as that frame.
 7. Assign each reference one clear role and specify which traits should transfer and which should not.
