@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/s5yh5cz9zw-cpu/ai-creative-librarian-agent/blob/main/data/schemas/visual-card.schema.json",
+  "title": "AI Creative Library Visual Card",
+  "description": "Structured, evidence-backed and model-agnostic visual knowledge card. Model-specific prompt syntax belongs in separate model profiles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "category",
+    "status",
+    "title",
+    "title_ru",
+    "definition",
+    "human_layer",
+    "identity_boundary",
+    "ai_layer",
+    "relationships",
+    "failure_modes",
+    "model_adaptations",
+    "research",
+    "sources",
+    "validation",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(VS|CS|CP|LT|PO|MT|CC|TW|FS|DT|VR)-[0-9]{3}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "visual_styles",
+        "color_systems",
+        "composition",
+        "lighting",
+        "posing",
+        "motion",
+        "creative_concepts",
+        "themes_and_worlds",
+        "fashion_and_styling",
+        "detail_techniques",
+        "complete_visual_recipes"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "research_in_progress",
+        "ready_for_review",
+        "approved",
+        "validated",
+        "archived"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "short",
+        "full",
+        "included_scope",
+        "excluded_scope"
+      ],
+      "properties": {
+        "short": {
+          "type": "string",
+          "minLength": 1
+        },
+        "full": {
+          "type": "string",
+          "minLength": 1
+        },
+        "included_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "human_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "what_it_is",
+        "what_it_is_not",
+        "visual_cues",
+        "use_cases",
+        "selection_notes"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "what_it_is": {
+          "type": "string",
+          "minLength": 1
+        },
+        "what_it_is_not": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "visual_cues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "use_cases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selection_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "identity_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defines_subject_identity",
+        "notes"
+      ],
+      "properties": {
+        "defines_subject_identity": {
+          "type": "boolean",
+          "const": false
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ai_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_principle",
+        "visual_parameters",
+        "semantic_blocks"
+      ],
+      "properties": {
+        "core_principle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visual_parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "group",
+              "parameter",
+              "description",
+              "observable_signals",
+              "generation_implications",
+              "evidence_status",
+              "confidence",
+              "source_ids"
+            ],
+            "properties": {
+              "group": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parameter": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "observable_signals": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "variations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "generation_implications": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_status": {
+                "type": "string",
+                "enum": [
+                  "official",
+                  "research_backed",
+                  "observed",
+                  "validated",
+                  "hypothesis",
+                  "unknown"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low",
+                  "unverified"
+                ]
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantic_blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "purpose",
+              "instruction",
+              "when_to_use"
+            ],
+            "properties": {
+              "block_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_-]*$"
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instruction": {
+                "type": "string",
+                "minLength": 1
+              },
+              "when_to_use": {
+                "type": "string",
+                "minLength": 1
+              },
+              "constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "variables": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compatible_with",
+        "use_with_care",
+        "conflicts_with"
+      ],
+      "properties": {
+        "compatible_with": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        },
+        "use_with_care": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        },
+        "conflicts_with": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        }
+      }
+    },
+    "failure_modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symptom",
+          "possible_causes",
+          "mitigations",
+          "evidence_status"
+        ],
+        "properties": {
+          "symptom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "possible_causes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mitigations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "official",
+              "research_backed",
+              "observed",
+              "validated",
+              "hypothesis",
+              "unknown"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "model_adaptations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model_profile_id",
+          "evidence_status",
+          "notes"
+        ],
+        "properties": {
+          "model_profile_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "not_tested",
+              "observed",
+              "validated"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "test_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "questions",
+        "methods",
+        "open_questions"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "last_researched_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "evidence_type",
+          "title",
+          "reliability"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "official_documentation",
+              "scientific_or_technical",
+              "specialist_reference",
+              "visual_reference",
+              "experiment",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author_or_publisher": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "published_date": {
+            "type": "string"
+          },
+          "accessed_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "reliability": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unassessed"
+            ]
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "review_notes",
+        "tests"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_tested",
+            "testing",
+            "partially_validated",
+            "validated",
+            "not_applicable"
+          ]
+        },
+        "review_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "test_id",
+              "model",
+              "model_version",
+              "mode",
+              "test_date",
+              "outcome",
+              "observations"
+            ],
+            "properties": {
+              "test_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "workflow_context": {
+                "type": "string"
+              },
+              "settings_summary": {
+                "type": "string"
+              },
+              "reference_roles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "success",
+                  "partial",
+                  "failure",
+                  "inconclusive"
+                ]
+              },
+              "observations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "test_date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "$defs": {
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "entry_id",
+        "reason"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "visual_styles",
+            "color_systems",
+            "composition",
+            "lighting",
+            "posing",
+            "motion",
+            "creative_concepts",
+            "themes_and_worlds",
+            "fashion_and_styling",
+            "detail_techniques",
+            "complete_visual_recipes"
+          ]
+        },
+        "entry_id": {
+          "type": "string",
+          "pattern": "^(VS|CS|CP|LT|PO|MT|CC|TW|FS|DT|VR)-[0-9]{3}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
