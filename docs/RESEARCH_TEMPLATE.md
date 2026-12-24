@@ -2,9 +2,11 @@
 
 **Status:** working standard v1.0  
 **Applies to:** research of any AI Creative Library entry  
-**Output:** evidence-backed findings that can be curated into a library card
+**Outputs:** (1) a detailed, model-agnostic AI style-instruction file and (2) a concise human-facing Telegram card with numbered visual references and a link to that file
 
 This template tells a research assistant **what to investigate and how to report it**. It is not a form the library owner must manually fill in, and empty research questions are not library content. The researcher investigates the relevant questions, writes findings in concrete language, and marks uncertainty honestly.
+
+For visual styles, research produces two separate artifacts: the detailed model-agnostic AI style instruction in `style-instructions/`, and the concise human-facing Telegram card in `data/cards/`. The Telegram card describes the style, carries numbered visual references, and links to the AI style instruction. It does not replace that file. The AI style instruction is supplied to an AI assistant together with the target model's separate instruction from `models/`.
 
 ## 1. Research assignment
 
@@ -124,11 +126,9 @@ Prefer descriptions such as “describe material response consistently with the 
 
 Do not fill fields just to make a card look complete. Use an explicit unknown or research-gap note when evidence is missing.
 
-## 6. Create AI guidance for writing prompts in this visual language
+## 6. Create the detailed AI style-instruction file
 
-This is a central purpose of a library card.
-
-The AI-facing part must teach another AI assistant **what the visual element means and how to write a prompt that communicates it correctly**, while adapting that guidance to the user's actual task.
+This is the detailed AI-facing artifact stored in `style-instructions/`. It must teach another AI assistant **what the visual element means and how to write a prompt that communicates it correctly**, while adapting that guidance to the user's actual task. It is not the short Telegram card.
 
 For a visual-style card, the guidance must explain:
 
@@ -165,7 +165,20 @@ For the researched element, record:
 
 Do not create a required compatibility matrix or compatibility rating between library categories. The user may choose and combine elements for a project, but compatibility analysis is not a required part of an individual card.
 
-## 8. Human usability check
+## 8. Create the human-facing Telegram card
+
+After the research has been distilled into the AI style-instruction file, create a separate compact Telegram card for people browsing the library. It should include:
+
+- the style ID and name;
+- a plain-language definition of the style;
+- a short set of characteristic visible traits;
+- when a person might choose the style;
+- numbered visual references that demonstrate the style (assign stable IDs such as `VS-001-REF-01`; do not invent or number images before they are selected);
+- a clearly visible link labelled `AI STYLE INSTRUCTION` to the corresponding detailed file in `style-instructions/`.
+
+Keep this Telegram card brief and easy to scan. Do not copy the full research, prompt-writing method, source history, or model settings into it. The linked AI style-instruction file is provided to an AI assistant along with the exact target model instruction.
+
+## 9. Human usability check
 
 A person opening the card should be able to answer:
 
@@ -179,7 +192,7 @@ A person opening the card should be able to answer:
 
 Use accessible language first. Keep specialist terminology where it adds precision, and explain it.
 
-## 9. AI usability check
+## 10. AI usability check
 
 An AI system reading the card should be able to:
 
@@ -195,23 +208,24 @@ An AI system reading the card should be able to:
 
 If the card causes the AI to reproduce one example's subject details instead of applying the visual language to the user's requested content, it is not ready.
 
-## 10. Research handoff format
+## 11. Research handoff format
 
-Before converting research into a library card, provide a compact handoff:
+Before preparing the two deliverables, provide a compact research handoff:
 
 1. **Scope and definition**
 2. **Key findings**, grouped by parameter
 3. **Evidence table**, mapping findings to sources and evidence labels
 4. **Uncertainties and open questions**
-5. **AI prompt-writing guidance:** how an assistant should communicate this style/element in prompts while adapting to the user's brief
+5. **AI prompt-writing guidance** for the detailed style-instruction file
 6. **Common misinterpretations and failure modes**
 7. **Suggested validation tests**
-8. **Human-facing explanation**
-9. **Readiness recommendation:** draft, needs more research, ready for review, or ready to test
+8. **Human-facing summary** for the Telegram card
+9. **Proposed numbered visual-reference set** — identify what examples are needed; assign final IDs only after images are selected
+10. **Readiness recommendation** for each artifact
 
-The handoff is a research result, not automatically an approved card. The final card structure is still under review with the project owner. Do not treat the current JSON Schema as a final design contract until that review is complete.
+The handoff is a research result, not automatically an approved Telegram card or AI style instruction. The card schema remains subject to review with the project owner.
 
-## 11. Quality gate
+## 12. Quality gate
 
 Do not treat an entry as ready for review until the applicable checks pass:
 
@@ -219,10 +233,12 @@ Do not treat an entry as ready for review until the applicable checks pass:
 - the definition distinguishes the element from adjacent concepts;
 - claims are traceable to sources or explicitly marked as observations/hypotheses;
 - descriptions are concrete and observable;
-- AI guidance explains how to write prompts that communicate the element's visual logic;
+- the detailed AI style instruction explains how to write prompts that communicate the element's visual logic;
+- the Telegram card is short, human-readable, includes a numbered visual-reference plan, and links to the correct AI style instruction;
 - guidance adapts to different subjects and briefs rather than prescribing example-specific content;
 - subject identity and project-specific details remain separate from style;
 - model-specific syntax/settings are left to the target model instruction file;
+- the AI style instruction and the human-facing Telegram card are separate artifacts;
 - limitations and meaningful failure modes are recorded;
 - human and AI usability checks pass.
 
