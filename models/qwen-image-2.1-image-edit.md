@@ -727,18 +727,18 @@ The goal is not to write the longest possible edit prompt. The goal is to make t
 
 ## Owner project note — apartment entrance door geometry (2026-12-25)
 
-For the winter boy film's apartment entrance photo, the owner clarified the intended geometry after repeated incorrect edits:
+For the winter boy film's apartment entrance photo, follow the owner's geometry exactly. All left/right directions are from the exterior viewer's perspective, looking directly at the entrance photograph:
 
-- Describe left/right from the **exterior viewer's perspective**, looking straight at the entrance photograph.
-- The **right vertical door edge is fixed** to the **right-hand door jamb**, immediately adjacent to the right wall. This is the hinge/pivot side and must stay stationary.
-- The **handle is on the left/free edge** of the door leaf.
-- Crucial correction: the door must **not swing toward the exterior camera**. That places the leaf in the foreground on the right and blocks the entrance opening.
-- Instead, the left/free handle edge swings **away from the exterior camera, inward into the entrance vestibule/building**, while the right hinge edge stays fixed. The leaf should recede behind the facade plane and sit deeper inside near the right side, leaving the doorway opening and view into the entrance unobstructed.
-- Preserve the original exterior face of the door as seen by the exterior camera; do not make the foreground door leaf cover the opening. The target composition must show the open doorway, with the door leaf positioned deeper inside rather than protruding toward the viewer.
-- Do not use words such as “toward the viewer,” “toward the camera,” or “toward the courtyard” for the door's swing direction. Use the explicit spatial relationship above.
-- This owner clarification supersedes earlier contradictory notes that described the door moving toward the viewer/exterior. Do not reuse those earlier directions.
+- The right door jamb is directly beside the right wall.
+- The door leaf's RIGHT vertical edge is fixed to that RIGHT jamb; this is the stationary hinge side.
+- The handle is on the LEFT edge of the door leaf.
+- The LEFT/free/handle edge is the moving edge. The door opens outward toward the exterior viewer/camera, toward the person standing outside.
+- In the intended final composition, the opened door leaf is visible on the RIGHT side of the image in the foreground, closer to the camera than the doorway. It overlaps and partially blocks the entrance opening / view into the vestibule. This occlusion is intentional and required.
+- Show only the exterior face of the door from the outside viewpoint. Do not reveal the inner face of the door or a clear view of the hallway behind it; the door leaf in the foreground obscures that view.
+- Preserve the original handle-left / hinge-right arrangement and the original door orientation. Do not mirror the door or swap the handle and hinge sides.
+- Do not interpret “keep the interior unseen” as an inward swing. The door must come toward the exterior viewer, sit in the foreground on the right, and partially cover the doorway.
 
-This is an owner-specific spatial requirement for this entrance, not a universal rule for all doors. When writing prompts, explicitly state the hinge side, free edge, swing depth relative to the camera, and which part of the doorway must remain visible.
+This owner-specific composition supersedes previous contradictory assistant interpretations. When writing prompts, explicitly state: right edge fixed to right jamb; handle and free edge on the left; door swings toward the viewer; opened door occupies the right foreground and occludes part of the entrance opening; only the exterior face is visible.
 
 ## 12. Change history
 
