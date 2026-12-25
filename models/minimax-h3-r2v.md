@@ -240,6 +240,8 @@ For each shot specify:
 
 A shot should contain a legible action sequence that can plausibly happen within the available duration. Do not pack unrelated actions, scene changes, or several cuts into a very short clip.
 
+**Shot-to-shot action continuity (owner project rule):** At the start of every new clip, identify the exact state reached at the end of the previous shot. Do not repeat an action that has already happened in the preceding clip. For example, if the boy has already pressed the intercom button, the next waiting close-up starts after the press; his hand is no longer pressing the button and he does not press it again. Describe the new shot's action from that established state onward.
+
 ### 5.6 Camera and shot structure
 
 Use natural English phrases to describe camera moves inside the shot. The current official MiniMax guide specifies that camera movement belongs naturally inside the shot description; when useful, express **motion type + amplitude + speed**. Available movements include Static Shot, Tracking Shot, Pan Left/Right, Truck Left/Right, Push In, Pull Out, Tilt Up/Down, Pedestal Up/Down, and Arc Shot.
@@ -533,3 +535,4 @@ The goal is to preserve the same intended story and visual language while expres
 | 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Added owner-reported H3-R2V-OBS-003: apartment entrance/door rendered too small relative to the boy, and face remained static despite explicit motion wording. Added corrective test guidance for real-world doorway scale, perspective, and readable close-framed facial actions; changes remain hypotheses pending another generation. | Owner report; current MiniMax R2V prompt guide; external framing guidance |
 | 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Clarified the H3-R2V-OBS-003 diagnosis: owner confirms the camera movement was good and should remain unchanged. The corrective test should target doorway-to-child scale and visible facial animation, not alter the accepted camera move. | Owner clarification |
 | 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Strengthened facial-animation guidance: when the face is visible, require observable mouth/jaw/lip and cheek movement as well as eye motion; distinguish breathing-related facial motion from invented dialogue. | Owner instruction after observing static facial animation |
+| 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Added explicit shot-to-shot action-state continuity: do not repeat actions already completed in the preceding clip; begin the next clip from the established end state (e.g. after the intercom press, show waiting rather than pressing again). | Owner correction during winter-story storyboard prompting |
