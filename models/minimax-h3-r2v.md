@@ -2,7 +2,7 @@
 
 > **Purpose:** Supply this file to an AI assistant before preparing prompts for MiniMax H3 full-reference / Reference-to-Video generation in ComfyUI. Read the complete file before assigning references, writing a prompt, or suggesting settings.
 >
-> **Document status:** Reviewed research draft based on MiniMax's official H3 repository and prompt-writing guides plus current Comfy-Org ComfyUI documentation. The owner's exact local workflow, checkpoint selections, and first project run still need confirmation. No owner-run R2V result is yet recorded in this file.
+> **Document status:** Research and working instructions updated against current MiniMax and Comfy-Org documentation on 2026-12-25. The owner has reported at least one local H3 R2V result: face identity looked somewhat better than in the previous attempt, but slight facial drift remains. The exact submitted prompt, image order, and settings for that result are not fully documented, and the output has not been independently reviewed here. Treat this as an owner-reported observation, not a validated technique.
 >
 > **Important scope:** This file covers the open-weights MiniMax H3 **R2V / Ref2VA** mode. Do not silently substitute H3 I2V/FL2VA, T2V, hosted API variants, H3 Highspeed, or another MiniMax model.
 
@@ -12,7 +12,7 @@
 - **Exact task variant:** H3-Base-Ref2VA / reference-to-audio-video (R2V).
 - **Developer:** MiniMax.
 - **ComfyUI implementation:** Comfy-Org MiniMax H3 R2V workflow and native nodes.
-- **Research checked:** 2026-12-24.
+- **Research checked:** 2026-12-25.
 - **Owner environment:** Apple Silicon MacBook Pro M5 Max, 48 GB unified memory is the broader ComfyUI environment reported by the owner; the exact currently active H3 workflow, model files, quantization, runtime, and device placement must be confirmed before giving hardware-specific advice.
 - **Documentation status:** Official R2V prompt format, reference mapping, and published ComfyUI settings reviewed. Owner-specific R2V behavior remains untested.
 - **Separate modes:** MiniMax H3 T2VA / I2VA / FL2VA use the FL2VA checkpoint family and different prompt rules. They require separate mode-specific guidance.
@@ -42,6 +42,7 @@ All sources below were checked on 2026-12-24.
 |---|---|---|---|
 | MiniMax H3 model repository / README | MiniMax | https://github.com/MiniMax-AI/MiniMax-H3 | Model variants, input limits, output duration, aspect ratios, FPS, audio, architecture, open-weight workflow |
 | Official H3 Prompt Writing Skill and Full-Reference Guide | MiniMax, in the H3 repository | https://github.com/MiniMax-AI/MiniMax-H3/tree/main/.agents/skills/h3-prompt-writing | Current R2V six-section structure, Subject/Picture/Video/Audio labels, retention analysis, shot description and mode distinctions |
+| Current official Full-Reference Mode Rewrite Output Format Guide | MiniMax, in the H3 repository | https://github.com/MiniMax-AI/MiniMax-H3/blob/main/.agents/skills/h3-prompt-writing/references/ref-en.txt | Confirms that one subject may be defined by multiple reference assets and one reference asset may provide multiple subjects; a standalone Picture label is reserved for an actual frame/keyframe/composition anchor |
 | Full-Reference Mode Rewrite Output Format Guide (legacy hosted copy) | MiniMax | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md | Earlier published R2V six-section guide; cross-check against the current repository skill |
 | Base Video Prompt Writing Guide | MiniMax, in the H3 repository | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md | Shared shot, camera, sound, dialogue, and timing conventions |
 | MiniMax H3 in ComfyUI — native workflows | Comfy-Org | https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native | ComfyUI R2V workflow, reference input ordering, limits, model files, ref_image_size, Turbo notes |
@@ -158,6 +159,19 @@ Comfy-Org documents `ref_image_size`:
 
 For a first controlled test, keep the documented default `match` unless the active workflow exposes a specific reason to change it. This is a practical starting point, not a universal quality recommendation.
 
+### 4.7 Separate face and full-body references
+
+**Official:** The current MiniMax Full-Reference guide explicitly permits one `<Subject N>` to be defined by multiple reference assets, and one image to provide multiple subjects. There is no requirement to keep a face close-up and full-body character image merged into one collage.
+
+**Recommended controlled test for this owner's next courtyard shot (not yet validated):**
+1. `<Picture 1>`: a clean, sufficiently large face/shoulders crop. It defines facial identity and visible facial proportions.
+2. `<Picture 2>`: the full-body image. It defines height/proportions, silhouette, hair/hat, and the approved complete winter outfit.
+3. `<Picture 3>`: the snowy courtyard/playground image. It defines only the location layout, playground equipment, paths, and surrounding buildings.
+
+Define a single character subject using both `<Picture 1>` and `<Picture 2>`; define the courtyard as a second subject using `<Picture 3>`. State each image's specific contribution. Do not create standalone `<Picture N>` entries unless an image is deliberately used as an actual keyframe or composition anchor.
+
+If separate source images are unavailable and only the original collage exists, it can remain as one reference for a fallback test. Do not claim that splitting will necessarily improve identity: compare only after recording the baseline and keeping other settings constant. Avoid tiny or heavily compressed face crops.
+
 ## 5. Prompt construction — most important section
 
 ### 5.1 Official R2V output structure
@@ -230,9 +244,15 @@ A shot should contain a legible action sequence that can plausibly happen within
 
 ### 5.6 Camera and shot structure
 
-Use natural English phrases to describe camera moves inside the shot. Comfy-Org's prompt guide lists camera terms such as Static Shot, Tracking Shot, Pan Left/Right, Push In, Pull Out, Tilt Up/Down, and others. For movement that needs explicit scale and pace, describe the type first, then amplitude and speed (for example, "the camera tracks right with small amplitude at slow speed"). Use camera movement only when it serves the shot.
+Use natural English phrases to describe camera moves inside the shot. The current official MiniMax guide specifies that camera movement belongs naturally inside the shot description; when useful, express **motion type + amplitude + speed**. Available movements include Static Shot, Tracking Shot, Pan Left/Right, Truck Left/Right, Push In, Pull Out, Tilt Up/Down, Pedestal Up/Down, and Arc Shot.
 
-A cut introduces new information about subject, space, state, viewpoint, or time. When the shot needs only a slight change in distance or angle, a camera move within the shot may be more appropriate than a cut.
+**Owner's working preference:** do not default to a static camera in every shot. Include purposeful camera movement whenever it strengthens the action, spatial reveal, or emotional emphasis. Choose the simplest movement that serves the shot and describe it as a natural action in the scene, not as a detached list of labels.
+
+For identity-sensitive shots, prefer controlled, smooth movement where appropriate (for example, a slow tracking move with small amplitude while keeping the face in a readable three-quarter view). Avoid adding a complex orbit, rapid camera change, or unnecessary reframing just to make the shot dynamic. A static shot remains appropriate when deliberate stillness or maximum facial readability is the intended visual choice.
+
+**Evidence status:** The user's camera-movement preference is an owner instruction. The recommendation to use restrained movement in identity-critical shots is a practical prompt strategy/hypothesis, not a proven face-lock mechanism. Do not claim that camera movement itself improves facial identity.
+
+A cut introduces new information about subject, space, state, viewpoint, or time. When only a slight distance or angle change is needed, prefer a purposeful camera move within the shot rather than an unnecessary cut.
 
 ### 5.7 Language, dialogue, and audio
 
@@ -381,7 +401,54 @@ N/A. No background music in this opening clip.
 
 **Evaluation required:** boy identity and age; approved clothing and separate-finger gloves; shop identity, banner and storefront; camera side/three-quarter direction; distance and full-building framing; boy's left-to-right path; natural child running; no unrelated location or person leakage; sound; elapsed time and local memory pressure/swap if available. After the owner shares the result, replace this candidate status with the actual run record and preserve the exact submitted text and settings.
 
-### 9.2 Evidence rule
+### 9.2 Owner project test — second courtyard/playground shot
+
+**Test ID:** H3-R2V-OBS-002  
+**Status:** Prompt candidate prepared; not yet generated.  
+**Owner report from the preceding test:** The latest result looked somewhat better than the earlier attempt, but the boy's face still drifts slightly. The owner has asked to continue testing stronger identity preservation and purposeful camera movement. Exact settings and actual image-slot order from the preceding run are not recorded; do not infer them.
+
+**Proposed active image order for the next shot (confirm against the visible ComfyUI slots before submission):**
+1. Face/shoulders crop of the boy — facial identity and visible facial proportions.
+2. Full-body boy reference — body proportions, silhouette, hair/hat, and complete approved winter outfit.
+3. Snowy courtyard/playground photo — location layout, playground equipment, path, and surrounding buildings only.
+
+Define one boy subject using both Pictures 1 and 2. Define the courtyard as a separate subject using Picture 3. Do not use the courtyard photo as a first frame. Do not add a standalone Picture label for any of these images because they are content references, not concrete frame anchors. If only the original face/full-body collage is available, use it as one character reference and renumber the courtyard as Picture 2; record that fallback explicitly.
+
+**Prepared R2V prompt candidate:**
+
+```text
+subject_definitions:
+<Subject 1> is the same young boy represented by <Picture 1> and <Picture 2>. <Picture 1> is the primary facial identity reference: preserve the same recognizable face, facial proportions, eyes, nose, mouth, cheeks, jawline, hairline, and dark hair. <Picture 2> defines his child-sized body proportions, height, silhouette, hairstyle and hat as seen at full length, and the complete approved winter outfit. The two images depict one and the same boy; combine their information into one consistent character.
+<Subject 2> is the snow-covered residential courtyard and playground shown in <Picture 3>. This reference defines the real layout of the yard, playground equipment, walking paths, nearby buildings, trees, and winter ground conditions. Use it as the location reference, not as a source of character appearance.
+
+summary:
+[reference generation] Generate the next 9:16 vertical story clip: the same boy moves through the snow-covered courtyard toward the playground. Pictures 1 and 2 jointly define the boy's identity and appearance; Picture 3 defines the courtyard location. One continuous shot with a gentle tracking camera move that keeps the boy recognizable and the playground clearly established.
+
+retention_analysis:
+<Subject 1> (appears throughout [Shot 1]): fully_preserved - retain the same boy's facial identity, age, facial proportions, dark hair, child-sized body proportions, and approved winter clothing from Pictures 1 and 2. The pose, expression, and movement change naturally for this shot while the character remains recognizably the same boy.
+<Subject 2> (appears throughout [Shot 1]): fully_preserved - retain the courtyard's actual spatial layout, playground equipment, paths, buildings, trees, and snowy winter conditions from Picture 3. Adapt only the camera framing needed to show the boy moving through this location.
+
+detailed_description:
+The video is photorealistic live-action with the same warm, gently sunlit winter look established in the preceding scene. Natural child anatomy, believable fabric movement, realistic snow texture, and consistent outdoor daylight.
+
+[Shot 1] A single continuous vertical 9:16 medium-wide shot in the exact snowy residential courtyard shown in <Picture 3>. The boy from <Subject 1> enters the visible courtyard path and moves from the left side of the frame toward the playground in the middle-right background. Keep enough of his body visible to read his short childlike steps and the complete winter outfit, while making his face large and clear enough to recognize. His face remains at a readable front three-quarter angle for most of the shot; his head stays naturally aligned with his movement and does not turn fully away from the camera.
+
+The boy wears exactly the approved winter outfit shown in <Picture 2>, including the same jacket, trousers, boots, hat, and blue handwear. Preserve the same hair, hat shape, pom-pom, colors, and clothing proportions. His expression is alert and quietly curious as he notices the playground. He continues along the snowy path, then gently slows near the playground edge and looks toward the equipment. Keep this as one simple, physically plausible action sequence.
+
+The camera tracks right alongside the boy at a gentle walking pace, with small amplitude at slow speed. Keep the camera slightly ahead of his path and facing him from a front three-quarter angle, so his face remains visible while the courtyard and playground move naturally through the background. The movement is smooth and stabilized, with no abrupt reframing; the playground becomes more prominent as he approaches it. Preserve the yard's actual layout from <Picture 3>, rather than redesigning or relocating its equipment. Warm winter sunlight falls naturally across the snow and buildings, with soft realistic shadows.
+
+The result should feel like the next moment in the same short film: the same child, the same winter day and visual treatment, now arriving at the playground. No extra characters or unrelated activities.
+
+overall_soundscape:
+Quiet residential winter ambience: soft wind in the open courtyard, the boy's boots crunching and scuffing the snow, a faint rustle of his jacket, and very distant neighborhood sounds. No intelligible speech.
+
+non_diegetic_music:
+N/A. No background music for this clip.
+```
+
+**Proposed test controls:** Keep the existing generation settings and `ref_image_size=match` unchanged for this comparison. Change only the reference composition/order and the shot prompt. The gentle tracking move is intentionally restrained. Record the actual duration, sampler settings, image order, and whether the face remains stable during the move. If the face drifts more during tracking, compare a deliberate static version in a separate run rather than changing several variables at once.
+
+### 9.3 Evidence rule
 
 Official prompt examples and Comfy-Org template suggestions are not owner tests. A successful single generation is **Observed**, not automatically **Validated**. Promote a pattern to Validated only after multiple controlled runs within a stated scope.
 
@@ -429,3 +496,4 @@ The goal is to preserve the same intended story and visual language while expres
 | Date | Model/version | Change | Evidence/source |
 |---|---|---|---|
 | 2026-12-24 | MiniMax H3 Base Ref2VA / R2V | Initial research draft created: official R2V six-section format, reference roles and ordering, supported input limits, output specs, ComfyUI workflow notes, parameter guidance, and planned owner test H3-R2V-OBS-001. No owner generation result recorded yet. | MiniMax H3 README and full-reference prompt guide; Comfy-Org MiniMax H3 native and prompt-guide documentation |
+| 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Added an owner-reported note that facial identity was somewhat better than the prior attempt but still drifted slightly; clarified multi-image subject definitions; added a separate face + full-body + location reference plan; recorded the owner's preference for purposeful camera movement and prepared H3-R2V-OBS-002 as an untested courtyard shot candidate. | Owner report; current MiniMax Full-Reference guide; official camera-motion guide |
