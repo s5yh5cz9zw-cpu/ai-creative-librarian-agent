@@ -2,7 +2,7 @@
 
 > **Purpose:** Supply this file to an AI assistant before preparing prompts for MiniMax H3 full-reference / Reference-to-Video generation in ComfyUI. Read the complete file before assigning references, writing a prompt, or suggesting settings.
 >
-> **Document status:** Research and working instructions updated against current MiniMax and Comfy-Org documentation on 2026-12-25. The owner has reported at least one local H3 R2V result: face identity looked somewhat better than in the previous attempt, but slight facial drift remains. The exact submitted prompt, image order, and settings for that result are not fully documented, and the output has not been independently reviewed here. Treat this as an owner-reported observation, not a validated technique.
+> **Document status:** Research and working instructions updated against current MiniMax and Comfy-Org documentation on 2026-12-25. The owner has reported multiple local H3 R2V results. In the latest winter-story entrance approach shot, the apartment entrance/door appeared too small relative to the boy and his face remained static despite explicit facial-motion wording. The raw output has not been independently reviewed here; treat this as an owner-reported observation and the proposed corrections below as hypotheses pending controlled tests.
 >
 > **Important scope:** This file covers the open-weights MiniMax H3 **R2V / Ref2VA** mode. Do not silently substitute H3 I2V/FL2VA, T2V, hosted API variants, H3 Highspeed, or another MiniMax model.
 
@@ -197,8 +197,7 @@ Example:
 ```text
 subject_definitions:
 <Subject 1> is the five-year-old boy shown in <Picture 1>; this image defines his identity, face, age, dark chestnut hair, and approved winter outfit, not his pose or studio background.
-<Subject 2> is the father shown in <Picture 2>; this image defines his adult identity and appearance for later family scenes.
-<Subject 3> is the snowy residential courtyard shown in <Picture 3>; this image defines the outdoor location and its spatial character.
+<Subject 2> is the father shown in <Picture 2>; this image defines his adult identity and appearance for later family scenes.<Subject 3> is the snowy residential courtyard shown in <Picture 3>; this image defines the outdoor location and its spatial character.
 ```
 
 Do not create a `<Subject N>` simply to label a source file. Create it for visible content that the target video will use or whose continuity must be tracked.
@@ -253,6 +252,21 @@ For identity-sensitive shots, prefer controlled, smooth movement where appropria
 **Evidence status:** The user's camera-movement preference is an owner instruction. The recommendation to use restrained movement in identity-critical shots is a practical prompt strategy/hypothesis, not a proven face-lock mechanism. Do not claim that camera movement itself improves facial identity.
 
 A cut introduces new information about subject, space, state, viewpoint, or time. When only a slight distance or angle change is needed, prefer a purposeful camera move within the shot rather than an unnecessary cut.
+
+### 5.6a Character scale and facial animation — owner-observed correction
+
+**Owner-reported result (winter story, shot approaching the apartment entrance, 2026-12-25):** The entrance and door rendered too small relative to the boy. His face also remained static despite a prompt asking for blinking, breathing, and subtle facial movement. The result has not been independently inspected from the raw video.
+
+**Prompt strategy for the next controlled tests (hypothesis, not a guaranteed model capability):**
+
+- **Set real-world scale explicitly.** Describe an ordinary full-size residential entrance door, not a miniature doorway. When the child stands beside it on the same ground plane, the door should be roughly 1.7–1.8 times the child's height; the boy should appear a little over half the door height. Treat this as a visual proportion guide, not a measured fact about a particular building.
+- **Control perspective.** Keep the boy and doorway at comparable depth when their relative scale is important. Use a child-eye-level camera and avoid placing the boy much closer to the lens than the door. If using a moving camera, do not track directly backward in front of the boy in a way that makes him dominate the foreground while the entrance recedes and shrinks.
+- **Do not expect readable facial animation from a distant full-body shot.** When facial movement is important, use a medium or close framing that makes the face large enough to read. A wide shot can establish geography and scale; reserve expressive beats for a separate closer shot.
+- **Describe one short, visible sequence rather than repeating generic phrases such as “the face is alive.”** For example: his gaze shifts from the path up to the intercom; he makes one clearly visible blink; his lips part as he catches his breath and then close; his smile relaxes into an expectant expression. Keep the sequence physically plausible and give it enough screen time.
+- **Separate identity from animation.** Preserve stable facial features and proportions, while explicitly allowing the eyes, eyelids, lips, cheeks, jaw, and head pose to move. Avoid overloading a very short shot with many tiny facial actions.
+- **Evaluate close-up behavior separately.** If the face remains static in a close shot with one clear, observable action, record that failure and investigate other factors in the active workflow/reference setup. Do not assume that adding more facial adjectives will solve it.
+
+**Evidence status:** The scale mismatch and static face are owner-reported observations from one result. The scale/perspective and close-framing recommendations are proposed corrective tests, not validated H3 behavior. Do not claim that these changes have fixed the issue until the owner reviews a new output.
 
 ### 5.7 Language, dialogue, and audio
 
@@ -398,7 +412,6 @@ N/A. No background music in this opening clip.
 ```
 
 **Planned output:** 9:16 vertical, 24 FPS, one continuous shot. Use approximately 3 seconds or the nearest shorter value exposed by the owner's active ComfyUI workflow. The official H3 model specification lists a 4-second minimum, but the owner reports that the active workflow permits shorter values; the exact local minimum and output mapping are not yet recorded. Follow the visible workflow control and record the selected duration and resulting clip length. Keep `ref_image_size=match` if that is the exposed default. Avoid Turbo on this first reference-adherence/motion test.
-
 **Evaluation required:** boy identity and age; approved clothing and separate-finger gloves; shop identity, banner and storefront; camera side/three-quarter direction; distance and full-building framing; boy's left-to-right path; natural child running; no unrelated location or person leakage; sound; elapsed time and local memory pressure/swap if available. After the owner shares the result, replace this candidate status with the actual run record and preserve the exact submitted text and settings.
 
 ### 9.2 Owner project test — second courtyard/playground shot
@@ -448,7 +461,29 @@ N/A. No background music for this clip.
 
 **Proposed test controls:** Keep the existing generation settings and `ref_image_size=match` unchanged for this comparison. Change only the reference composition/order and the shot prompt. The gentle tracking move is intentionally restrained. Record the actual duration, sampler settings, image order, and whether the face remains stable during the move. If the face drifts more during tracking, compare a deliberate static version in a separate run rather than changing several variables at once.
 
-### 9.3 Evidence rule
+### 9.3 Owner project test — third courtyard-to-entrance shot
+
+**Test ID:** H3-R2V-OBS-003  
+**Status:** Generated; owner-reported result. The raw video was not attached for independent inspection. Exact seed and generation settings were not recorded in this note.
+
+**Active image order confirmed in the prompt discussion:**
+1. Boy's face close-up — primary facial identity.
+2. Boy full-body reference — body proportions and complete winter outfit.
+3. Snowy courtyard/playground — outdoor environment.
+4. Apartment entrance — specific doorway appearance and layout.
+
+**Shot intent:** The boy continues through the snowy courtyard toward the apartment entrance. The prompt used a front three-quarter tracking approach and requested facial movement during the run.
+
+**Owner-reported result:**
+- The entrance and door appeared too small relative to the boy.
+- The boy's face remained static; blinking, breathing, and facial movement were not visibly apparent despite being requested.
+
+**Interpretation and next test:**
+- A location reference alone did not ensure believable relative scale. The next entrance shot should explicitly set a full-size residential door-to-child proportion and keep both at comparable depth, with the camera at the child's eye level.
+- Generic facial-animation wording did not produce visible movement in this wide/action shot. Do not repeat the same wording. Reserve an expressive beat for a medium or close shot, with one timed sequence of observable actions (gaze shift, clear blink, lips parting/closing with breath, and a small change in expression).
+- Treat these as proposed corrections, not validated solutions. Compare the next result before updating the evidence status.
+
+## 9.4 Evidence rule
 
 Official prompt examples and Comfy-Org template suggestions are not owner tests. A successful single generation is **Observed**, not automatically **Validated**. Promote a pattern to Validated only after multiple controlled runs within a stated scope.
 
@@ -497,3 +532,4 @@ The goal is to preserve the same intended story and visual language while expres
 |---|---|---|---|
 | 2026-12-24 | MiniMax H3 Base Ref2VA / R2V | Initial research draft created: official R2V six-section format, reference roles and ordering, supported input limits, output specs, ComfyUI workflow notes, parameter guidance, and planned owner test H3-R2V-OBS-001. No owner generation result recorded yet. | MiniMax H3 README and full-reference prompt guide; Comfy-Org MiniMax H3 native and prompt-guide documentation |
 | 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Added an owner-reported note that facial identity was somewhat better than the prior attempt but still drifted slightly; clarified multi-image subject definitions; added a separate face + full-body + location reference plan; recorded the owner's preference for purposeful camera movement and prepared H3-R2V-OBS-002 as an untested courtyard shot candidate. | Owner report; current MiniMax Full-Reference guide; official camera-motion guide |
+| 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Added owner-reported H3-R2V-OBS-003: apartment entrance/door rendered too small relative to the boy, and face remained static despite explicit motion wording. Added corrective test guidance for real-world doorway scale, perspective, and readable close-framed facial actions; changes remain hypotheses pending another generation. | Owner report; current MiniMax R2V prompt guide; external framing guidance |
