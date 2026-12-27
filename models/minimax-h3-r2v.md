@@ -512,7 +512,7 @@ N/A. No background music for this clip.
 
 **Test ID:** H3-R2V-OBS-010  
 **Status:** Generated; owner-reported result. The raw video was not attached for independent inspection. Exact seed and generation settings were not recorded.  
-**Fixed storyboard duration:** 4 seconds. Do not change it without the owner's instruction.
+**Original storyboard duration:** 4 seconds. After reviewing the overloaded action sequence, the owner explicitly requested a 6-second duration for the next retry. Use 6 seconds for the next test; this is an owner-approved revision, not an assistant-initiated change.
 
 **Active reference order from the shot plan:**
 1. Boy's face close-up — identity.
@@ -526,6 +526,18 @@ N/A. No background music for this clip.
 - The jacket was thrown toward / onto the wall hook rather than being deliberately hung on it.
 - The overall action did not communicate urgency or that the boy was in a hurry.
 - The mouth remained in one static position.
+
+
+
+**Next controlled retry (owner-requested, not yet generated):**
+- Set the clip duration to exactly **6 seconds**.
+- Keep the same four references and their order.
+- Use one continuous, full-body shot with the face, hands, and boots all within frame.
+- Simplify and physically order the actions: remove hat and set it on an existing visible hallway surface; remove each mitten by gripping its cuff with the opposite hand and pulling the hand out, then set both mittens beside the hat; unzip/open the jacket, slide one arm and then the other out, then guide its collar loop fully onto the existing wall hook and release only after it is seated; finally crouch and pull each foot backward out of its boot, leaving both boots on the floor. Do not invent new furniture or storage; use only a surface and hook already visible in the hallway reference.
+- Make the reverse direction of boot removal explicit: feet move out of boots; never lift a foot toward a boot or insert a foot into it.
+- Show urgency with brisk continuous movements and no idle pauses, but keep the hand-object interactions legible rather than frantic.
+- Include a visible, restrained breath cycle (lips part, jaw shifts, lips close) and a quick gaze shift while he is catching his breath; no dialogue.
+- Treat this as a testable prompt hypothesis. If the model still reverses the boot action or fails the jacket hook interaction, split the actions into separate clips rather than adding more adjectives.
 
 **Interpretation — observed failure, not a proven model limitation:**
 - The clip asks for several distinct clothing-removal actions and object interactions inside a fixed four-second window. The generated action lost correct object/action direction and physical hand mechanics.
