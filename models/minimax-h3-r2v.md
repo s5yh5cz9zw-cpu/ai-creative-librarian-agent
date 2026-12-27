@@ -508,6 +508,33 @@ N/A. No background music for this clip.
 - Generic facial-animation wording did not produce visible movement in this wide/action shot. Do not repeat the same wording. Reserve an expressive beat for a medium or close shot, with one timed sequence of observable actions (gaze shift, clear blink, lips parting/closing with breath, and a small change in expression).
 - Treat these as proposed corrections, not validated solutions. Compare the next result before updating the evidence status.
 
+### 9.3.1 Owner project test — apartment hallway undressing shot
+
+**Test ID:** H3-R2V-OBS-010  
+**Status:** Generated; owner-reported result. The raw video was not attached for independent inspection. Exact seed and generation settings were not recorded.  
+**Fixed storyboard duration:** 4 seconds. Do not change it without the owner's instruction.
+
+**Active reference order from the shot plan:**
+1. Boy's face close-up — identity.
+2. Boy full-body in winter clothing — starting appearance and proportions.
+3. Boy without winter outerwear — exact indoor outfit / target appearance after removing outerwear.
+4. Actual apartment hallway — exact location, layout, and interior.
+
+**Owner-reported result:**
+- The mittens/gloves were removed in an implausible way.
+- The boot action was reversed: instead of taking the boots off, the boy appeared to be preparing to put them on.
+- The jacket was thrown toward / onto the wall hook rather than being deliberately hung on it.
+- The overall action did not communicate urgency or that the boy was in a hurry.
+- The mouth remained in one static position.
+
+**Interpretation — observed failure, not a proven model limitation:**
+- The clip asks for several distinct clothing-removal actions and object interactions inside a fixed four-second window. The generated action lost correct object/action direction and physical hand mechanics.
+- Generic wording such as “remove the mittens” or “take off the boots” is insufficient for this test. Any future prompt must state the physical sequence and direction explicitly: grip the mitten cuff and pull it away from the hand over the fingers; for a boot, release/pull the foot out of the boot rather than inserting the foot; for the jacket, hold it by the collar or hanger loop, bring it to the wall hook, and lower the loop fully over the hook. Do not throw or toss the jacket.
+- Do not ask H3 to perform every clothing action at once. Preserve the four-second duration and simplify the visible action sequence. If boots cannot be removed clearly within the shot, do not animate a vague or reversed boot action; leave them untouched in this clip and handle their removal in a separate beat/cut only if the owner approves a storyboard adjustment.
+- Communicate haste through a continuous brisk pace, quick purposeful movements, minimal pauses, and immediate transitions between actions — not through frantic flailing or teleporting objects.
+- Generic “natural facial movement” wording again failed to produce visible mouth motion. When the face is visible, specify one restrained, observable breath cycle: lips briefly part on an inhale/exhale, jaw shifts slightly, then lips settle; add a quick gaze shift or blink if framing allows. Do not invent speech or exaggerated mouthing.
+- These are corrective hypotheses for the next prompt, not validated solutions. Do not claim that stronger wording guarantees the model will obey. Prefer simplifying the action or splitting it over repeating an overloaded prompt with more adjectives.
+
 ## 9.4 Evidence rule
 
 Official prompt examples and Comfy-Org template suggestions are not owner tests. A successful single generation is **Observed**, not automatically **Validated**. Promote a pattern to Validated only after multiple controlled runs within a stated scope.
