@@ -2,7 +2,7 @@
 
 > **Purpose:** Supply this file to an AI assistant before preparing prompts for MiniMax H3 full-reference / Reference-to-Video generation in ComfyUI. Read the complete file before assigning references, writing a prompt, or suggesting settings.
 >
-> **Document status:** Research and working instructions updated against current MiniMax and Comfy-Org documentation on 2026-12-25. The owner has reported multiple local H3 R2V results. In the latest winter-story entrance approach shot, the apartment entrance/door appeared too small relative to the boy and his face remained static despite explicit facial-motion wording. The raw output has not been independently reviewed here; treat this as an owner-reported observation and the proposed corrections below as hypotheses pending controlled tests.
+> **Document status:** Official MiniMax and Comfy-Org source review is dated 2026-12-25; owner working guidance updated 2026-12-30. The winter short-film production has now been completed, assembled, and published. The owner reports a strong final result and more than 1,000 Instagram views as of 2026-12-30. This is owner-reported production context, not a standardized model benchmark. The completed project exposed additional prompt-writing issues around in-clip angle changes and metallic/default-sounding dialogue voices; the corresponding prompt-only guidance is recorded below. The raw final video has not been independently inspected in this documentation workflow.
 >
 > **Important scope:** This file covers the open-weights MiniMax H3 **R2V / Ref2VA** mode. Do not silently substitute H3 I2V/FL2VA, T2V, hosted API variants, H3 Highspeed, or another MiniMax model.
 
@@ -14,7 +14,7 @@
 - **ComfyUI implementation:** Comfy-Org MiniMax H3 R2V workflow and native nodes.
 - **Research checked:** 2026-12-25.
 - **Owner environment:** Apple Silicon MacBook Pro M5 Max, 48 GB unified memory is the broader ComfyUI environment reported by the owner; the exact currently active H3 workflow, model files, quantization, runtime, and device placement must be confirmed before giving hardware-specific advice.
-- **Documentation status:** Official R2V prompt format, reference mapping, and published ComfyUI settings reviewed. Owner-specific R2V behavior remains untested.
+- **Documentation status:** Official R2V prompt format, reference mapping, and published ComfyUI settings reviewed. Owner-specific behavior includes completed-project observations and a small number of local workflow tests; these must remain labelled Observed unless repeated testing establishes broader validity.
 - **Separate modes:** MiniMax H3 T2VA / I2VA / FL2VA use the FL2VA checkpoint family and different prompt rules. They require separate mode-specific guidance.
 - **Do not assume:** A reference image is an exact first frame. In R2V, an image normally guides identity, location, clothing, style, composition, or another visual attribute; it is a concrete frame anchor only when the prompt explicitly assigns it that role.
 
@@ -294,13 +294,67 @@ A cut introduces new information about subject, space, state, viewpoint, or time
 
 **Evidence status:** The scale mismatch and static face are owner-reported observations from one result. The scale/perspective and close-framing recommendations are proposed corrective tests, not validated H3 behavior. Do not claim that these changes have fixed the issue until the owner reviews a new output.
 
+### 5.6b One generated clip is one continuous shot by default — owner-observed correction
+
+Unless the owner explicitly requests a montage or multiple shots inside one generated clip, treat one R2V generation clip as one continuous take. The intended camera setup must already be established in the first frame.
+
+When a new clip uses a different angle from the previous clip, describe only the new, already-established camera position: camera height, distance, angle, axis, framing, and composition. Do not narrate how the camera gets from the previous angle to the new one.
+
+Avoid comparative or transitional wording such as “cut to a closer shot”, “more frontal than the previous shot”, “the camera has moved closer”, or “now seen from the side” inside a single-clip prompt unless an internal transition is deliberately requested. These phrases can be interpreted as a temporal sequence of camera angles within the clip. Instead, state the final target setup directly as present from frame one.
+
+For a normal single-shot clip, explicitly require:
+- one uninterrupted take;
+- the same camera position, height, distance, angle, axis, and framing throughout;
+- no internal cuts, transitions, profile-to-frontal switch, camera orbit, repositioning, or abrupt reframing;
+- only the specific continuous camera movement that the owner intentionally requested, if any.
+
+If the story needs a different angle, create a separate clip for that shot and assemble the clips in post. A new clip may begin from a different camera setup, but it must begin there immediately; it must not show the old angle and then transition to the new one.
+
+**Owner-observed example (2026-12-30):** The SH12 prompt contained “a deliberate cut”, compared its angle with the previous shot, said the camera had moved closer, and also requested a push-in. The output began in a side/profile view and then changed to a frontal view inside the same clip. The prompt language is a plausible contributor, but the cause has not been isolated in a controlled test. The rule above is a corrective prompt strategy, not a guarantee of camera-lock behavior.
+
+### 5.6c Spatial continuity across separate clips — owner project rule
+
+Maintain a compact continuity map for every sequence. Record only the details that matter for the upcoming shot:
+
+- **Room and environment geometry:** walls, windows, doors, thresholds, stairs, landings, and fixed architectural features.
+- **Furniture and object placement:** table, chairs, shelves, cups, newspaper, tools, props, and their stable positions relative to the room and one another.
+- **Character placement and state:** which side of the table/room each person occupies, body orientation, hand position, gaze direction, posture, clothing state, and distance from other objects.
+- **Camera geography:** camera side, height, viewing direction, screen direction, and the 180-degree axis. Do not cross the established axis unless the owner explicitly requests it.
+- **Action state:** what has already happened, what remains in progress, and the exact state that must continue at the opening of the next clip.
+- **Lighting state:** time-of-day impression, dominant source direction, practical lights, exposure, and the established colour treatment.
+
+At the start of a new clip, the scene state must equal the actual end state of the preceding clip. Do not reset a completed action, move objects back to earlier positions, restore a prop to a previously used state, or make a character repeat an action already completed. A deliberate new camera angle is allowed, but the physical room layout and character/object geography must remain coherent.
+
+A final frame from a previous clip may be used as a spatial-continuity reference only when it genuinely helps. Define the role narrowly: it supplies character positions, distances, screen direction, body orientation, gaze direction, camera axis, room geometry, object placement, and lighting. It is not the next clip's first frame, not a composition target, and not an image to recreate. If H3 still copies it as the opening frame or reproduces the previous composition, remove that image reference and describe the continuity map in text instead. Do not keep adding stronger synonyms to a reference that is visibly overriding the intended new shot.
+
+The first frame of the new clip must already show the new shot's intended composition and camera setup, while continuing the correct physical state from the previous clip.
+
+### 5.6d Complete action, dialogue, and final hold — owner project rule
+
+Do not let a clip end while its main action, spoken line, or physical gesture is still in progress. Allocate an explicit closing portion of the duration for completion and settling.
+
+- Finish the spoken line fully before the final frame; then let the lips close naturally.
+- Complete the hand movement, turn, step, or other gesture before the end hold begins.
+- Allow the character's expression and posture to settle into the intended final emotional state.
+- Reserve a stable final hold, commonly about 0.5–1.5 seconds when the clip duration permits. Scale this to the actual clip length and complexity; it is not a mandatory fixed value for every duration.
+- Keep the camera stable during the hold unless a deliberate continuous movement is part of the planned ending.
+- Let natural room tone or environmental sound continue to the final frame; do not crop the audio abruptly after the last word.
+
+Do not end mid-word, mid-syllable, mid-gesture, mid-turn, during a blink that obscures the intended expression, or on an unstable transitional frame. The final image should look like a completed visual beat, not an arbitrary frame sampled before the action resolves.
+
+**Owner's current film example:** For the five-second SH13 ending, the requested final 1.5 seconds are reserved for a quiet settled hold after the boy says «Ну хоть так». Treat the timing as an owner-approved prompt rule; do not claim that every generation will automatically produce the intended hold without reviewing the output.
+
 ### 5.7 Language, dialogue, and audio
 
 - Write the R2V section structure and visual description in English.
 - Keep dialogue/lyrics in the user's language inside `<d>[Language] ...</d>`.
-- Give speakers stable IDs `(S1)`, `(S2)`, etc., in their order of first audible appearance across the target video.
+- Give speakers stable IDs `(S1)`, `(S2)`, etc., in their order of first audible appearance across the **entire multi-clip story**, not separately in each clip. Preserve the same ID and intended voice identity whenever that character speaks again. For the completed winter story specifically, the boy is `(S1)` and the father is `(S2)` because the boy is heard first. This mapping is project-specific, not a universal model convention.
 - State delivery and timing in the shot description. Do not rely on voice references to determine the exact words; specify the spoken line in the prompt.
-- Reference audio is optional. Audio references carry characteristics such as voice timbre, sound texture, or rhythm; they do not automatically provide dialogue wording.
+- Write individual, character-specific voice direction instead of relying on generic labels such as “natural”, “clear”, or “warm voice”. Where useful, define the character's apparent age, register, timbre, resonance, texture, breathiness/rasp, conversational pace, connected articulation, pitch movement, pauses, emphasis, emotional subtext, and relationship to the listener. Choose only traits that fit the character; do not stack contradictory adjectives.
+- Direct the performance as a specific human interaction, not as narration for an audience. For restrained dialogue, describe the thought behind the line and how it is spoken in context. Keep small human timing and intonation variations; avoid perfectly even pitch/rhythm, over-enunciation, commercial/narrator delivery, theatrical punchlines, exaggerated bass, cartoonish child voices, and generic synthetic/TTS phrasing.
+- Keep the same character's recognizable voice identity across clips, while allowing the acting to change with the scene. Do not invent extra dialogue, filler words, whispers, or mumbling. Preserve the exact words and language inside the required dialogue tag.
+- Prompt-only voice direction is not a guaranteed fix for metallic or generic audio. The owner reported that both the father and child still sounded somewhat metallic/default after multiple prompt revisions in the winter story. Record this as an owner-observed limitation; do not claim the cause is known or that adding more adjectives will solve it.
+- Reference audio is optional. Audio references can carry characteristics such as voice timbre, sound texture, or rhythm; they do not automatically provide dialogue wording. **For the current winter story, the owner chose to stay with prompt-only voice direction and defer audio-reference experiments to future projects.** Do not introduce external audio references into that project unless the owner asks. Future audio-reference tests should be documented separately and should not be presented as already validated.
 - `overall_soundscape` describes ambience and physical/non-verbal sounds, usually 1–4 sentences. Use `N/A` only if the clip is truly silent.
 - `non_diegetic_music` describes score/background music heard by the audience, usually 1–3 sentences. Use `N/A` if there is no non-diegetic score.
 - Dialogue and diegetic music belong in the shot description, not in `retention_analysis`.
@@ -377,6 +431,36 @@ H3 includes a large multimodal model and can be memory-intensive. The exact peak
 
 No reliable owner-specific H3 R2V memory or runtime benchmark is recorded yet. Do not promise that eight references will fit or run efficiently on the owner's Mac without checking the active workflow and observing a real run. Record peak memory pressure and swap during the first test if local execution is used.
 
+### 7.4 Owner-tested learned two-pass latent upscale — one successful local run
+
+**Status: Observed once; keep as a working candidate, not as a universally validated recipe.**
+
+The owner reported a successful generation using the learned H3 latent upscaler after the AV latent was split. The successful graph's key routing was:
+
+1. Run the first sampler and use its denoised output.
+2. Split the AV latent before upscaling.
+3. Load the file minimax_h3_latent_upscaler_3d_v1_bf16.safetensors with the LatentUpscaleModelLoader node.
+4. Apply MiniMaxH3LatentUpscaleWithModel to the **video latent branch only**. Do not pass the joined AV latent through the learned video upscaler.
+5. Keep the conditioning upscale separate at 1.5× with bislerp.
+6. Keep audio on its own branch, with its own H3 resampling/noise handling and audio sigma shift; recombine the video and audio latents before the second sampler.
+7. The tested second pass used BasicScheduler = simple, 15 steps, and denoise 0.4.
+
+The owner confirmed that this workflow generated successfully and retained it as the current working candidate after earlier interpolation-based upscaling had produced ghosting/ripple artifacts. This is one owner-reported successful run, not repeated validation across seeds, clips, or hardware.
+
+**Do not claim a speed improvement from the recorded 17:58 run.** The first pass was already cached, so that elapsed time is not a valid full fresh-generation benchmark. No controlled speed comparison was established.
+
+### 7.5 Concatenating clips with different output dimensions — local ComfyUI post-production note
+
+The native ConcatenateVideo node requires all connected clips to have identical frame dimensions. The owner encountered a SaveVideo failure when the generated segments had mixed sizes (including 768×1376, 960×1728, 864×1568, 1080×1942, 608×1056, and 704×1280).
+
+The owner resolved the assembly by normalizing each segment before concatenation:
+
+LoadVideo → Get Video Components → ImageScale (Lanczos, 864×1568, center crop) → Create Video → ConcatenateVideo → SaveVideo
+
+Reconnect each segment's original audio and FPS to Create Video; do not silently discard or replace them. The 864×1568 canvas was selected because it was the most common dimension in that particular sequence. Center cropping can trim edges on clips with a different source aspect ratio, so inspect the frame edges after normalization.
+
+The owner confirmed that the final video assembled successfully using this approach. This is a local post-production workaround, not an H3 model capability or a universal target resolution.
+
 ## 8. Limitations and failure modes
 
 | Symptom | Possible interpretation | Response / evidence |
@@ -388,6 +472,8 @@ No reliable owner-specific H3 R2V memory or runtime benchmark is recorded yet. D
 | Motion or details soften under Turbo | Short Turbo schedule may weaken reference/audio adherence and fast-motion detail | Compare the base schedule with the Turbo path only after a stable baseline. Comfy-Org guidance. |
 | Prompt contains unwanted content despite a negative prompt | The documented ComfyUI BasicGuider path has no negative branch at CFG 1 | Express desired content positively; use R2V retention fields. Official Comfy-Org guidance. |
 | Scene or audio differs between repeated generations | Randomness/seed behavior and run-to-run variance have not yet been measured in the owner's setup | Record seed and active parameters when exposed; do not infer repeatability from one output. Unknown locally. |
+| A clip changes angle internally when only one shot was intended | Prompt language may have described a cut, compared the new camera with the previous one, or narrated a camera repositioning | Specify the final camera setup as already established in frame one; use the one-clip/one-shot rule in Section 5.6b. This is a prompt strategy to test, not a guarantee. |
+| Dialogue sounds metallic, synthetic, or generic | Text-only voice direction may not fully control the generated audio timbre; generic voice wording may also leave the speaker under-specified | Use the individual voice-design guidance in Section 5.7 and keep speaker identity consistent. Do not promise that prompt wording alone can remove metallic artifacts. Current project uses no external audio references; future reference tests are deferred by the owner. |
 
 A failure's cause must not be stated as fact until a controlled test establishes it.
 
@@ -547,6 +633,23 @@ N/A. No background music for this clip.
 - Generic “natural facial movement” wording again failed to produce visible mouth motion. When the face is visible, specify one restrained, observable breath cycle: lips briefly part on an inhale/exhale, jaw shifts slightly, then lips settle; add a quick gaze shift or blink if framing allows. Do not invent speech or exaggerated mouthing.
 - These are corrective hypotheses for the next prompt, not validated solutions. Do not claim that stronger wording guarantees the model will obey. Prefer simplifying the action or splitting it over repeating an overloaded prompt with more adjectives.
 
+### 9.3.2 Owner project result — completed winter short film and final assembly
+
+**Status:** Completed and published; owner-reported result, 2026-12-30. The owner said the final video turned out very well and had passed 1,000 Instagram views. This is a release/audience milestone reported by the owner, not a controlled H3 quality benchmark and not an independent review of the raw generations.
+
+**New prompting observations from the completed production:**
+
+- In SH12, the prompt language describing a cut, comparing the new angle with the previous one, and narrating that the camera had moved closer coincided with H3 rendering a side/profile view followed by a frontal view inside one clip. The exact cause has not been isolated. Add and follow the one-clip/one-shot rule in Section 5.6b.
+- Previous-frame references sometimes influenced the next clip's opening composition even when the owner intended to use them only for spatial continuity. If a previous frame is recreated as the first frame, remove that image reference and carry the continuity map in text.
+- The father and boy voices remained somewhat metallic/default-sounding despite revised prompt wording. The owner decided to continue with prompt-only voice guidance for this film and postpone external audio-reference experiments to future projects. Do not mark the voice issue as solved.
+- For the final shot, the owner wants every clip to finish its action/dialogue before the end, then hold a settled final image. Section 5.6d records this as a standing prompt requirement.
+
+**Final assembly issue and resolution:**
+
+The output clips had different frame dimensions, which caused ConcatenateVideo / SaveVideo to fail. The owner normalized clips to a shared 864×1568 canvas, preserving each segment's audio and FPS through Get Video Components, ImageScale, and Create Video before concatenation. The final video assembled successfully. See Section 7.5 for the exact local graph sequence.
+
+**Evidence boundary:** Record this as one completed owner project with successful assembly and publication. Do not treat the Instagram view count as proof of model reproducibility, a runtime benchmark, or evidence that every individual prompt rule was independently validated.
+
 ## 9.4 Evidence rule
 
 Official prompt examples and Comfy-Org template suggestions are not owner tests. A successful single generation is **Observed**, not automatically **Validated**. Promote a pattern to Validated only after multiple controlled runs within a stated scope.
@@ -614,3 +717,4 @@ The goal is to preserve the same intended story and visual language while expres
 | 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Revised stairwell reference strategy after the owner tested the style-only label and H3 still copied the reference geometry, invented an impossible continuation, and sent the boy downward before reversing. For future stairwell route generation, omit the full stairwell photo entirely; use only boy face/full-body refs, or a spatially neutral material crop with no stairs/landings/doorways/perspective. Owner plans to salvage the clip by trimming to the ascending segment. | Owner-reported result from the 8-second two-flight attempt |
 | 2026-12-27 | MiniMax H3 Base Ref2VA / R2V | Added apartment-hallway undressing reference plan: use the actual hallway photo as a location reference and the boy-without-winter-outerwear image as the underlying indoor wardrobe/target-state reference, alongside face and winter full-body refs. Preserve the 4-second storyboard duration unless changed; avoid instant wardrobe swaps and only include boot removal if it fits. | Owner clarification that both hallway and indoor-boy references exist |
 | 2026-12-25 | MiniMax H3 Base Ref2VA / R2V | Added explicit door-handle/hinge geometry: preserve the entrance reference orientation without mirroring; place the handle at the free/latch edge opposite the hinges; have the boy grip that handle before the door rotates around the fixed hinge axis, with swing direction consistent with the exterior viewpoint. | Owner-reported handle placed on the wrong side relative to the door swing |
+| 2026-12-30 | MiniMax H3 Base Ref2VA / R2V | Recorded completion of the winter short film and successful mixed-resolution video assembly; added one-clip/one-shot, cross-clip spatial continuity, humanized voice prompting, and stable final-hold rules. Added the one-run learned two-pass latent-upscale note and local resolution-normalization workflow. Voice quality remains imperfect; external audio-reference testing is deferred to future projects. | Owner-reported completed production, generation review, ComfyUI assembly result, and voice feedback; observations are not general model guarantees |
