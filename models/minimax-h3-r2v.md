@@ -294,23 +294,30 @@ A cut introduces new information about subject, space, state, viewpoint, or time
 
 **Evidence status:** The scale mismatch and static face are owner-reported observations from one result. The scale/perspective and close-framing recommendations are proposed corrective tests, not validated H3 behavior. Do not claim that these changes have fixed the issue until the owner reviews a new output.
 
-### 5.6b One generated clip is one continuous shot by default — owner-observed correction
+### 5.6b Single-shot and multi-shot clips — choose the intended structure explicitly
 
-Unless the owner explicitly requests a montage or multiple shots inside one generated clip, treat one R2V generation clip as one continuous take. The intended camera setup must already be established in the first frame.
+MiniMax H3 R2V can generate either:
+- **one continuous shot** within the clip; or
+- **a sequence of distinct shots** inside the same generated clip.
 
-When a new clip uses a different angle from the previous clip, describe only the new, already-established camera position: camera height, distance, angle, axis, framing, and composition. Do not narrate how the camera gets from the previous angle to the new one.
+Do not impose a one-shot limit when the storyboard calls for multiple angles or framings. Choose the structure from the approved shot plan.
 
-Avoid comparative or transitional wording such as “cut to a closer shot”, “more frontal than the previous shot”, “the camera has moved closer”, or “now seen from the side” inside a single-clip prompt unless an internal transition is deliberately requested. These phrases can be interpreted as a temporal sequence of camera angles within the clip. Instead, state the final target setup directly as present from frame one.
+**For a multi-shot clip:**
+1. State in the summary that the clip contains a sequence of distinct shots.
+2. Use the official shot-section structure inside detailed_description: [Shot 1] for the opening shot without a timestamp, then [Shot 2] At 00:03.500, ...; [Shot 3] At 00:06.000, ... and so on. Use increasing cut times that fit the actual clip duration.
+3. Describe each shot independently: shot size/framing, camera position and angle, screen direction/180-degree axis, visible characters and objects, action, expression/gaze, and relevant sound/dialogue.
+4. Make the boundary explicit. Say whether it is a direct cut or a deliberate transition; do not rely on vague phrases such as “the camera gets closer” to imply a new shot.
+5. Give each new shot its intended camera setup from its first frame. Do not accidentally describe an unrequested intermediate angle or an unplanned camera move.
+6. Preserve story continuity across the cut: the next shot starts from the actual physical/action state reached at the end of the previous shot. Do not reset a completed action or move objects back to an earlier state.
 
-For a normal single-shot clip, explicitly require:
-- one uninterrupted take;
-- the same camera position, height, distance, angle, axis, and framing throughout;
-- no internal cuts, transitions, profile-to-frontal switch, camera orbit, repositioning, or abrupt reframing;
-- only the specific continuous camera movement that the owner intentionally requested, if any.
+**For one continuous shot:** state that it is one uninterrupted take and describe any intended continuous camera movement (for example, a slow push-in or tracking move). Do not add internal cuts or a second camera setup unless the owner asks for them.
 
-If the story needs a different angle, create a separate clip for that shot and assemble the clips in post. A new clip may begin from a different camera setup, but it must begin there immediately; it must not show the old angle and then transition to the new one.
+**Distinguish a camera move from a cut:**
+- A push-in, pull-out, pan, tilt, or tracking move changes the camera continuously during one shot.
+- A cut changes to a separately composed shot with a new camera setup.
+- A multi-shot sequence may combine both, but assign each move to the correct shot and specify its timing.
 
-**Owner-observed example (2026-12-30):** The SH12 prompt contained “a deliberate cut”, compared its angle with the previous shot, said the camera had moved closer, and also requested a push-in. The output began in a side/profile view and then changed to a frontal view inside the same clip. The prompt language is a plausible contributor, but the cause has not been isolated in a controlled test. The rule above is a corrective prompt strategy, not a guarantee of camera-lock behavior.
+**Owner-observed prompting lesson (2026-12-30):** In SH12, the prompt asked for a deliberate cut, compared the framing with the previous clip, described the camera as having moved closer, and also requested a push-in. H3 produced a profile view followed by a frontal view inside the clip. This showed that angle changes can occur, but the result did not follow a sufficiently precise shot plan. The correction is not to ban multi-shot clips: when multiple plans are intended, define each one with separate [Shot N] sections and explicit cut times. When only one plan is intended, avoid comparative transition wording and define that single setup clearly.
 
 ### 5.6c Spatial continuity across separate clips — owner project rule
 
