@@ -702,6 +702,9 @@ The goal is to preserve the same intended story and visual language while expres
 
 ## 12. Change history
 
+| 2026-12-30 | MiniMax H3 Base Ref2VA / R2V | Corrected the shot-structure guidance: one-shot is only one possible clip structure; multi-shot clips are explicitly supported and should use separate [Shot N] sections with increasing cut timestamps, per-shot camera/framing, and action continuity. | Owner correction; official six-section R2V shot-format already documented in this file |
+
+
 | Date | Model/version | Change | Evidence/source |
 |---|---|---|---|
 | 2026-12-24 | MiniMax H3 Base Ref2VA / R2V | Initial research draft created: official R2V six-section format, reference roles and ordering, supported input limits, output specs, ComfyUI workflow notes, parameter guidance, and planned owner test H3-R2V-OBS-001. No owner generation result recorded yet. | MiniMax H3 README and full-reference prompt guide; Comfy-Org MiniMax H3 native and prompt-guide documentation |
